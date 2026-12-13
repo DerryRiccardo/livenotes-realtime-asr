@@ -31,12 +31,15 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from app.audio_utils import SR
+from app.vad import StreamingVAD
 
 # --- Parameter streaming (nilai awal; bisa diuji di eksperimen) -------------------
 MIN_CHUNK = 1.0        # jalankan Whisper setiap ada >= 1 s audio baru
 BUFFER_TRIM = 15.0     # kalau buffer > 15 s, pangkas sampai kata final terakhir
 BUFFER_MAX = 28.0      # batas keras (Whisper hanya melihat 30 s pertama)
-VAD_THRESHOLD = 0.5    # probabilitas Silero di atas ini = ada suara orang bicara
+VAD_THRESHOLD = 0.5    # probabilitas Silero >= ini = ada suara orang bicara
+VAD_NEG_THRESHOLD = 0.35  # di bawah ini baru dihitung hening (histeresis, sama seperti
+                          # get_speech_timestamps bawaan Silero/faster-whisper: threshold - 0,15)
 SILENCE_END = 0.6      # hening sepanjang ini menutup satu ucapan
 PRE_ROLL = 0.3         # simpan 0,3 s audio sebelum suara terdeteksi (awal kata sering pelan)
 VAD_WINDOW = 512       # Silero menilai per 512 sampel = 32 ms
@@ -166,13 +169,12 @@ class Update:
 class StreamingTranscriber:
     def __init__(self, asr: WhisperASR, source_label: str, min_chunk=MIN_CHUNK,
                  silence_end=SILENCE_END, use_prompt=True):
-        from faster_whisper.vad import get_vad_model
         self.asr = asr
         self.label = source_label
         self.min_chunk = min_chunk
         self.silence_end = silence_end
         self.use_prompt = use_prompt      # False = Whisper tidak diberi teks final sebelumnya sebagai konteks
-        self.vad = get_vad_model()  # Silero VAD (ONNX, CPU), ikut terpasang dengan faster-whisper
+        self.vad = StreamingVAD()         # Silero VAD (ONNX, CPU) yang menyimpan memori antar-potongan
 
         self.total_samples = 0            # jumlah sampel yang sudah diterima sejak awal stream
         self.buf = np.zeros(0, np.float32)  # buffer audio ucapan yang sedang berlangsung
@@ -198,7 +200,7 @@ class StreamingTranscriber:
         started = ended = False
         if n == 0:
             return started, ended
-        probs = self.vad(x[:n]).reshape(-1)
+        probs = self.vad(x[:n])
         for i, p in enumerate(probs):
             if p >= VAD_THRESHOLD:
                 if not self.in_speech:
@@ -206,10 +208,11 @@ class StreamingTranscriber:
                     started = True
                     self.utt_speech_start = x_start + i * VAD_WINDOW / SR
                 self.silence_run = 0.0
-            elif self.in_speech:
+            elif p < VAD_NEG_THRESHOLD and self.in_speech:
                 self.silence_run += VAD_WINDOW / SR
                 if self.silence_run >= self.silence_end:
                     ended = True
+            # 0,35 <= p < 0,5: zona ragu-ragu -> status tidak berubah, hitungan hening juga tidak
         return started, ended
 
     # --- input audio -----------------------------------------------------------
