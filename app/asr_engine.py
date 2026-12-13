@@ -165,12 +165,13 @@ class Update:
 
 class StreamingTranscriber:
     def __init__(self, asr: WhisperASR, source_label: str, min_chunk=MIN_CHUNK,
-                 silence_end=SILENCE_END):
+                 silence_end=SILENCE_END, use_prompt=True):
         from faster_whisper.vad import get_vad_model
         self.asr = asr
         self.label = source_label
         self.min_chunk = min_chunk
         self.silence_end = silence_end
+        self.use_prompt = use_prompt      # False = Whisper tidak diberi teks final sebelumnya sebagai konteks
         self.vad = get_vad_model()  # Silero VAD (ONNX, CPU), ikut terpasang dengan faster-whisper
 
         self.total_samples = 0            # jumlah sampel yang sudah diterima sejak awal stream
@@ -249,6 +250,8 @@ class StreamingTranscriber:
 
     # --- inferensi -------------------------------------------------------------
     def _prompt(self) -> str:
+        if not self.use_prompt:
+            return ""
         # 200 karakter teks final terakhir sebagai konteks (seperti whisper_streaming).
         # Membantu Whisper konsisten dalam ejaan, nama, dan gaya penulisan.
         text = self.history + "".join(w.text for w in self.utt_final)
