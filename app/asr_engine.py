@@ -1,0 +1,337 @@
+"""
+Mesin ASR streaming LiveNotes.
+
+Masalah dasarnya: Whisper adalah model "offline". Ia menerima potongan audio (maks. 30 s)
+dan mengeluarkan teks; ia tidak punya mode streaming bawaan. Supaya real-time, kita
+pakai strategi dari whisper_streaming (Macháček dkk., 2023, ÚFAL), ditulis ulang di sini
+dalam versi yang lebih sederhana:
+
+  1. Audio masuk terus ke sebuah BUFFER.
+  2. Setiap ada audio baru >= MIN_CHUNK detik, Whisper dijalankan ULANG pada seluruh buffer.
+  3. LocalAgreement-2: kata yang muncul SAMA di dua hasil berturut-turut dianggap stabil
+     -> jadi teks FINAL (hitam). Sisanya masih bisa berubah -> teks PARTIAL (abu-abu).
+     Alasannya: ujung buffer sering terpotong di tengah kata sehingga tebakan Whisper di
+     ujung belum pasti. Kalau dua tebakan berturut-turut setuju, kemungkinan besar benar.
+  4. Buffer dipangkas supaya tidak tumbuh terus (Whisper maks. 30 s, dan makin panjang makin lambat).
+
+Tambahan dari kita:
+  - VAD (Silero) menentukan kapan orang mulai dan berhenti bicara. Saat hening, Whisper
+    tidak dijalankan sama sekali (hemat GPU dan mencegah "halusinasi" Whisper pada hening,
+    misalnya muncul "Terima kasih." padahal tidak ada yang bicara).
+  - Saat hening >= SILENCE_END detik, ucapan dianggap selesai: buffer ditranskripsi
+    sekali lagi dan SEMUA katanya difinalkan. Ini membuat teks final cepat muncul di
+    jeda bicara, tidak perlu menunggu kata berikutnya.
+"""
+
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from app.audio_utils import SR
+
+# --- Parameter streaming (nilai awal; bisa diuji di eksperimen) -------------------
+MIN_CHUNK = 1.0        # jalankan Whisper setiap ada >= 1 s audio baru
+BUFFER_TRIM = 15.0     # kalau buffer > 15 s, pangkas sampai kata final terakhir
+BUFFER_MAX = 28.0      # batas keras (Whisper hanya melihat 30 s pertama)
+VAD_THRESHOLD = 0.5    # probabilitas Silero di atas ini = ada suara orang bicara
+SILENCE_END = 0.6      # hening sepanjang ini menutup satu ucapan
+PRE_ROLL = 0.3         # simpan 0,3 s audio sebelum suara terdeteksi (awal kata sering pelan)
+VAD_WINDOW = 512       # Silero menilai per 512 sampel = 32 ms
+
+
+@dataclass
+class Word:
+    start: float   # detik, dihitung dari awal stream
+    end: float
+    text: str      # teks asli dari Whisper (biasanya diawali spasi, bisa ada tanda baca)
+
+    @property
+    def key(self) -> str:
+        """Bentuk kata untuk dibandingkan: huruf kecil, tanpa tanda baca.
+        Supaya "ya," dan "ya." dianggap kata yang sama oleh LocalAgreement."""
+        return re.sub(r"[^\w]", "", self.text.lower())
+
+
+# ---------------------------------------------------------------------------
+# 1. Model Whisper (dipakai bersama oleh semua sumber audio)
+# ---------------------------------------------------------------------------
+class WhisperASR:
+    def __init__(self, model_name="large-v3-turbo", device="cuda", compute_type="float16",
+                 language="id", beam_size=5, hotwords: list[str] | None = None):
+        from faster_whisper import WhisperModel
+        self.model_name, self.device, self.compute_type = model_name, device, compute_type
+        self.model = WhisperModel(model_name, device=device, compute_type=compute_type)
+        self.language = language
+        self.beam_size = beam_size
+        self.hotwords = " ".join(hotwords) if hotwords else None
+        # Satu GPU dipakai bergantian oleh sumber "Saya" dan "Peserta lain".
+        # Lock memastikan hanya satu transkripsi berjalan pada satu waktu.
+        self.lock = threading.Lock()
+
+    def transcribe(self, audio: np.ndarray, prompt: str = "") -> list[Word]:
+        with self.lock:
+            segments, _ = self.model.transcribe(
+                audio,
+                language=self.language,            # dikunci ke "id" (hasil uji cepat)
+                beam_size=self.beam_size,
+                word_timestamps=True,              # butuh waktu per kata untuk LocalAgreement & latency
+                initial_prompt=prompt or None,     # konteks: teks final sebelumnya
+                hotwords=self.hotwords,            # istilah yang sering salah dengar
+                condition_on_previous_text=False,  # buffer pendek; konteks lewat prompt saja
+                vad_filter=False,                  # VAD sudah kita jalankan sendiri
+            )
+            words = []
+            for seg in segments:  # generator: inferensi sebenarnya terjadi saat diiterasi
+                # Aturan "hening" bawaan Whisper: no_speech tinggi DAN keyakinan rendah
+                if seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
+                    continue
+                for w in seg.words or []:
+                    words.append(Word(w.start, w.end, w.word))
+        return words
+
+    def warmup(self):
+        """Inferensi pertama di GPU lambat (inisialisasi CUDA). Lakukan sebelum mulai mendengar."""
+        self.transcribe(np.zeros(SR, dtype=np.float32))
+
+
+# ---------------------------------------------------------------------------
+# 2. LocalAgreement-2
+# ---------------------------------------------------------------------------
+class HypothesisBuffer:
+    """Menyimpan hipotesis sebelumnya dan memutuskan kata mana yang sudah final."""
+
+    def __init__(self):
+        self.prev: list[Word] = []          # hipotesis putaran sebelumnya (belum final)
+        self.new: list[Word] = []           # hipotesis putaran ini
+        self.committed_tail: list[Word] = []  # beberapa kata final terakhir
+        self.last_committed_end = 0.0
+
+    def insert(self, words: list[Word]):
+        # Kata sebelum kata final terakhir sudah pernah dikomit -> abaikan
+        # (toleransi 0,1 s karena timestamp Whisper sedikit bergeser antar-putaran)
+        new = [w for w in words if w.start > self.last_committed_end - 0.1]
+        # Kadang Whisper mengulang 1-5 kata final terakhir di awal hipotesis baru.
+        # Kalau urutan kata itu sama persis, buang supaya tidak tercetak dua kali.
+        if new and self.committed_tail and abs(new[0].start - self.last_committed_end) < 1.0:
+            for n in range(min(5, len(self.committed_tail), len(new)), 0, -1):
+                if [w.key for w in self.committed_tail[-n:]] == [w.key for w in new[:n]]:
+                    new = new[n:]
+                    break
+        self.new = new
+
+    def flush(self) -> list[Word]:
+        """Komit prefiks terpanjang yang sama antara hipotesis lama dan baru."""
+        commit = []
+        while self.new and self.prev and self.new[0].key == self.prev[0].key:
+            commit.append(self.new.pop(0))  # pakai versi terbaru (timestamp lebih akurat)
+            self.prev.pop(0)
+        self.prev = self.new  # sisa hipotesis baru jadi pembanding di putaran berikutnya
+        self.new = []
+        self._remember(commit)
+        return commit
+
+    def commit_all(self) -> list[Word]:
+        """Akhir ucapan: semua sisa hipotesis langsung difinalkan."""
+        commit, self.prev = self.prev, []
+        self._remember(commit)
+        return commit
+
+    def _remember(self, commit: list[Word]):
+        if commit:
+            self.last_committed_end = commit[-1].end
+            self.committed_tail = (self.committed_tail + commit)[-10:]
+
+
+# ---------------------------------------------------------------------------
+# 3. Transcriber streaming untuk SATU sumber audio
+# ---------------------------------------------------------------------------
+@dataclass
+class Update:
+    """Hasil satu putaran yang dikirim ke tampilan."""
+    source: str
+    utt_id: int                 # nomor ucapan (naik setiap VAD menutup ucapan)
+    new_final: list[Word]       # kata yang BARU jadi final di putaran ini
+    partial: list[Word]         # hipotesis yang belum final (boleh berubah)
+    utt_final: list[Word]       # semua kata final di ucapan ini sejauh ini
+    utt_done: bool              # True = ucapan selesai (jeda bicara)
+    utt_speech_start: float     # detik stream saat VAD mendeteksi awal bicara
+    compute_s: float = 0.0      # waktu Whisper di putaran ini
+    buffer_s: float = 0.0       # panjang audio yang diproses
+    final_by: str = "agreement"  # "agreement" (LocalAgreement) atau "end_of_utterance"
+
+
+class StreamingTranscriber:
+    def __init__(self, asr: WhisperASR, source_label: str, min_chunk=MIN_CHUNK,
+                 silence_end=SILENCE_END):
+        from faster_whisper.vad import get_vad_model
+        self.asr = asr
+        self.label = source_label
+        self.min_chunk = min_chunk
+        self.silence_end = silence_end
+        self.vad = get_vad_model()  # Silero VAD (ONNX, CPU), ikut terpasang dengan faster-whisper
+
+        self.total_samples = 0            # jumlah sampel yang sudah diterima sejak awal stream
+        self.buf = np.zeros(0, np.float32)  # buffer audio ucapan yang sedang berlangsung
+        self.buf_offset = 0.0             # detik stream untuk sampel pertama di buffer
+        self.vad_rest = np.zeros(0, np.float32)  # sisa sampel < 512 yang belum dinilai VAD
+        self.in_speech = False
+        self.silence_run = 0.0            # lama hening berturut-turut (detik)
+        self.unprocessed = 0.0            # audio baru yang belum dilihat Whisper (detik)
+        self.hyp = HypothesisBuffer()
+        self.utt_id = 0
+        self.utt_final: list[Word] = []
+        self.utt_speech_start = 0.0
+        self.history = ""                 # teks final sebelumnya (untuk prompt)
+
+    # --- VAD -----------------------------------------------------------------
+    def _vad_step(self, chunk: np.ndarray) -> tuple[bool, bool]:
+        """Perbarui status bicara/hening. Mengembalikan (baru_mulai_bicara, ucapan_selesai).
+        Dipanggil SETELAH total_samples ditambah panjang chunk."""
+        x = np.concatenate([self.vad_rest, chunk])
+        x_start = (self.total_samples - len(x)) / SR  # detik stream untuk sampel pertama x
+        n = len(x) // VAD_WINDOW * VAD_WINDOW
+        self.vad_rest = x[n:]
+        started = ended = False
+        if n == 0:
+            return started, ended
+        probs = self.vad(x[:n]).reshape(-1)
+        for i, p in enumerate(probs):
+            if p >= VAD_THRESHOLD:
+                if not self.in_speech:
+                    self.in_speech = True
+                    started = True
+                    self.utt_speech_start = x_start + i * VAD_WINDOW / SR
+                self.silence_run = 0.0
+            elif self.in_speech:
+                self.silence_run += VAD_WINDOW / SR
+                if self.silence_run >= self.silence_end:
+                    ended = True
+        return started, ended
+
+    # --- input audio -----------------------------------------------------------
+    def add_audio(self, chunk: np.ndarray) -> list[Update]:
+        """Masukkan audio baru. Mengembalikan 0 atau lebih Update untuk ditampilkan."""
+        if len(chunk) == 0:
+            return []
+        updates = []
+        self.total_samples += len(chunk)
+        self.buf = np.concatenate([self.buf, chunk])
+        was_speech = self.in_speech
+        started, ended = self._vad_step(chunk)
+
+        if not was_speech and not started:
+            # Masih hening: buang audio lama, sisakan PRE_ROLL detik terakhir saja
+            keep = int(PRE_ROLL * SR)
+            if len(self.buf) > keep:
+                self.buf = self.buf[-keep:]
+            self.buf_offset = self.total_samples / SR - len(self.buf) / SR
+            return []
+
+        if started:
+            self.unprocessed = len(self.buf) / SR
+        else:
+            self.unprocessed += len(chunk) / SR
+
+        if ended:
+            updates.append(self._finish_utterance())
+        elif self.unprocessed >= self.min_chunk:
+            updates.append(self._process())
+        return updates
+
+    def flush(self) -> list[Update]:
+        """Sumber audio berhenti (Stop / file habis): finalkan ucapan yang tersisa."""
+        if self.in_speech and len(self.buf):
+            return [self._finish_utterance()]
+        return []
+
+    # --- inferensi -------------------------------------------------------------
+    def _prompt(self) -> str:
+        # 200 karakter teks final terakhir sebagai konteks (seperti whisper_streaming).
+        # Membantu Whisper konsisten dalam ejaan, nama, dan gaya penulisan.
+        text = self.history + "".join(w.text for w in self.utt_final)
+        return text[-200:]
+
+    def _run_whisper(self) -> tuple[float, list[Word]]:
+        t = time.perf_counter()
+        words = self.asr.transcribe(self.buf, self._prompt())
+        compute = time.perf_counter() - t
+        # timestamp Whisper relatif terhadap awal buffer -> ubah ke detik stream
+        for w in words:
+            w.start += self.buf_offset
+            w.end += self.buf_offset
+        self.unprocessed = 0.0
+        return compute, words
+
+    def _process(self) -> Update:
+        buffer_s = len(self.buf) / SR
+        compute, words = self._run_whisper()
+        self.hyp.insert(words)
+        commit = self.hyp.flush()
+        self.utt_final += commit
+        self._trim()
+        return Update(self.label, self.utt_id, commit, list(self.hyp.prev), list(self.utt_final),
+                      False, self.utt_speech_start, compute, buffer_s, "agreement")
+
+    def _finish_utterance(self) -> Update:
+        buffer_s = len(self.buf) / SR
+        compute, words = self._run_whisper()
+        self.hyp.insert(words)
+        commit = self.hyp.flush() + self.hyp.commit_all()  # finalkan semuanya
+        self.utt_final += commit
+        upd = Update(self.label, self.utt_id, commit, [], list(self.utt_final), True,
+                     self.utt_speech_start, compute, buffer_s, "end_of_utterance")
+        # reset untuk ucapan berikutnya; teks final disimpan sebagai konteks prompt
+        self.history = (self.history + "".join(w.text for w in self.utt_final))[-400:]
+        self.utt_final = []
+        self.utt_id += 1
+        self.in_speech = False
+        self.silence_run = 0.0
+        self.unprocessed = 0.0
+        self.hyp.prev = []
+        # audio ucapan lama sudah dibuang, jadi tidak mungkin terulang di hipotesis berikutnya;
+        # kosongkan supaya kata yang memang diucapkan ulang ("ya ... ya") tidak ikut terbuang
+        self.hyp.committed_tail = []
+        keep = int(PRE_ROLL * SR)
+        self.buf = self.buf[-keep:]
+        self.buf_offset = self.total_samples / SR - len(self.buf) / SR
+        return upd
+
+    def _trim(self):
+        """Pangkas buffer di ujung kata final terakhir kalau buffer sudah terlalu panjang."""
+        dur = len(self.buf) / SR
+        if dur > BUFFER_TRIM and self.utt_final:
+            cut = self.utt_final[-1].end
+        elif dur > BUFFER_MAX:
+            cut = self.buf_offset + dur - BUFFER_TRIM  # darurat: tidak ada kata final sama sekali
+        else:
+            return
+        n = int((cut - self.buf_offset) * SR)
+        if n > 0:
+            self.buf = self.buf[n:]
+            self.buf_offset = cut
+
+
+# ---------------------------------------------------------------------------
+# 4. Loop utama satu sumber: baca audio -> transcriber -> callback tampilan
+# ---------------------------------------------------------------------------
+def run_stream(source, transcriber: StreamingTranscriber, on_update, stop_event: threading.Event):
+    """Jalankan sampai stop_event diset atau sumber file habis.
+    Dipisah sebagai fungsi supaya nanti tiap sumber bisa jalan di thread sendiri."""
+    source.start()
+    try:
+        while not stop_event.is_set():
+            chunk = source.read(timeout=0.1)
+            if len(chunk) == 0 and source.finished:
+                chunk = source.read(timeout=0)  # ambil sisa terakhir (hindari race)
+                for u in transcriber.add_audio(chunk):
+                    on_update(u)
+                break
+            for u in transcriber.add_audio(chunk):
+                on_update(u)
+    finally:
+        source.stop()
+        for u in transcriber.flush():
+            on_update(u)
