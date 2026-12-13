@@ -1,0 +1,26 @@
+# LiveNotes - dependensi (Python 3.10-3.12, Windows 64-bit)
+
+# ASR lokal: Whisper versi CTranslate2. Silero VAD sudah ikut di dalamnya (via onnxruntime).
+faster-whisper>=1.1
+numpy
+# Pembaca/penulis audio (m4a, wav, opus). Dipakai lewat load_audio() buatan sendiri.
+av
+
+# DLL CUDA 12 untuk GPU di Windows (dimuat otomatis oleh app/cuda_setup.py)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
+
+# Input audio: mikrofon (sounddevice) dan audio sistem via WASAPI loopback (pyaudiowpatch)
+sounddevice
+PyAudioWPatch
+
+# Evaluasi WER
+jiwer
+
+# Server UI lokal
+fastapi
+uvicorn[standard]
+pyyaml
+
+# Unduh subset FLEURS dari Hugging Face (hanya saat setup data; inferensi tetap lokal)
+huggingface_hub

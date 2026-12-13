@@ -1,0 +1,42 @@
+# Dokumen kerja pribadi (tidak masuk repo)
+CLAUDE.md
+AI_USAGE_LOG.md
+docs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment: env dibuat di luar OneDrive, jangan pernah ada di sini
+venv/
+.venv/
+env/
+
+# Audio (file besar; rekaman & dataset disimpan di luar repo)
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.ogg
+*.opus
+data/audio/
+data/fleurs/
+
+# Cache model
+.cache/
+models/
+
+# Hasil sementara (hasil final di results/ tetap di-commit)
+results/tmp/
+results/*_debug*
+*.log
+
+# Konfigurasi lokal per laptop (dibuat otomatis)
+config.yaml
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
