@@ -27,8 +27,9 @@ data/fleurs/
 .cache/
 models/
 
-# Hasil sementara (hasil final di results/ tetap di-commit)
+# Hasil sementara & sesi uji coba mikrofon (hasil eksperimen resmi di results/ tetap di-commit)
 results/tmp/
+results/live/
 results/*_debug*
 *.log
 
