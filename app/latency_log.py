@@ -33,8 +33,11 @@ class LatencyLogger:
         self.sources = sources
         self.t_start = time.perf_counter()
         self.words, self.updates, self.utts = [], [], {}
-        self.seen = {}        # (source, utt_id) -> [(key, end, t_tampil)]
+        self.seen = {}        # (konteks, source, utt_id) -> [(key, end, t_tampil)]
         self.transcript = []  # baris transkrip final
+        # Kolom tambahan untuk setiap baris, mis. {"kalimat": "s01"} saat evaluasi banyak file.
+        # Juga masuk ke kunci ucapan, karena nomor ucapan mulai dari 0 lagi di setiap file.
+        self.context: dict = {}
 
     def _t_ucap(self, source: str, stream_sec: float) -> float:
         src = self.sources[source]
@@ -44,11 +47,11 @@ class LatencyLogger:
         """Catat satu Update. Mengembalikan latency_final kata-kata yang baru final."""
         rel = round(t_display - self.t_start, 3)
         self.updates.append({
-            "t_sesi_s": rel, "sumber": u.source, "ucapan": u.utt_id, "buffer_s": round(u.buffer_s, 3),
+            **self.context, "t_sesi_s": rel, "sumber": u.source, "ucapan": u.utt_id, "buffer_s": round(u.buffer_s, 3),
             "komputasi_s": round(u.compute_s, 3), "kata_final_baru": len(u.new_final),
             "kata_partial": len(u.partial), "ucapan_selesai": u.utt_done, "final_oleh": u.final_by,
         })
-        key = (u.source, u.utt_id)
+        key = (tuple(self.context.values()), u.source, u.utt_id)
         seen = self.seen.setdefault(key, [])
         for w in u.partial + u.new_final:
             seen.append((w.key, w.end, t_display))
@@ -56,7 +59,7 @@ class LatencyLogger:
         # latency ucapan: tampilan pertama untuk ucapan ini
         if key not in self.utts and (u.partial or u.new_final):
             self.utts[key] = {
-                "sumber": u.source, "ucapan": u.utt_id,
+                **self.context, "sumber": u.source, "ucapan": u.utt_id,
                 "mulai_bicara_stream_s": round(u.utt_speech_start, 3),
                 "latency_tampil_pertama_s": round(t_display - self._t_ucap(u.source, u.utt_speech_start), 3),
             }
@@ -68,7 +71,7 @@ class LatencyLogger:
             lat = t_display - t_ucap
             lats.append(lat)
             self.words.append({
-                "sumber": u.source, "ucapan": u.utt_id, "kata": w.text.strip(),
+                **self.context, "sumber": u.source, "ucapan": u.utt_id, "kata": w.text.strip(),
                 "mulai_s": round(w.start, 3), "akhir_s": round(w.end, 3),
                 "latency_awal_s": round(first - t_ucap, 3), "latency_final_s": round(lat, 3),
                 "final_oleh": u.final_by,
@@ -78,7 +81,7 @@ class LatencyLogger:
             text = "".join(w.text for w in u.utt_final).strip()
             if text:
                 self.transcript.append(
-                    {"sumber": u.source, "ucapan": u.utt_id, "mulai_s": round(u.utt_speech_start, 2), "teks": text})
+                    {**self.context, "sumber": u.source, "ucapan": u.utt_id, "mulai_s": round(u.utt_speech_start, 2), "teks": text})
             self.seen.pop(key, None)
         return lats
 
