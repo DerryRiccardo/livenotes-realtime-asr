@@ -1,0 +1,34 @@
+{
+  "nama_run": "fleurs_baseline_offline",
+  "waktu_run": "2026-12-13T23:19:55",
+  "manifest": "eval/manifests/fleurs_id_test_50_seed42.json",
+  "jumlah_item": 50,
+  "mode": "offline",
+  "konfigurasi": {
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "id",
+    "beam_size": 5,
+    "min_chunk": 1.0,
+    "silence_end": 0.6,
+    "prompt_riwayat": true
+  },
+  "perangkat": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "wer_korpus": 0.0764,
+  "S": 67,
+  "D": 6,
+  "I": 13,
+  "H": 1052,
+  "N": 1125,
+  "wer_korpus_tanpa_filler": 0.0764,
+  "realtime": {
+    "durasi_audio_s": 675.48,
+    "total_komputasi_s": 23.86,
+    "rtf": 0.035
+  }
+}

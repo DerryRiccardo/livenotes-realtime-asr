@@ -1,0 +1,83 @@
+﻿kalimat,tipe,referensi,output,S,D,I
+fleurs_1663,Insertion,,hai,0,0,1
+fleurs_1663,Substitution,chili,cili,1,0,0
+fleurs_1663,Substitution,cochamó,koosama,1,0,0
+fleurs_1663,Substitution,raksasa,rangkasa,1,0,0
+fleurs_1675,Substitution+Deletion,di samping,disamping,1,1,0
+fleurs_1675,Substitution,sie,c,1,0,0
+fleurs_1678,Substitution,sacks,sack,1,0,0
+fleurs_1678,Substitution,tetap,tak,1,0,0
+fleurs_1685,Insertion+Substitution,sebagai contoh,terima kasih telah menonton,2,0,2
+fleurs_1704,Deletion,timbuktu,,0,1,0
+fleurs_1708,Substitution,huhne,hune,1,0,0
+fleurs_1708,Deletion,dan posisinya,,0,2,0
+fleurs_1708,Substitution,davey,devi,1,0,0
+fleurs_1708,Substitution,lamb,lem,1,0,0
+fleurs_1708,Insertion+Substitution,davey,ed devi,1,0,1
+fleurs_1712,Insertion,,hai,0,0,1
+fleurs_1712,Substitution,sundarbans,sudarbans,1,0,0
+fleurs_1712,Substitution,rusa bintik,berusaha pintik,2,0,0
+fleurs_1714,Substitution,mengubah,mempas,1,0,0
+fleurs_1717,Substitution,bawah,bau,1,0,0
+fleurs_1717,Substitution,perairan,peralianan,1,0,0
+fleurs_1729,Substitution,bennet,bennett,1,0,0
+fleurs_1729,Substitution,carolina,california,1,0,0
+fleurs_1729,Deletion,tetapi,,0,1,0
+fleurs_1729,Substitution,dijadikan,menjadikan,1,0,0
+fleurs_1738,Deletion,ke,,0,1,0
+fleurs_1738,Substitution+Deletion,t rex,trex,1,1,0
+fleurs_1746,Deletion,dari matahari,,0,2,0
+fleurs_1748,Insertion,,lebih,0,0,1
+fleurs_1748,Insertion,,menit,0,0,1
+fleurs_1769,Insertion+Substitution,ketiga sm,ke tiga sebelum masehi,2,0,2
+fleurs_1769,Insertion+Substitution,firaun,fir aun,1,0,1
+fleurs_1779,Deletion,presiden,,0,1,0
+fleurs_1779,Substitution,erdoäÿan,erdogan,1,0,0
+fleurs_1780,Insertion,,hai,0,0,1
+fleurs_1780,Insertion+Substitution,kundalini yoga,kundai ini juga,2,0,1
+fleurs_1780,Insertion+Substitution,kundalini,kundai ini,1,0,1
+fleurs_1780,Substitution,yoga,juga,1,0,0
+fleurs_1780,Substitution,pernapasan,pernafasan,1,0,0
+fleurs_1782,Substitution+Deletion,di selang,diselang,1,1,0
+fleurs_1782,Deletion,masa tak,,0,2,0
+fleurs_1782,Substitution,terpopuler,terpopulasi,1,0,0
+fleurs_1782,Substitution+Deletion,di selang,diselang,1,1,0
+fleurs_1787,Substitution,blog,blok,1,0,0
+fleurs_1804,Deletion,mengemukakan,,0,1,0
+fleurs_1809,Substitution,bantalan,pantalan,1,0,0
+fleurs_1809,Substitution,trek,thread,1,0,0
+fleurs_1809,Substitution,trek,thread,1,0,0
+fleurs_1809,Substitution,bagian,keputian,1,0,0
+fleurs_1812,Deletion,kematian,,0,1,0
+fleurs_1820,Substitution,orangorang,orang,1,0,0
+fleurs_1842,Substitution,rachis,racis,1,0,0
+fleurs_1842,Deletion,â,,0,1,0
+fleurs_1842,Substitution+Deletion,barbule â,barbul,1,1,0
+fleurs_1842,Substitution,rachis,racis,1,0,0
+fleurs_1846,Insertion,,terlampung,0,0,1
+fleurs_1846,Insertion,,baling,0,0,1
+fleurs_1854,Substitution+Deletion,belas gmt,puluh,1,1,0
+fleurs_1858,Substitution,danielle lantagne,daniele latakne,2,0,0
+fleurs_1866,Substitution,pengemudi memakai sepatu,pemengemudi menggunakan sebatu,3,0,0
+fleurs_1867,Insertion+Substitution,karbondioksida,karbon dioksida,1,0,1
+fleurs_1867,Insertion,,dalam penuh,0,0,2
+fleurs_1867,Substitution,bernapas,bernafas,1,0,0
+fleurs_1906,Deletion,menutup,,0,1,0
+fleurs_1912,Substitution,prancis,perancis,1,0,0
+fleurs_1912,Substitution,resor,reserve,1,0,0
+fleurs_1937,Substitution+Deletion,dari delapan ratus ribu,nol,1,3,0
+fleurs_1937,Substitution,pakta,fakta,1,0,0
+fleurs_1937,Insertion+Substitution,sovietpolandia,soviet polandia,1,0,1
+fleurs_1963,Substitution,lembap,lembab,1,0,0
+fleurs_1968,Insertion+Substitution,pesiar,besi air,1,0,1
+fleurs_1968,Substitution+Deletion,di atas,diatas,1,1,0
+fleurs_1968,Substitution,pesiarnya,besiarnya,1,0,0
+fleurs_1983,Substitution,civilis,sivilis,1,0,0
+fleurs_1983,Substitution,civis,sivis,1,0,0
+fleurs_1983,Substitution,civitas,sivitas,1,0,0
+fleurs_1983,Insertion+Substitution,kotanegara,kota negara,1,0,1
+fleurs_1984,Substitution,kecelakaan,keselakaan,1,0,0
+fleurs_1998,Substitution,sisik,sisi,1,0,0
+fleurs_1998,Substitution,trex,tiraik,1,0,0
+fleurs_2003,Substitution+Deletion,hong kong,hongkong,1,1,0
+fleurs_2009,Deletion,ada di,,0,2,0
