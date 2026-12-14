@@ -43,6 +43,8 @@ VAD_NEG_THRESHOLD = 0.35  # di bawah ini baru dihitung hening (histeresis, sama 
 SILENCE_END = 0.6      # hening sepanjang ini menutup satu ucapan
 PRE_ROLL = 0.3         # simpan 0,3 s audio sebelum suara terdeteksi (awal kata sering pelan)
 VAD_WINDOW = 512       # Silero menilai per 512 sampel = 32 ms
+MAX_TOKENS_PER_SEC = 12      # batas output Whisper per detik audio (anti halusinasi berulang)
+COMPRESSION_RATIO_MAX = 2.4  # segmen dengan rasio kompresi di atas ini = teks berulang
 
 
 @dataclass
@@ -75,6 +77,11 @@ class WhisperASR:
         self.lock = threading.Lock()
 
     def transcribe(self, audio: np.ndarray, prompt: str = "") -> list[Word]:
+        # Batas token sebanding panjang audio. Orang bicara cepat pun jarang > 8 token/detik,
+        # jadi batas 12 token/detik + 10 hanya memotong output yang "macet" berulang
+        # ("semuanya semuanya semuanya ..."). Maks 300 supaya prompt (+-100 token) tetap muat
+        # dalam batas 448 token decoder Whisper.
+        max_tokens = min(int(len(audio) / SR * MAX_TOKENS_PER_SEC) + 10, 300)
         with self.lock:
             segments, _ = self.model.transcribe(
                 audio,
@@ -85,11 +92,21 @@ class WhisperASR:
                 hotwords=self.hotwords,            # istilah yang sering salah dengar
                 condition_on_previous_text=False,  # buffer pendek; konteks lewat prompt saja
                 vad_filter=False,                  # VAD sudah kita jalankan sendiri
+                # Bawaan faster-whisper: kalau hasil terlihat berulang, decoding diulang sampai
+                # 6x dengan temperature lebih tinggi -> satu putaran bisa 6x lebih lambat dan
+                # menahan GPU untuk sumber lain. Di mode streaming kita pakai satu decoding saja
+                # (temperature 0) dan membuang segmen yang berulang (lihat di bawah).
+                temperature=0.0,
+                max_new_tokens=max_tokens,
             )
             words = []
             for seg in segments:  # generator: inferensi sebenarnya terjadi saat diiterasi
                 # Aturan "hening" bawaan Whisper: no_speech tinggi DAN keyakinan rendah
                 if seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
+                    continue
+                # Teks yang sangat berulang mudah dikompres (rasio tinggi). Whisper sendiri
+                # memakai ambang 2,4 sebagai tanda halusinasi berulang -> buang segmennya.
+                if seg.compression_ratio > COMPRESSION_RATIO_MAX:
                     continue
                 for w in seg.words or []:
                     words.append(Word(w.start, w.end, w.word))
