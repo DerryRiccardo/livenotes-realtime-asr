@@ -3,7 +3,7 @@ Keadaan server di satu tempat. Hanya ada satu objek `state` untuk seluruh server
 aplikasi ini dipakai satu orang di laptopnya sendiri (satu model, paling banyak satu sesi).
 
 Status sesi:
-    loading   -> model sedang dimuat
+    loading   -> model sedang dimuat / diunduh
     idle      -> siap, menunggu Start
     listening -> sesi berjalan
     stopping  -> Stop ditekan, ucapan terakhir sedang difinalkan
@@ -16,26 +16,24 @@ from dataclasses import dataclass, field
 from server.utils.broadcaster import Broadcaster
 
 
-@dataclass
-class ModelConfig:
-    name: str = "large-v3-turbo"
-    device: str = "cuda"
-    compute_type: str = "float16"
-
-    def label(self) -> str:
-        return f"{self.name} ({self.device}, {self.compute_type})"
+def model_label(cfg: dict) -> str:
+    m = cfg["model"]
+    return f"{m['nama']} ({m['perangkat']}, {m['compute_type']})"
 
 
 @dataclass
 class AppState:
-    model_config: ModelConfig = field(default_factory=ModelConfig)
-    asr: object = None                 # WhisperASR, dimuat sekali saat server mulai
+    config: dict = field(default_factory=dict)   # isi config.yaml (lihat config_service)
+    gpu: dict = field(default_factory=dict)      # {"tersedia": bool, "nama": str | None}
+    asr: object = None                 # WhisperASR yang sedang dimuat
+    text_filter: object = None         # TextFilter sesuai toggle filter di Settings
     status: str = "loading"
     message: str = "Memuat model..."
     session: object = None             # LiveSession aktif / terakhir
     last_summary: dict | None = None
+    level_meter: object = None         # LevelMeter untuk "Tes suara" di Settings
     broadcaster: Broadcaster = field(default_factory=Broadcaster)
-    # start/stop bisa datang dari request berbeda (dan dari thread pemantau file)
+    # start/stop/simpan pengaturan bisa datang dari request berbeda (dan thread pemantau file)
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 

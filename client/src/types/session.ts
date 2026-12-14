@@ -16,12 +16,6 @@ export interface StatusData {
   mulai: string | null;
 }
 
-export interface StartPayload {
-  mic: number | null;
-  loopback: number | null;
-  use_loopback: boolean;
-}
-
 export interface Device {
   index: number;
   nama: string;

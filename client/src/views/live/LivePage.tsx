@@ -8,7 +8,7 @@ export default function LivePage() {
 
   return (
     <>
-      <SessionHeader status={live.status} startedAt={page.startedAt} isIdle={page.isIdle} devices={page.devices} source={page.source} />
+      <SessionHeader status={live.status} startedAt={page.startedAt} isIdle={page.isIdle} audio={page.audio} />
 
       {live.status?.status === 'error' && (
         <p className="mx-auto mt-8 max-w-3xl rounded-xl border border-rec/30 bg-rec/5 px-4 py-3 text-sm text-rec">

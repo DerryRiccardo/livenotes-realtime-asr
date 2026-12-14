@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useLiveSession } from '@/contexts';
-import { useDevices, useElapsed, useSessionControls } from '@/hooks';
+import { useElapsed, useSessionControls, useSettings } from '@/hooks';
 import { exportService, type ExportFormat } from '@/services';
 import type { ViewMode } from '@/types';
 
@@ -12,12 +12,14 @@ export function useLivePage() {
   const isListening = status === 'listening';
   const isIdle = status === 'idle';
 
+  // Perangkat audio & tampilan awal diambil dari config.yaml (halaman Pengaturan)
+  const settings = useSettings(live.connected);
   const [view, setView] = useState<ViewMode>('terfilter');
-  const [mic, setMic] = useState<number | null>(null); // null = default Windows
-  const [loopback, setLoopback] = useState<number | null>(null);
-  const [useLoopback, setUseLoopback] = useState(true);
+  const defaultView = settings.data?.config.filter.tampilan;
+  useEffect(() => {
+    if (defaultView) setView(defaultView);
+  }, [defaultView]);
 
-  const devices = useDevices(live.connected && status !== 'loading');
   const controls = useSessionControls();
   const running = useElapsed(live.status?.mulai ?? null, isListening);
   // Durasi: berjalan saat merekam; setelah selesai pakai durasi dari ringkasan server;
@@ -28,7 +30,7 @@ export function useLivePage() {
 
   const toggleRecording = () => {
     if (isListening) controls.stop.mutate();
-    else controls.start.mutate({ mic, loopback, use_loopback: useLoopback });
+    else controls.start.mutate();
   };
 
   const download = (format: ExportFormat) => exportService.download(format, view);
@@ -44,8 +46,7 @@ export function useLivePage() {
     startedAt,
     view,
     setView,
-    devices: devices.data,
-    source: { mic, setMic, loopback, setLoopback, useLoopback, setUseLoopback },
+    audio: settings.data?.config.audio,
     toggleRecording,
     canToggle: (isIdle || isListening) && !controls.isPending && live.connected,
     download,

@@ -4,7 +4,9 @@ Titik masuk server LiveNotes. Hanya diakses dari laptop sendiri (127.0.0.1), tan
 Menjalankan:
     python -m server.main            # lalu buka http://127.0.0.1:8000
     python -m server.main --open     # sekaligus membuka browser
-    python -m server.main --device cpu --model small
+
+Model, perangkat audio, hotwords, dan filter diatur di halaman Settings (disimpan ke
+config.yaml), bukan lewat argumen.
 
 Mode development client: jalankan server ini, lalu `npm run dev` di folder client/
 (Vite meneruskan /api dan /ws ke port 8000). Mode pakai: `npm run build` sekali, lalu
@@ -27,8 +29,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from server.routes import device_route, export_route, session_route, ws_route
-from server.services.model_service import load_model
+from server.routes import device_route, export_route, session_route, settings_route, ws_route
+from server.services import config_service, level_service, settings_service
+from server.services.model_service import reload_model_async
 from server.state import state
 from server.utils.response import AppException
 
@@ -38,11 +41,16 @@ CLIENT_DIST = ROOT / "client" / "dist"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Simpan event loop untuk Broadcaster (pesan dari thread audio -> WebSocket), lalu muat
-    # model di thread terpisah supaya halaman sudah bisa dibuka selama model dimuat.
+    # Simpan event loop untuk Broadcaster (pesan dari thread audio -> WebSocket).
     state.broadcaster.bind(asyncio.get_running_loop())
-    threading.Thread(target=load_model, daemon=True).start()
+    # Baca config.yaml (dibuat otomatis kalau belum ada, dengan default sesuai ada/tidaknya GPU)
+    state.gpu = config_service.detect_gpu()
+    state.config = config_service.load_config(state.gpu["tersedia"])
+    state.text_filter = settings_service.build_filter(state.config)
+    # Model dimuat di thread terpisah supaya halaman sudah bisa dibuka selama model dimuat.
+    reload_model_async()
     yield
+    level_service.stop_level_test()
 
 
 app = FastAPI(title="LiveNotes API", lifespan=lifespan)
@@ -75,6 +83,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 app.include_router(session_route.router, prefix="/api/session", tags=["Session"])
 app.include_router(device_route.router, prefix="/api/devices", tags=["Devices"])
 app.include_router(export_route.router, prefix="/api/export", tags=["Export"])
+app.include_router(settings_route.router, prefix="/api/settings", tags=["Settings"])
 app.include_router(ws_route.router)
 
 # --- halaman React hasil build (client/dist) ----------------------------------
@@ -97,15 +106,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1", help="127.0.0.1 = hanya laptop ini")
     ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--model", default="large-v3-turbo")
-    ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
-    ap.add_argument("--compute-type", default=None, help="default: float16 (cuda) / int8 (cpu)")
     ap.add_argument("--open", action="store_true", help="buka browser otomatis")
     args = ap.parse_args()
-
-    cfg = state.model_config
-    cfg.name, cfg.device = args.model, args.device
-    cfg.compute_type = args.compute_type or ("float16" if args.device == "cuda" else "int8")
 
     url = f"http://{args.host}:{args.port}"
     print(f"LiveNotes: {url}  (Ctrl+C untuk berhenti)")

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 
 import type {
+  AudioLevels,
   ServerMessage,
   SessionSummary,
   StatusData,
@@ -24,13 +25,16 @@ interface LiveState {
   medianLatency: number | null;
   summary: SessionSummary | null;
   error: string | null;
+  levels: AudioLevels | null; // tes suara di halaman Pengaturan (null = tidak berjalan)
 }
 
 type Action =
   | { type: 'status'; data: StatusData }
   | { type: 'update'; data: TranscriptUpdate }
   | { type: 'summary'; data: SessionSummary }
-  | { type: 'error'; message: string };
+  | { type: 'error'; message: string }
+  | { type: 'level'; data: AudioLevels }
+  | { type: 'level_stop' };
 
 const initialState: LiveState = {
   status: null,
@@ -39,6 +43,7 @@ const initialState: LiveState = {
   medianLatency: null,
   summary: null,
   error: null,
+  levels: null,
 };
 
 function reducer(state: LiveState, action: Action): LiveState {
@@ -76,6 +81,10 @@ function reducer(state: LiveState, action: Action): LiveState {
       return { ...state, summary: action.data };
     case 'error':
       return { ...state, error: action.message };
+    case 'level':
+      return { ...state, levels: action.data };
+    case 'level_stop':
+      return { ...state, levels: null };
   }
 }
 
@@ -98,6 +107,7 @@ export function useLiveSocket() {
         const msg = JSON.parse(event.data as string) as ServerMessage;
         if (msg.type === 'update') pendingAcks.current.push(msg.data.seq);
         if (msg.type === 'error') dispatch({ type: 'error', message: msg.data.message });
+        else if (msg.type === 'level_stop') dispatch({ type: 'level_stop' });
         else dispatch(msg);
       };
       ws.onclose = () => {

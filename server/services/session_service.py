@@ -28,7 +28,7 @@ from app.asr_engine import StreamingTranscriber, run_stream
 from app.audio_capture import FileSource, LoopbackSource, MicSource
 from app.filters import TextFilter
 from app.latency_log import LatencyLogger
-from server.state import state
+from server.state import model_label, state
 from server.utils.response import AppException
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -140,6 +140,12 @@ class LiveSession:
         for t in self.threads:
             t.join()
         session_s = max((tr.total_samples for tr in self.transcribers), default=0) / 16000
+        # Sesi terakhir tetap disimpan (untuk ekspor transkrip), tetapi model tidak lagi
+        # dibutuhkan. Lepas referensinya supaya saat model diganti di Settings, model lama
+        # benar-benar keluar dari VRAM (terukur: tanpa ini +-580 MB model small tertahan).
+        self.asr = None
+        for tr in self.transcribers:
+            tr.asr = None
         summary = self.logger.close(session_s)
         summary["jeda_ui_ack"] = self._ui_stats()
         (self.out_dir / "ringkasan.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
@@ -165,12 +171,10 @@ class LiveSession:
 # =========================================================================
 # Fungsi yang dipanggil routes
 # =========================================================================
-_text_filter = TextFilter()
-
-
 def status_data() -> dict:
     s = state.session
-    return {"status": state.status, "message": state.message, "model": state.model_config.label(),
+    return {"status": state.status, "message": state.message,
+            "model": model_label(state.config) if state.config else "",
             "sumber": s.describe_sources() if s else [],
             "mulai": s.started_at.isoformat(timespec="seconds") if s else None}
 
@@ -180,20 +184,36 @@ def set_status(status: str, message: str = ""):
     state.broadcaster.emit({"type": "status", "data": status_data()})
 
 
-def start_session(mic=None, loopback=None, use_loopback=True, file=None) -> dict:
+def start_session(file=None) -> dict:
+    """Mulai sesi dengan perangkat audio dari config.yaml (diatur di halaman Settings).
+    `file` hanya untuk mode putar ulang (uji tanpa mikrofon)."""
+    from server.services import device_service, level_service
+
     with state.lock:
         if state.status != "idle":
             raise AppException(409, f"Tidak bisa mulai saat status '{state.status}'", "SESSION_NOT_IDLE")
+        # Tes suara di Settings memakai perangkat yang sama -> tutup dulu
+        level_service.stop_level_test()
+        audio = state.config["audio"]
+        mic = device_service.resolve_mic(audio["mikrofon"])
+        loopback = device_service.resolve_loopback(audio["loopback"]) if audio["pakai_loopback"] else None
+        # Perangkat yang disimpan bisa sudah dicabut -> pakai default Windows dan beri tahu
+        warnings = []
+        if audio["mikrofon"] and mic is None:
+            warnings.append(f"Mikrofon '{audio['mikrofon']}' tidak ditemukan, memakai default Windows.")
+        if audio["pakai_loopback"] and audio["loopback"] and loopback is None:
+            warnings.append(f"Output '{audio['loopback']}' tidak ditemukan, memakai default Windows.")
+
         state.last_summary = None
         try:
-            session = LiveSession(state.asr, state.broadcaster.emit, _text_filter, mic=mic,
-                                  loopback=loopback, use_loopback=use_loopback, file=file)
+            session = LiveSession(state.asr, state.broadcaster.emit, state.text_filter, mic=mic,
+                                  loopback=loopback, use_loopback=audio["pakai_loopback"], file=file)
             session.start()
         except Exception as e:  # noqa: BLE001 - mis. perangkat audio tidak ada / dicabut
             traceback.print_exc()
             raise AppException(500, f"Gagal membuka audio: {e}", "AUDIO_OPEN_FAILED")
         state.session = session
-        set_status("listening", "Mendengarkan. Silakan bicara.")
+        set_status("listening", " ".join(["Mendengarkan. Silakan bicara.", *warnings]))
     # mode file: hentikan otomatis saat file selesai diputar
     threading.Thread(target=_watch_finish, args=(session,), daemon=True).start()
     return status_data()

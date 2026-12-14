@@ -33,7 +33,7 @@ export default function TranscriptTimeline({ utterances, view, isListening }: Tr
         <p className="mt-1 max-w-sm text-[13px] text-muted">
           {isListening
             ? 'Teks abu-abu muncul saat kamu bicara, lalu menjadi hitam setelah final.'
-            : 'Pilih sumber audio di atas, lalu tekan tombol rekam di bawah.'}
+            : 'Tekan tombol rekam di bawah untuk mulai.'}
         </p>
       </div>
     );

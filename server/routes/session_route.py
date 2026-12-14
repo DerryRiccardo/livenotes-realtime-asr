@@ -19,8 +19,8 @@ def get_status():
 
 
 @router.post("/start", response_model=SuccessResponse[StatusData])
-def start(body: StartRequest):
-    data = session_service.start_session(body.mic, body.loopback, body.use_loopback, body.file)
+def start(body: StartRequest = StartRequest()):
+    data = session_service.start_session(body.file)
     return SuccessResponse(message="Sesi dimulai", data=data)
 
 
