@@ -36,6 +36,9 @@ class LatencyLogger:
         self.words, self.updates, self.utts = [], [], {}
         self.seen = {}        # (konteks, source, utt_id) -> [(key, end, t_tampil)]
         self.transcript = []  # baris transkrip final
+        # Opsional: TextFilter. Kalau diisi, transkrip disimpan dalam dua versi
+        # (mentah + terfilter). Versi mentah selalu disimpan.
+        self.text_filter = None
         # Kolom tambahan untuk setiap baris, mis. {"kalimat": "s01"} saat evaluasi banyak file.
         # Juga masuk ke kunci ucapan, karena nomor ucapan mulai dari 0 lagi di setiap file.
         self.context: dict = {}
@@ -87,8 +90,11 @@ class LatencyLogger:
         if u.utt_done:
             text = "".join(w.text for w in u.utt_final).strip()
             if text:
-                self.transcript.append(
-                    {**self.context, "sumber": u.source, "ucapan": u.utt_id, "mulai_s": round(u.utt_speech_start, 2), "teks": text})
+                row = {**self.context, "sumber": u.source, "ucapan": u.utt_id,
+                       "mulai_s": round(u.utt_speech_start, 2), "teks": text}
+                if self.text_filter is not None:
+                    row["teks_terfilter"] = self.text_filter.apply(text).text
+                self.transcript.append(row)
             self.seen.pop(key, None)
         return lats
 
@@ -99,10 +105,15 @@ class LatencyLogger:
         self._csv("putaran.csv", self.updates)
         self._csv("ucapan.csv", list(self.utts.values()))
         self._csv("transkrip.csv", self.transcript)
-        with open(self.dir / "transkrip.txt", "w", encoding="utf-8") as f:
-            for t in self.transcript:
-                m, s = divmod(int(t["mulai_s"]), 60)
-                f.write(f"[{m:02d}:{s:02d}] {t['sumber']}: {t['teks']}\n")
+        versions = [("transkrip.txt", "teks")]
+        if self.text_filter is not None:
+            versions.append(("transkrip_terfilter.txt", "teks_terfilter"))
+        for name, col in versions:
+            with open(self.dir / name, "w", encoding="utf-8") as f:
+                for t in self.transcript:
+                    m, s = divmod(int(t["mulai_s"]), 60)
+                    if t[col]:
+                        f.write(f"[{m:02d}:{s:02d}] {t['sumber']}: {t[col]}\n")
 
         compute = sum(r["komputasi_s"] for r in self.updates)
         summary = {

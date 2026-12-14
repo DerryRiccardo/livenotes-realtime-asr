@@ -42,8 +42,11 @@ class TerminalPrinter:
     permanen. Lock mencegah dua thread menulis ke layar bersamaan.
     """
 
-    def __init__(self):
+    def __init__(self, text_filter=None):
         self.lock = threading.Lock()
+        # Filter hanya untuk teks FINAL; teks partial (abu-abu) tetap mentah karena masih
+        # bisa berubah. None = tampilkan teks mentah.
+        self.text_filter = text_filter
 
     def show(self, u, t_rel: float, lats: list[float]):
         """t_rel = detik sejak sesi dimulai, saat ucapan ini mulai diucapkan."""
@@ -52,6 +55,10 @@ class TerminalPrinter:
         prefix_plain = f"[{m:02d}:{s:02d}] {u.source}: "
         prefix = f"{BOLD}{color}{prefix_plain}{RESET}"
         final = "".join(w.text for w in u.utt_final).strip()
+        if self.text_filter is not None and final:
+            # filter seluruh teks final ucapan (bukan hanya kata baru), karena aturan
+            # konteks butuh kata sebelum/sesudahnya ("anjing lu", "kucing sama anjing")
+            final = self.text_filter.apply(final).text
         with self.lock:
             if u.utt_done:
                 info = f"  {DIM}(latency final rata-rata {sum(lats) / len(lats):.2f} s){RESET}" if lats else ""
@@ -85,6 +92,9 @@ def main():
     ap.add_argument("--min-chunk", type=float, default=1.0)
     ap.add_argument("--silence-end", type=float, default=0.6)
     ap.add_argument("--speed", type=float, default=1.0, help="HANYA debugging; eksperimen resmi = 1")
+    ap.add_argument("--raw", action="store_true", help="tampilkan teks mentah (tanpa filter)")
+    ap.add_argument("--no-filler-filter", action="store_true", help="jangan buang filler")
+    ap.add_argument("--no-censor", action="store_true", help="jangan sensor kata kasar")
     ap.add_argument("--seconds", type=float, default=None, help="berhenti otomatis setelah N detik")
     ap.add_argument("--out", default=None, help="folder hasil (default results/live/<waktu>)")
     args = ap.parse_args()
@@ -128,7 +138,10 @@ def main():
 
     out = Path(args.out) if args.out else ROOT / "results" / "live" / datetime.now().strftime("%Y%m%d_%H%M%S")
     logger = LatencyLogger(out, {s.label: s for s in sources})
-    printer = TerminalPrinter()
+    from app.filters import TextFilter
+    text_filter = TextFilter(remove_fillers=not args.no_filler_filter, censor=not args.no_censor)
+    logger.text_filter = text_filter  # transkrip mentah + terfilter sama-sama disimpan
+    printer = TerminalPrinter(None if args.raw else text_filter)
     session_t0 = time.perf_counter()
 
     def on_update(u):
