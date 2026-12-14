@@ -1,6 +1,6 @@
 import { FileDown, FileText, Loader2, Mic, Square } from 'lucide-react';
 
-import { Button, Segmented } from '@/components';
+import { Button, Segmented, Tooltip } from '@/components';
 import { formatClock, formatSeconds } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import type { ExportFormat } from '@/services';
@@ -30,7 +30,7 @@ export default function ControlDock(props: ControlDockProps) {
 
   return (
     <div className="fixed inset-x-0 bottom-6 z-30 flex justify-center px-4">
-      <div className="flex max-w-full items-center gap-2 overflow-x-auto rounded-2xl border border-line/80 bg-surface/95 p-2 shadow-dock backdrop-blur">
+      <div className="flex max-w-full items-center gap-3 overflow-x-auto rounded-2xl border border-line/80 bg-surface/95 py-2.5 pr-3 pl-2.5 shadow-dock backdrop-blur sm:gap-4 sm:overflow-visible sm:pr-4">
         <Button
           size="round"
           variant={listening ? 'danger' : 'primary'}
@@ -48,7 +48,7 @@ export default function ControlDock(props: ControlDockProps) {
           )}
         </Button>
 
-        <div className="flex items-center gap-2.5 px-2 whitespace-nowrap">
+        <div className="flex min-w-[150px] items-center gap-3 px-1 whitespace-nowrap">
           <LiveBars active={listening} />
           <div className="leading-tight">
             <p className={cn('text-[13px] font-medium', listening && 'text-rec')}>{STATUS_TEXT[status]}</p>
@@ -56,7 +56,7 @@ export default function ControlDock(props: ControlDockProps) {
           </div>
         </div>
 
-        <div className="hidden items-center sm:flex">
+        <div className="hidden items-center gap-3 sm:flex sm:gap-4">
           <Divider />
           <Metric label="Latency" value={formatSeconds(lastLatency)} />
           <Metric label="Median" value={formatSeconds(medianLatency)} />
@@ -66,38 +66,52 @@ export default function ControlDock(props: ControlDockProps) {
         <Segmented value={view} options={VIEW_OPTIONS} onChange={onViewChange} />
 
         <Divider />
-        <Button
-          size="icon"
-          variant="ghost"
-          disabled={!props.canExport}
-          onClick={() => props.onExport('md')}
-          title="Ekspor Markdown (.md)"
-          aria-label="Ekspor Markdown"
-        >
-          <FileDown className="size-[18px]" />
-        </Button>
-        <Button
-          size="icon"
-          variant="ghost"
-          disabled={!props.canExport}
-          onClick={() => props.onExport('txt')}
-          title="Ekspor teks (.txt)"
-          aria-label="Ekspor teks"
-        >
-          <FileText className="size-[18px]" />
-        </Button>
+        <div className="flex items-center gap-1">
+          <Tooltip label={exportHint('Markdown (.md)', 'rapi dibuka di Notion / Obsidian', props.canExport)}>
+            <Button
+              size="icon"
+              variant="ghost"
+              disabled={!props.canExport}
+              onClick={() => props.onExport('md')}
+              aria-label="Ekspor Markdown"
+            >
+              <FileDown className="size-[18px]" />
+            </Button>
+          </Tooltip>
+          <Tooltip label={exportHint('teks biasa (.txt)', 'bisa dibuka di aplikasi apa saja', props.canExport)}>
+            <Button
+              size="icon"
+              variant="ghost"
+              disabled={!props.canExport}
+              onClick={() => props.onExport('txt')}
+              aria-label="Ekspor teks"
+            >
+              <FileText className="size-[18px]" />
+            </Button>
+          </Tooltip>
+        </div>
       </div>
     </div>
   );
 }
 
 function Divider() {
-  return <span className="mx-1 h-7 w-px shrink-0 bg-line" />;
+  return <span className="h-7 w-px shrink-0 bg-line" />;
+}
+
+/** Isi tooltip tombol ekspor: format, kegunaan, dan kapan tombolnya aktif. */
+function exportHint(format: string, note: string, enabled: boolean) {
+  return (
+    <>
+      Unduh catatan sebagai {format} ke folder Downloads
+      <span className="block text-white/60">{enabled ? note : 'Aktif setelah rekaman dihentikan'}</span>
+    </>
+  );
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[64px] px-2 leading-tight">
+    <div className="min-w-[72px] px-1 leading-tight">
       <p className="text-[11px] text-muted">{label}</p>
       <p className="font-mono text-[13px] font-medium tabular-nums">{value}</p>
     </div>

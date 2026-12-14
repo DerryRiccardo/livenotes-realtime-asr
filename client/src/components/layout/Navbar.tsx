@@ -30,10 +30,13 @@ export default function Navbar({ model, connected }: NavbarProps) {
               {model}
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5" title="Koneksi ke server lokal">
-            <span className={cn('size-1.5 rounded-full', connected ? 'bg-ok' : 'bg-rec')} />
-            <span className="hidden sm:inline">{connected ? 'Terhubung' : 'Terputus'}</span>
-          </span>
+          {/* Hanya muncul kalau server lokal mati / tertutup, supaya pengguna tahu kenapa tombol tidak jalan */}
+          {!connected && (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-rec/10 px-2.5 py-1 text-rec">
+              <span className="size-1.5 rounded-full bg-rec" />
+              <span className="hidden sm:inline">Server terputus</span>
+            </span>
+          )}
         </div>
       </div>
     </header>

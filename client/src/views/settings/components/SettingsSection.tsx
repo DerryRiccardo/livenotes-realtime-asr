@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 export function SettingsSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-line bg-surface shadow-card">
-      <header className="border-b border-line px-5 py-4 sm:px-6">
-        <h2 className="text-[15px] font-semibold">{title}</h2>
-        <p className="mt-0.5 text-[13px] text-muted">{description}</p>
+      <header className="border-b border-line px-5 py-5 sm:px-6">
+        <h2 className="font-serif text-[22px] leading-tight font-semibold tracking-tight">{title}</h2>
+        <p className="mt-1 text-[13px] text-muted">{description}</p>
       </header>
       <div className="divide-y divide-line">{children}</div>
     </section>

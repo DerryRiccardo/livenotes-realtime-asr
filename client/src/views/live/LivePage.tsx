@@ -1,4 +1,5 @@
 import { ControlDock, SessionHeader, SummaryPanel, TranscriptTimeline } from './components';
+import { STATUS_TEXT } from './LivePage.constants';
 import { useLivePage } from './useLivePage';
 
 /** Halaman utama: header catatan, ringkasan (setelah selesai), timeline transkrip, dock kontrol. */
@@ -23,7 +24,14 @@ export default function LivePage() {
 
       {live.summary && <SummaryPanel summary={live.summary} />}
 
-      <TranscriptTimeline utterances={live.utterances} view={page.view} isListening={page.isListening} />
+      <TranscriptTimeline
+        utterances={live.utterances}
+        view={page.view}
+        isListening={page.isListening}
+        onStart={page.toggleRecording}
+        canStart={page.canToggle}
+        startHint={live.connected ? STATUS_TEXT[page.status] : 'Server terputus'}
+      />
 
       <ControlDock
         status={page.status}

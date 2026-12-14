@@ -34,12 +34,24 @@ export default function SessionHeader({ status, startedAt, isIdle, audio }: Sess
         <AudioLines className="size-3.5" />
         Transkripsi real-time · berjalan lokal
       </span>
-      <h1 className="mt-5 font-serif text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-5xl">
-        Catatan Diskusi
-      </h1>
-      <p className="mt-3 text-[15px] text-muted">
-        {startedAt ? `Dimulai ${formatDateTime(startedAt)}` : 'Bicara saja, catatannya ditulis otomatis.'}
-      </p>
+      {startedAt ? (
+        <>
+          <h1 className="mt-5 font-serif text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+            Catatan Diskusi
+          </h1>
+          <p className="mt-3 text-[15px] text-muted">Dimulai {formatDateTime(startedAt)}</p>
+        </>
+      ) : (
+        <>
+          <h1 className="mt-5 max-w-2xl font-serif text-[40px] leading-[1.1] font-semibold tracking-tight sm:text-5xl">
+            Kamu fokus diskusi, <span className="text-muted">LiveNotes yang mencatat.</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+            Suaramu dan suara teman di panggilan langsung jadi teks, lengkap dengan siapa yang bicara.
+            Filler dibuang, kata kasar disensor, dan semuanya diproses di laptopmu sendiri.
+          </p>
+        </>
+      )}
 
       <dl className="mt-8 grid gap-3 text-sm">
         <MetaRow speaker="Saya">{mic}</MetaRow>
