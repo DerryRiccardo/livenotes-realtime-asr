@@ -7,10 +7,10 @@ import Logo from './Logo';
 
 interface NavbarProps {
   model: string | null;
-  connected: boolean;
+  disconnected: boolean;
 }
 
-export default function Navbar({ model, connected }: NavbarProps) {
+export default function Navbar({ model, disconnected }: NavbarProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-line/70 bg-canvas/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -31,7 +31,7 @@ export default function Navbar({ model, connected }: NavbarProps) {
             </span>
           )}
           {/* Hanya muncul kalau server lokal mati / tertutup, supaya pengguna tahu kenapa tombol tidak jalan */}
-          {!connected && (
+          {disconnected && (
             <span className="inline-flex items-center gap-1.5 rounded-lg bg-rec/10 px-2.5 py-1 text-rec">
               <span className="size-1.5 rounded-full bg-rec" />
               <span className="hidden sm:inline">Server terputus</span>

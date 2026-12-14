@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 import { useLiveSession } from '@/contexts';
 import { useElapsed, useSessionControls, useSettings } from '@/hooks';
-import { exportService, type ExportFormat } from '@/services';
+import { exportService, getErrorMessage, type ExportFormat } from '@/services';
 import type { ViewMode } from '@/types';
 
 /** Semua logika halaman sesi; komponen LivePage hanya merakit tampilan. */
@@ -25,15 +26,18 @@ export function useLivePage() {
   // Durasi: berjalan saat merekam; setelah selesai pakai durasi dari ringkasan server;
   // selain itu (mis. halaman baru dibuka) 0.
   const elapsed = isListening ? running : (live.summary?.durasi_audio_s ?? 0);
-  // Header "Dimulai ..." hanya untuk sesi yang sedang/baru saja tampil di halaman ini
-  const startedAt = isListening || live.utterances.length > 0 ? (live.status?.mulai ?? null) : null;
+  // Header "Dimulai ..." untuk sesi yang transkripnya sedang tampil (juga setelah refresh,
+  // karena transkrip dipulihkan dari localStorage)
+  const hasContent = live.utterances.length > 0 || live.summary !== null;
+  const startedAt = isListening || hasContent ? (live.sessionStart ?? live.status?.mulai ?? null) : null;
 
   const toggleRecording = () => {
     if (isListening) controls.stop.mutate();
     else controls.start.mutate();
   };
 
-  const download = (format: ExportFormat) => exportService.download(format, view);
+  const download = (format: ExportFormat) =>
+    exportService.download(format, view).catch((error) => toast.error(getErrorMessage(error)));
 
   const hasTranscript = live.utterances.some((u) => u.final_mentah);
 
@@ -51,5 +55,8 @@ export function useLivePage() {
     canToggle: (isIdle || isListening) && !controls.isPending && live.connected,
     download,
     canExport: hasTranscript && !isListening,
+    // Bersihkan layar = kembali ke tampilan awal. File di results/live/ tidak ikut dihapus.
+    clear: live.clear,
+    canClear: hasContent && !isListening && status !== 'stopping',
   };
 }

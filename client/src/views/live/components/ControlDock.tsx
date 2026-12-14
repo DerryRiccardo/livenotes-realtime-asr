@@ -1,4 +1,4 @@
-import { FileDown, FileText, Loader2, Mic, Square } from 'lucide-react';
+import { Eraser, FileDown, FileText, Loader2, Mic, Square } from 'lucide-react';
 
 import { Button, Segmented, Tooltip } from '@/components';
 import { formatClock, formatSeconds } from '@/lib/formatters';
@@ -20,6 +20,8 @@ interface ControlDockProps {
   canToggle: boolean;
   canExport: boolean;
   onExport: (format: ExportFormat) => void;
+  canClear: boolean;
+  onClear: () => void;
 }
 
 /** Dock kontrol mengambang di bawah layar: rekam/stop, status, durasi, latency, tampilan, ekspor. */
@@ -87,6 +89,18 @@ export default function ControlDock(props: ControlDockProps) {
               aria-label="Ekspor teks"
             >
               <FileText className="size-[18px]" />
+            </Button>
+          </Tooltip>
+          <Tooltip
+            label={
+              <>
+                Bersihkan layar dan kembali ke tampilan awal
+                <span className="block text-white/60">File sesi di results/live tetap tersimpan</span>
+              </>
+            }
+          >
+            <Button size="icon" variant="ghost" disabled={!props.canClear} onClick={props.onClear} aria-label="Bersihkan transkrip">
+              <Eraser className="size-[18px]" />
             </Button>
           </Tooltip>
         </div>

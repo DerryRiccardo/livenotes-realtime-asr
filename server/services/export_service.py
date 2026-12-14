@@ -17,7 +17,10 @@ def build_export(fmt: str, versi: str) -> tuple[str, str, str]:
     """Mengembalikan (isi, media_type, nama_file)."""
     session = state.session
     if session is None or not session.logger.transcript:
-        raise AppException(404, "Belum ada transkrip untuk diekspor", "NO_TRANSCRIPT")
+        # Bisa terjadi kalau server di-restart: transkrip di browser masih tampil (localStorage),
+        # tetapi server sudah tidak memegangnya. File lengkapnya tetap ada di results/live/.
+        raise AppException(404, "Transkrip ini tidak ada lagi di server (mungkin server di-restart). "
+                                "File lengkapnya ada di folder results/live/.", "NO_TRANSCRIPT")
     col = "teks_terfilter" if versi == "terfilter" else "teks"
     rows = [r for r in session.logger.transcript if r.get(col)]
     stamp = session.started_at.strftime("%Y%m%d_%H%M")

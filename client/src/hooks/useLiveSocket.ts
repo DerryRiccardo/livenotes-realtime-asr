@@ -16,10 +16,15 @@ import type {
  * (partial berubah, kata final bertambah), jadi update digabung per kunci
  * "<sumber>#<nomor ucapan>". Setelah update tergambar di layar, browser mengirim
  * {"ack": seq} supaya server bisa mengukur jeda sampai teks benar-benar terlihat.
+ *
+ * Transkrip juga disimpan di localStorage browser, supaya tidak hilang saat halaman
+ * di-refresh. Transkrip lama baru dihapus saat sesi BARU dimulai atau tombol Bersihkan
+ * ditekan. (File lengkapnya tetap tersimpan di results/live/ oleh server.)
  */
 
 interface LiveState {
   status: StatusData | null;
+  sessionStart: string | null; // waktu mulai sesi yang transkripnya sedang tampil
   utterances: Record<string, Utterance>;
   lastLatency: number | null;
   medianLatency: number | null;
@@ -34,10 +39,12 @@ type Action =
   | { type: 'summary'; data: SessionSummary }
   | { type: 'error'; message: string }
   | { type: 'level'; data: AudioLevels }
-  | { type: 'level_stop' };
+  | { type: 'level_stop' }
+  | { type: 'clear' };
 
 const initialState: LiveState = {
   status: null,
+  sessionStart: null,
   utterances: {},
   lastLatency: null,
   medianLatency: null,
@@ -49,11 +56,14 @@ const initialState: LiveState = {
 function reducer(state: LiveState, action: Action): LiveState {
   switch (action.type) {
     case 'status': {
-      // Sesi baru dimulai -> kosongkan transkrip dan ringkasan sesi sebelumnya
-      const started = action.data.status === 'listening' && state.status?.status !== 'listening';
-      return started
-        ? { ...initialState, status: action.data }
-        : { ...state, status: action.data };
+      // Sesi BARU dimulai -> kosongkan transkrip dan ringkasan sesi sebelumnya.
+      // Dibandingkan lewat waktu mulai sesi (bukan status sebelumnya), supaya refresh di
+      // tengah rekaman tidak menghapus transkrip sesi yang sama yang dipulihkan dari localStorage.
+      const d = action.data;
+      if (d.status === 'listening' && d.mulai !== state.sessionStart) {
+        return { ...initialState, status: d, sessionStart: d.mulai };
+      }
+      return { ...state, status: d };
     }
     case 'update': {
       const u = action.data;
@@ -85,12 +95,44 @@ function reducer(state: LiveState, action: Action): LiveState {
       return { ...state, levels: action.data };
     case 'level_stop':
       return { ...state, levels: null };
+    case 'clear':
+      return { ...initialState, status: state.status, levels: state.levels };
+  }
+}
+
+// --- localStorage --------------------------------------------------------------
+const STORAGE_KEY = 'livenotes:transkrip';
+type Saved = Pick<LiveState, 'sessionStart' | 'utterances' | 'summary' | 'lastLatency' | 'medianLatency'>;
+
+function loadSaved(): LiveState {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Saved | null;
+    return saved ? { ...initialState, ...saved } : initialState;
+  } catch {
+    return initialState; // storage diblokir / isinya rusak -> mulai kosong
+  }
+}
+
+function save(state: LiveState) {
+  try {
+    if (Object.keys(state.utterances).length === 0 && !state.summary) {
+      localStorage.removeItem(STORAGE_KEY);
+      return;
+    }
+    const { sessionStart, utterances, summary, lastLatency, medianLatency } = state;
+    const data: Saved = { sessionStart, utterances, summary, lastLatency, medianLatency };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // penuh / diblokir: transkrip tetap tampil, hanya tidak bertahan setelah refresh
   }
 }
 
 export function useLiveSocket() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(reducer, undefined, loadSaved);
   const [connected, setConnected] = useState(false);
+  // true hanya setelah koneksi benar-benar gagal/putus (bukan saat halaman baru dibuka
+  // dan masih menyambung), supaya peringatan "Server terputus" tidak berkedip
+  const [disconnected, setDisconnected] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
   const pendingAcks = useRef<number[]>([]);
 
@@ -102,7 +144,10 @@ export function useLiveSocket() {
       const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
       const ws = new WebSocket(`${protocol}://${location.host}/ws`);
       wsRef.current = ws;
-      ws.onopen = () => setConnected(true);
+      ws.onopen = () => {
+        setConnected(true);
+        setDisconnected(false);
+      };
       ws.onmessage = (event) => {
         const msg = JSON.parse(event.data as string) as ServerMessage;
         if (msg.type === 'update') pendingAcks.current.push(msg.data.seq);
@@ -112,6 +157,7 @@ export function useLiveSocket() {
       };
       ws.onclose = () => {
         setConnected(false);
+        setDisconnected(true);
         if (!closedByUs) retry = window.setTimeout(connect, 1500); // server mati/restart
       };
     };
@@ -140,11 +186,18 @@ export function useLiveSocket() {
     );
   }, [state.utterances]);
 
+  // Simpan setiap kali transkrip/ringkasan berubah (bukan level suara, yang berubah 10x/detik)
+  useEffect(() => {
+    save(state);
+  }, [state.utterances, state.summary, state.sessionStart]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Urutkan berdasarkan waktu mulai bicara (dua sumber bisa datang bergantian)
   const utterances = useMemo(
     () => Object.values(state.utterances).sort((a, b) => a.mulai_s - b.mulai_s),
     [state.utterances]
   );
 
-  return { ...state, utterances, connected };
+  const clear = () => dispatch({ type: 'clear' });
+
+  return { ...state, utterances, connected, disconnected, clear };
 }

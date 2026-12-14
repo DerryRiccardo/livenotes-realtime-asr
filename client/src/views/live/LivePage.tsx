@@ -30,7 +30,7 @@ export default function LivePage() {
         isListening={page.isListening}
         onStart={page.toggleRecording}
         canStart={page.canToggle}
-        startHint={live.connected ? STATUS_TEXT[page.status] : 'Server terputus'}
+        startHint={live.disconnected ? 'Server terputus' : STATUS_TEXT[page.status]}
       />
 
       <ControlDock
@@ -44,6 +44,8 @@ export default function LivePage() {
         canToggle={page.canToggle}
         canExport={page.canExport}
         onExport={page.download}
+        canClear={page.canClear}
+        onClear={page.clear}
       />
     </>
   );

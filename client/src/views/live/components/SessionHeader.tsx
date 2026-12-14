@@ -47,8 +47,7 @@ export default function SessionHeader({ status, startedAt, isIdle, audio }: Sess
             Kamu fokus diskusi, <span className="text-muted">LiveNotes yang mencatat.</span>
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-            Suaramu dan suara teman di panggilan langsung jadi teks, lengkap dengan siapa yang bicara.
-            Filler dibuang, kata kasar disensor, dan semuanya diproses di laptopmu sendiri.
+            Setiap obrolan di panggilan langsung jadi catatan rapi, tanpa keluar dari laptopmu.
           </p>
         </>
       )}
