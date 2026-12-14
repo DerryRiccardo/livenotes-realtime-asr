@@ -1,0 +1,57 @@
+# Kata yang SELALU disensor, apa pun konteksnya.
+# Satu kata per baris, huruf kecil. Baris diawali # diabaikan.
+# Sumber utama: abusive.csv dari Ibrohim & Budi (2019), dikurasi untuk konteks diskusi
+# tugas kelompok: hanya kata vulgar/umpatan yang hampir tidak pernah bermakna harfiah.
+# Kata bertanda [tambahan] tidak ada di dataset, tetapi umum di percakapan mahasiswa.
+
+# --- umpatan ---
+bajingan
+bangsat
+keparat
+berengsek
+brengsek        # [tambahan] ejaan lain "berengsek"
+jancuk
+jancok          # [tambahan] varian ejaan
+cuk             # [tambahan] singkatan "jancuk"
+asu             # [tambahan] umpatan (bahasa Jawa)
+kampret
+sompret
+sontoloyo
+kunyuk
+kimak
+modar
+anjir
+anjrit          # [tambahan] pelesetan "anjing"
+bangke          # [tambahan] varian "bangkai" sebagai umpatan
+
+# --- hinaan kecerdasan / mulut ---
+goblok
+goblog          # [tambahan] varian ejaan
+tolol
+dongok
+geblek
+bego
+idiot
+bacot
+cocot
+congor
+kacrut
+
+# --- vulgar / seksual ---
+kontol
+memek
+ngentot
+ngewe
+jembut
+jembud
+titit
+silit
+ngaceng
+sange
+lonte
+perek
+pecun
+jablay
+bispak
+kampang
+bencong

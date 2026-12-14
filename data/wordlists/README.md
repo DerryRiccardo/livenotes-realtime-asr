@@ -1,0 +1,23 @@
+# Daftar kata untuk filter
+
+| File | Isi | Perlakuan |
+|---|---|---|
+| `kasar_selalu.txt` | umpatan / kata vulgar | selalu disensor (`b******`) |
+| `kasar_ambigu.txt` | kata yang bisa umpatan atau makna harfiah (hewan, makhluk halus, "gila") | disensor hanya bila konteksnya umpatan |
+| `filler.txt` | bentuk dasar filler (eh, ehm, hmm, anu, ...) | dibuang dari teks terfilter |
+
+Kata yang tidak ada di kedua daftar kasar dianggap **biasa**.
+
+## Sumber dan kurasi
+
+Daftar kasar dikurasi dari `abusive.csv` milik Ibrohim & Budi (2019),
+*Multi-label Hate Speech and Abusive Language Detection in Indonesian Twitter*:
+https://github.com/okkyibrohim/id-multi-label-hate-speech-and-abusive-language-detection
+
+Dataset itu berasal dari tweet ujaran kebencian, sehingga berisi banyak kata yang dalam
+diskusi tugas kelompok bermakna netral (mis. *sampah, asing, rezim, komunis, seks, kejam,
+cacat, buta, gendut*). Kata-kata itu **tidak** dimasukkan, karena menyensornya akan merusak
+catatan diskusi biasa ("data sampah", "pengguna asing"). Kata bertanda `[tambahan]` tidak ada
+di dataset tetapi umum di percakapan mahasiswa (mis. *cuk, asu, anjrit, goblog*).
+
+Mengubah daftar tidak perlu mengubah kode: cukup edit file teks ini (satu kata per baris).

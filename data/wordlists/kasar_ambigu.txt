@@ -1,0 +1,19 @@
+# Kata AMBIGU: bisa umpatan, bisa makna harfiah. Disensor hanya kalau konteksnya umpatan
+# (aturan konteks ada di app/filters.py).
+#   "Anjing, laptop gue nge-hang lagi"           -> umpatan  -> disensor
+#   "klasifikasi gambar kucing sama anjing"      -> harfiah  -> dibiarkan
+# Sumber: abusive.csv Ibrohim & Budi (2019); [tambahan] = tidak ada di dataset.
+
+anjing
+babi
+celeng
+monyet
+setan
+iblis
+gila
+edan
+sinting
+sarap
+tai
+tahi            # [tambahan] ejaan baku "tai"
+bangkai

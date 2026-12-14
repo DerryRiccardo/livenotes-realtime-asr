@@ -1,0 +1,13 @@
+# Bentuk dasar filler. Huruf yang diulang diringkas dulu sebelum dicocokkan,
+# jadi "eee", "ehhh", "hmmm", "emmm" ikut tertangkap oleh "e", "eh", "hm", "em".
+# Mirip FILLER_RE di eval/wer_utils.py (dipakai untuk WER tanpa filler).
+e
+eh
+em
+ehm
+hm
+m
+uh
+um
+ah
+anu
