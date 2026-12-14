@@ -138,7 +138,7 @@ def main():
                         "language": "id", "beam_size": asr.beam_size, "min_chunk": args.min_chunk,
                         "silence_end": args.silence_end, "prompt_riwayat": not args.no_prompt},
         "perangkat": {"os": platform.platform(), "python": platform.python_version(),
-                      "gpu": gpu_name(args.device)},
+                      "gpu": gpu_name(args.device), "daya": power_state()},
         "wer_korpus": round((tot["S"] + tot["D"] + tot["I"]) / tot["N"], 4), **tot,
         "wer_korpus_tanpa_filler": round((nf_tot["S"] + nf_tot["D"] + nf_tot["I"]) / nf_tot["N"], 4),
     }
@@ -171,6 +171,24 @@ def gpu_name(device):
     try:
         return subprocess.check_output(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
                                        text=True).strip()
+    except Exception:  # noqa: BLE001
+        return "tidak diketahui"
+
+
+def power_state():
+    """'charger' atau 'baterai'. Di mode baterai clock GPU laptop diturunkan, sehingga
+    latency/RTF bisa naik ~20-40% (terlihat saat run ulang FLEURS). Dicatat supaya hasil
+    latency hanya dibandingkan antar-run dengan kondisi daya yang sama."""
+    import ctypes
+
+    class SystemPowerStatus(ctypes.Structure):
+        _fields_ = [("ACLineStatus", ctypes.c_byte), ("BatteryFlag", ctypes.c_byte),
+                    ("BatteryLifePercent", ctypes.c_byte), ("SystemStatusFlag", ctypes.c_byte),
+                    ("BatteryLifeTime", ctypes.c_ulong), ("BatteryFullLifeTime", ctypes.c_ulong)]
+    try:
+        s = SystemPowerStatus()
+        ctypes.windll.kernel32.GetSystemPowerStatus(ctypes.byref(s))
+        return {1: "charger", 0: "baterai"}.get(s.ACLineStatus, "tidak diketahui")
     except Exception:  # noqa: BLE001
         return "tidak diketahui"
 
