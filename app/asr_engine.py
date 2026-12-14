@@ -323,10 +323,14 @@ class StreamingTranscriber:
 # ---------------------------------------------------------------------------
 # 4. Loop utama satu sumber: baca audio -> transcriber -> callback tampilan
 # ---------------------------------------------------------------------------
-def run_stream(source, transcriber: StreamingTranscriber, on_update, stop_event: threading.Event):
+def run_stream(source, transcriber: StreamingTranscriber, on_update, stop_event: threading.Event,
+               start_source: bool = True):
     """Jalankan sampai stop_event diset atau sumber file habis.
-    Dipisah sebagai fungsi supaya nanti tiap sumber bisa jalan di thread sendiri."""
-    source.start()
+    Dipisah sebagai fungsi supaya tiap sumber bisa jalan di thread sendiri.
+    start_source=False: sumber sudah di-start oleh pemanggil (lihat live_terminal: stream
+    audio Windows harus dibuka berurutan dari thread utama, bukan bersamaan dari thread lain)."""
+    if start_source:
+        source.start()
     try:
         while not stop_event.is_set():
             chunk = source.read(timeout=0.1)

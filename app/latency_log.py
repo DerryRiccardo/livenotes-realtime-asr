@@ -19,6 +19,7 @@ adalah statistik (median, p90), bukan satu nilai.
 import csv
 import json
 import statistics
+import threading
 import time
 from pathlib import Path
 
@@ -38,6 +39,8 @@ class LatencyLogger:
         # Kolom tambahan untuk setiap baris, mis. {"kalimat": "s01"} saat evaluasi banyak file.
         # Juga masuk ke kunci ucapan, karena nomor ucapan mulai dari 0 lagi di setiap file.
         self.context: dict = {}
+        # record() dipanggil dari thread "Saya" dan thread "Peserta lain" -> perlu lock
+        self._lock = threading.Lock()
 
     def _t_ucap(self, source: str, stream_sec: float) -> float:
         src = self.sources[source]
@@ -45,6 +48,10 @@ class LatencyLogger:
 
     def record(self, u, t_display: float) -> list[float]:
         """Catat satu Update. Mengembalikan latency_final kata-kata yang baru final."""
+        with self._lock:
+            return self._record(u, t_display)
+
+    def _record(self, u, t_display: float) -> list[float]:
         rel = round(t_display - self.t_start, 3)
         self.updates.append({
             **self.context, "t_sesi_s": rel, "sumber": u.source, "ucapan": u.utt_id, "buffer_s": round(u.buffer_s, 3),
