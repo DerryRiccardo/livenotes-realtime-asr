@@ -133,6 +133,105 @@ class MicSource(AudioSource):
 
 
 # ---------------------------------------------------------------------------
+# Audio sistem (WASAPI loopback) = suara peserta lain di Discord/Zoom/WhatsApp
+# ---------------------------------------------------------------------------
+def list_loopback_devices():
+    import pyaudiowpatch as pyaudio
+    p = pyaudio.PyAudio()
+    try:
+        return [(d["index"], d["name"], int(d["defaultSampleRate"]))
+                for d in p.get_loopback_device_info_generator()]
+    finally:
+        p.terminate()
+
+
+class LoopbackSource(AudioSource):
+    """Merekam apa pun yang sedang diputar ke speaker/headphone (loopback WASAPI).
+
+    Kenapa sumber terpisah dan bukan diarization? Suara kita masuk lewat mikrofon, suara
+    teman di panggilan keluar lewat speaker. Dengan menangkap keduanya terpisah, label
+    pembicara ("Saya" / "Peserta lain") didapat gratis tanpa model diarization.
+
+    Sifat penting WASAPI loopback: saat tidak ada suara yang diputar, Windows TIDAK
+    mengirim data sama sekali (bukan mengirim nol). Kalau dibiarkan:
+      1. jumlah sampel tertinggal dari waktu nyata -> timestamp dan latency salah;
+      2. setelah orang berhenti bicara, VAD tidak pernah "mendengar" hening, sehingga
+         kalimat terakhir tidak pernah difinalkan.
+    Karena itu celah > 200 ms antara waktu nyata dan jumlah sampel diisi hening (nol),
+    baik saat data datang (callback) maupun saat pembaca meminta data (read).
+    """
+
+    GAP_TOLERANCE = 0.2  # detik; celah lebih kecil dari ini dianggap jitter biasa
+
+    def __init__(self, device: int | None = None, label: str = "Peserta lain"):
+        super().__init__(label)
+        import pyaudiowpatch as pyaudio
+        self._pa = pyaudio.PyAudio()
+        if device is None:
+            info = self._pa.get_default_wasapi_loopback()  # loopback dari output default
+        else:
+            info = self._pa.get_device_info_by_index(device)
+        self.device = info["index"]
+        self.name = info["name"]
+        self.sr_in = int(info["defaultSampleRate"])
+        self.channels = info["maxInputChannels"]
+        self.resampler = StreamResampler(self.sr_in)
+        self.stream = None
+        self.t_start = None
+        self.received = 0          # jumlah sampel (per channel) yang sudah masuk antrean
+        self.padded_s = 0.0        # total hening yang disisipkan (untuk info)
+        # callback berjalan di thread audio, read() di thread pemroses -> perlu lock
+        self._lock = threading.Lock()
+
+    def _pad_to_now(self, upcoming: int = 0):
+        """Isi hening kalau sampel yang diterima tertinggal > 200 ms dari waktu nyata.
+        `upcoming` = sampel yang akan segera dimasukkan (data callback saat ini)."""
+        expected = (time.perf_counter() - self.t0) * self.sr_in - upcoming
+        gap = int(expected - self.received)
+        if gap > self.GAP_TOLERANCE * self.sr_in:
+            self.q.put(np.zeros((gap, self.channels), dtype=np.float32))
+            self.received += gap
+            self.padded_s += gap / self.sr_in
+
+    def _callback(self, in_data, frame_count, time_info, status):
+        import pyaudiowpatch as pyaudio
+        data = np.frombuffer(in_data, dtype=np.float32).reshape(-1, self.channels)
+        with self._lock:
+            self._pad_to_now(upcoming=frame_count)
+            self.q.put(data.copy())
+            self.received += frame_count
+        return (None, pyaudio.paContinue)
+
+    def read(self, timeout: float = 0.1) -> np.ndarray:
+        if self.t0 is not None:
+            with self._lock:
+                self._pad_to_now()
+        return super().read(timeout)
+
+    def _convert(self, raw):
+        return self.resampler(raw)
+
+    def start(self):
+        import pyaudiowpatch as pyaudio
+        # t0 = saat mulai mendengar (sama seperti mikrofon), walaupun data pertama baru
+        # datang ketika ada suara; celah awal akan diisi hening oleh _callback
+        self.t0 = time.perf_counter()
+        self.stream = self._pa.open(
+            format=pyaudio.paFloat32, channels=self.channels, rate=self.sr_in, input=True,
+            input_device_index=self.device, frames_per_buffer=int(self.sr_in * BLOCK_SEC),
+            stream_callback=self._callback,
+        )
+        self.stream.start_stream()
+
+    def stop(self):
+        if self.stream is not None:
+            self.stream.stop_stream()
+            self.stream.close()
+            self.stream = None
+        self._pa.terminate()
+
+
+# ---------------------------------------------------------------------------
 # Putar ulang file (mode eksperimen)
 # ---------------------------------------------------------------------------
 class FileSource(AudioSource):
