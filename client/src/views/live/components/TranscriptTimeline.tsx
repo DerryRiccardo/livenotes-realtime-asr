@@ -1,5 +1,6 @@
-import { Mic } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { ArrowDown, Mic } from 'lucide-react';
+
+import { useFollowLatest } from '@/hooks';
 
 import type { Utterance, ViewMode } from '@/types';
 
@@ -12,14 +13,8 @@ interface TranscriptTimelineProps {
 }
 
 export default function TranscriptTimeline({ utterances, view, isListening }: TranscriptTimelineProps) {
-  const endRef = useRef<HTMLDivElement>(null);
-
-  // Ikuti teks terbaru, tapi hanya kalau pengguna sedang berada di dekat bagian bawah
-  // (kalau sedang membaca bagian atas, jangan ditarik paksa ke bawah).
-  useEffect(() => {
-    const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 240;
-    if (nearBottom) endRef.current?.scrollIntoView({ block: 'end' });
-  }, [utterances]);
+  // Layar mengikuti teks terbaru; berhenti kalau pengguna scroll ke atas sendiri
+  const { endRef, following, resume } = useFollowLatest(utterances);
 
   if (utterances.length === 0) {
     return (
@@ -47,6 +42,22 @@ export default function TranscriptTimeline({ utterances, view, isListening }: Tr
         ))}
       </ol>
       <div ref={endRef} />
+      {/* Ruang kosong di bawah supaya baris terbaru bisa digeser sampai ke tengah layar,
+          tidak menempel di dasar halaman di belakang dock */}
+      <div className="h-[30vh]" aria-hidden />
+
+      {!following && (
+        <div className="fixed inset-x-0 bottom-28 z-30 flex justify-center px-4">
+          <button
+            type="button"
+            onClick={resume}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface/95 px-3.5 py-1.5 text-[13px] font-medium shadow-dock backdrop-blur transition-colors hover:bg-subtle"
+          >
+            <ArrowDown className="size-3.5" />
+            {isListening ? 'Ikuti teks terbaru' : 'Ke akhir transkrip'}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
