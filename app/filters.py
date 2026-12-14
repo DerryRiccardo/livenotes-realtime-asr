@@ -10,6 +10,8 @@ jadi filter tidak pernah menghilangkan data. WER juga dihitung pada teks mentah.
 
 2. Kata kasar, tiga kelompok (data/wordlists/):
    - selalu kasar (kasar_selalu.txt)  -> selalu disensor: "bangsat" -> "b******"
+   - kasar Inggris (kasar_inggris.txt) -> selalu disensor, dicocokkan sebagai AWALAN kata
+                                        ("fuck" juga menangkap "fucking", "fucked")
    - ambigu (kasar_ambigu.txt)        -> dicek konteksnya dengan aturan di bawah
    - biasa (kata lain)                -> dibiarkan
 
@@ -28,6 +30,14 @@ jadi filter tidak pernah menghilangkan data. WER juga dihitung pada teks mentah.
      d. selain itu                                          -> harfiah (tidak disensor)
    Bawaan (d) sengaja "tidak menyensor": lebih baik sesekali lolos daripada catatan
    diskusi tentang hewan/film horor rusak. Keterbatasan ini dibahas di laporan.
+
+   Sebelum dicocokkan, huruf yang berulang diringkas di KEDUA sisi (kata & daftar):
+   "bangsaaat" -> "bangsat", "anjinggg" -> "anjing", "asshole" -> "ashole".
+   Kata Indonesia dicocokkan PERSIS (bukan awalan), karena awalan akan salah kena:
+   "tai" -> "taiwan", "babi" -> "babinsa".
+
+   Keterbatasan: kata yang salah didengar ASR (mis. "Anding" untuk "Anjing") tidak
+   bisa ditangkap oleh daftar kata.
 """
 
 import re
@@ -50,6 +60,11 @@ SECOND_PERSON = {"lu", "lo", "loe", "elu", "elo", "lho", "kau", "kamu", "kalian"
 INSULT_BEFORE = {"dasar"}
 
 TOKEN_RE = re.compile(r"^(\W*)(.*?)(\W*)$")  # tanda baca depan, inti kata, tanda baca belakang
+
+
+def squeeze(word: str) -> str:
+    """Ringkas huruf yang berulang: "bangsaaat" -> "bangsat", "eeee" -> "e"."""
+    return re.sub(r"(.)\1+", r"\1", word)
 
 
 def load_wordlist(path: Path) -> set[str]:
@@ -83,8 +98,12 @@ class FilterResult:
 
 class TextFilter:
     def __init__(self, wordlist_dir: Path = WORDLIST_DIR, remove_fillers=True, censor=True):
-        self.always = load_wordlist(wordlist_dir / "kasar_selalu.txt")
-        self.ambiguous = load_wordlist(wordlist_dir / "kasar_ambigu.txt")
+        # daftar kasar disimpan dalam bentuk ringkas (huruf berulang diringkas)
+        self.always = {squeeze(w) for w in load_wordlist(wordlist_dir / "kasar_selalu.txt")}
+        self.ambiguous = {squeeze(w) for w in load_wordlist(wordlist_dir / "kasar_ambigu.txt")}
+        self.english = {squeeze(w) for w in load_wordlist(wordlist_dir / "kasar_inggris.txt")}
+        # pengecualian: kata yang tidak pernah disensor (mis. "shiitake" diawali "shit")
+        self.never = {squeeze(w) for w in load_wordlist(wordlist_dir / "bukan_kasar.txt")}
         self.fillers = load_wordlist(wordlist_dir / "filler.txt")
         self.remove_fillers = remove_fillers
         self.censor = censor
@@ -99,8 +118,7 @@ class TextFilter:
         return out
 
     def is_filler(self, key: str) -> bool:
-        squeezed = re.sub(r"(.)\1+", r"\1", key)  # "eeee" -> "e", "hmmm" -> "hm"
-        return bool(key) and squeezed in self.fillers
+        return bool(key) and squeeze(key) in self.fillers  # "eeee" -> "e", "hmmm" -> "hm"
 
     @staticmethod
     def _base(key: str) -> str:
@@ -118,16 +136,22 @@ class TextFilter:
         for i, t in enumerate(toks):
             k = keys[i]
             parts = k.split("-")
-            base = self._base(parts[0])
+            base = squeeze(self._base(parts[0]))
             if self.is_filler(k):
                 labels.append("filler")
-            elif base in self.always:
+            elif squeeze(k) in self.never or base in self.never:
+                labels.append(None)
+            elif base in self.always or self._is_english_profanity(squeeze(k)):
                 labels.append("kasar")
             elif base in self.ambiguous:
                 labels.append(self._ambiguous_label(toks, keys, i))
             else:
                 labels.append(None)
         return labels
+
+    def _is_english_profanity(self, key: str) -> bool:
+        """Awalan: "fucking" diawali "fuck" -> kasar. key sudah diringkas."""
+        return any(key.startswith(root) for root in self.english)
 
     def _ambiguous_label(self, toks, keys, i) -> str:
         k = keys[i]

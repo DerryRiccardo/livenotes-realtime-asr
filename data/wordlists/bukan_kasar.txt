@@ -1,0 +1,3 @@
+# Pengecualian: kata yang TIDAK PERNAH disensor walaupun cocok dengan daftar kasar.
+# Dipakai untuk salah sensor yang ditemukan saat uji. Tambahkan satu kata per baris.
+shiitake        # jamur; setelah huruf berulang diringkas jadi "shitake" (awalan "shit")

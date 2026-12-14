@@ -55,3 +55,16 @@ jablay
 bispak
 kampang
 bencong
+
+# --- slang & singkatan [tambahan] ---
+njir            # [tambahan] dari "anjir"
+anjay           # [tambahan] pelesetan "anjing"
+anjai           # [tambahan] varian "anjay"
+njing           # [tambahan] dari "anjing" (tanpa "a" = selalu umpatan)
+ajg             # [tambahan] singkatan "anjing"
+anjg            # [tambahan] singkatan "anjing"
+bgst            # [tambahan] singkatan "bangsat"
+bngst           # [tambahan] singkatan "bangsat"
+kntl            # [tambahan] singkatan "kontol"
+gblk            # [tambahan] singkatan "goblok"
+tolo            # [tambahan] varian "tolol"

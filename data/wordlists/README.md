@@ -3,10 +3,12 @@
 | File | Isi | Perlakuan |
 |---|---|---|
 | `kasar_selalu.txt` | umpatan / kata vulgar | selalu disensor (`b******`) |
+| `kasar_inggris.txt` | umpatan bahasa Inggris | selalu disensor; dicocokkan sebagai **awalan** (fuck → fucking) |
 | `kasar_ambigu.txt` | kata yang bisa umpatan atau makna harfiah (hewan, makhluk halus, "gila") | disensor hanya bila konteksnya umpatan |
 | `filler.txt` | bentuk dasar filler (eh, ehm, hmm, anu, ...) | dibuang dari teks terfilter |
 
-Kata yang tidak ada di kedua daftar kasar dianggap **biasa**.
+Kata yang tidak ada di daftar kasar dianggap **biasa**. `bukan_kasar.txt` berisi pengecualian:
+kata yang tidak pernah disensor walaupun cocok dengan daftar (mis. *shiitake* yang diawali "shit").
 
 ## Sumber dan kurasi
 

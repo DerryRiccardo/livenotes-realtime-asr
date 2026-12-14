@@ -1,0 +1,24 @@
+# Kata kasar bahasa Inggris (diskusi mahasiswa sering campur bahasa). SELALU disensor.
+# Tidak ada di dataset Ibrohim & Budi (dataset itu khusus bahasa Indonesia), jadi semua [tambahan].
+#
+# Daftar ini dicocokkan sebagai AWALAN kata, supaya bentuk turunannya ikut tertangkap:
+#   fuck -> fucking, fucked, fucker      shit -> shitty      bitch -> bitches
+# Karena itu hanya akar yang tidak menjadi awalan kata biasa yang dimasukkan.
+# Sengaja TIDAK dimasukkan: "damn", "hell", "crap" (umpatan ringan, sering dipakai biasa),
+# "ass" (awalan "assignment", "assessment", "assistant"), "dick" (nama orang),
+# "cock" (bisa "cockpit"), "piss" (jarang dipakai).
+
+fuck
+fck
+fuk
+motherfuck
+shit
+bitch
+bastard
+asshole
+cunt
+pussy
+wtf
+stfu
+dumbass
+jackass
