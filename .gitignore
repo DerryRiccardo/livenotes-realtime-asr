@@ -35,6 +35,7 @@ results/*_debug*
 
 # Konfigurasi lokal per laptop (dibuat otomatis)
 config.yaml
+.livenotes_python
 
 # Editor / OS
 .vscode/
