@@ -1,0 +1,32 @@
+import { cn } from '@/lib/utils';
+
+interface SwitchProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+  label: string; // untuk pembaca layar
+}
+
+export function Switch({ checked, onChange, disabled, label }: SwitchProps) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+      className={cn(
+        'relative h-5 w-9 shrink-0 cursor-pointer rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        checked ? 'bg-ink' : 'bg-line'
+      )}
+    >
+      <span
+        className={cn(
+          'absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition-transform',
+          checked && 'translate-x-4'
+        )}
+      />
+    </button>
+  );
+}

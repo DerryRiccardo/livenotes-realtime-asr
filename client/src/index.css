@@ -1,0 +1,68 @@
+/* Font dibundel lewat npm (bukan Google Fonts) supaya aplikasi tetap jalan tanpa internet. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'tailwindcss';
+
+/* Design token: dipakai lewat class Tailwind, mis. bg-canvas, text-ink, border-line */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  --color-canvas: #f7f7f8; /* latar halaman */
+  --color-surface: #ffffff; /* kartu, dock */
+  --color-subtle: #f1f1f3; /* hover, segmented control */
+  --color-line: #e6e6ea; /* garis tipis */
+  --color-ink: #111113; /* teks utama, tombol utama */
+  --color-muted: #6e6e78; /* teks sekunder */
+  --color-faint: #a3a3ad; /* teks partial, keterangan */
+  --color-accent: #2f6bff; /* biru aksen */
+  --color-rec: #e5484d; /* indikator merekam */
+  --color-ok: #30a46c;
+  --color-warn: #f5a524;
+
+  --color-saya: #2f6bff; /* label pembicara "Saya" */
+  --color-peserta: #8e4ec6; /* label pembicara "Peserta lain" */
+
+  --shadow-dock: 0 1px 2px rgb(17 17 19 / 0.04), 0 12px 32px -8px rgb(17 17 19 / 0.14);
+  --shadow-card: 0 1px 2px rgb(17 17 19 / 0.04), 0 4px 16px -6px rgb(17 17 19 / 0.08);
+
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  --animate-bar: bar 1.1s ease-in-out infinite;
+
+  @keyframes pulse-dot {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes bar {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink;
+  }
+  ::selection {
+    @apply bg-accent/15;
+  }
+}
+
+/* Pola titik halftone di latar atas halaman (terinspirasi gelombang suara bertitik) */
+.halftone {
+  background-image: radial-gradient(circle, rgb(17 17 19 / 0.07) 1px, transparent 1.2px);
+  background-size: 10px 10px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
