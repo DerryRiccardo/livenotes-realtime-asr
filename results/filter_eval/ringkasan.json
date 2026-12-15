@@ -1,0 +1,106 @@
+{
+  "kata_kasar": {
+    "referensi": {
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 7,
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    "baseline_giliran": {
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 7,
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    "e1_discord": {
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 7,
+      "precision": 0.75,
+      "recall": 1.0
+    },
+    "e2_discord_snr20": {
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 6,
+      "precision": 0.667,
+      "recall": 0.667
+    },
+    "e2_discord_snr10": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 2,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 5,
+      "precision": 0.5,
+      "recall": 0.333
+    },
+    "e2_discord_snr5": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 2,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 5,
+      "precision": 0.5,
+      "recall": 0.333
+    }
+  },
+  "filler": [
+    {
+      "kondisi": "baseline_giliran",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 1,
+      "dibuang_filter": 1,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": "eh"
+    },
+    {
+      "kondisi": "e1_discord",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_discord_snr20",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_discord_snr10",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_discord_snr5",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 1,
+      "dibuang_filter": 1,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": "eh"
+    }
+  ]
+}

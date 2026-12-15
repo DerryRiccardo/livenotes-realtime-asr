@@ -1,0 +1,56 @@
+﻿kalimat,sumber,ucapan,mulai_s,teks
+full_discord_snr20,Saya,0,9.66,Oke guys
+full_discord_snr20,Saya,1,11.07,semuanya udah masuk call kan kita mulai aja ya diskusinya
+full_discord_snr20,Saya,2,16.51,Jadi hari ini kita mau nentuin ide project buat tugas software engineering
+full_discord_snr20,Saya,3,22.62,Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman cerude biasa
+full_discord_snr20,Saya,4,30.27,ide gue kita bikin website adopsi hewan namanya temen bulu
+full_discord_snr20,Saya,5,35.87,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+full_discord_snr20,Saya,6,43.23,dan lainnya hari Jumat tanggal 18 jam 11 malam
+full_discord_snr20,Saya,7,49.12,berarti kita
+full_discord_snr20,Saya,8,51.78,punya waktu sekitar 2 minggu buat development
+full_discord_snr20,Saya,9,55.65,sekarang gue pengen denger ide dari kalian dulu akhira duluan deh
+full_discord_snr20,Saya,10,67.9,menurut gue fitur utamanya katalog hewan yang bisa difilter
+full_discord_snr20,Saya,11,71.55,"jadi user bisa pilih jenis hewan, umur, sama lokasi shelter terdekat"
+full_discord_snr20,Saya,12,76.22,buat peron endnya kita bisa pakai react aja biar tampilannya responsif di hp
+full_discord_snr20,Saya,13,82.11,"backendnya pakai firebase, soalnya udah ada authentication sama database"
+full_discord_snr20,Saya,14,87.2,terus ada fitur chat langsung sama pihak shelter sebelum adopsi
+full_discord_snr20,Saya,15,91.49,tapi
+full_discord_snr20,Saya,16,93.7,hewan liar kayak monyet nggak sanggup masuk katalog ya
+full_discord_snr20,Saya,17,97.73,desain UI nya bisa gue bikin dulu di figma minggu ini
+full_discord_snr20,Saya,18,101.15,gitu sih ide dari gue Warren ada tambahan nggak?
+full_discord_snr20,Saya,19,106.88,gila sih idenya keren tapi gue agak khawatir soal skopnya
+full_discord_snr20,Saya,20,112.1,fitur chat itu lumayan ribet apalagi kalau harus realtime
+full_discord_snr20,Saya,21,117.15,sekarang gue
+full_discord_snr20,Saya,22,118.4,chatnya kita taruh di versi 2 aja
+full_discord_snr20,Saya,23,121.47,yang penting buat demo itu katalog
+full_discord_snr20,Saya,24,124.19,detail hewan sama for pengajuan adopsi
+full_discord_snr20,Saya,25,127.84,jangan lupa juga kita wajib bikin dong kumen SRS sama use case diagram
+full_discord_snr20,Saya,26,134.02,kita juga perlu data dummy minimal 50 hewan
+full_discord_snr20,Saya,27,137.7,fotonya dari dataset kucing sama anjing di kegel
+full_discord_snr20,Saya,28,141.41,oke segitu dulu dari gue kembali ke Derry go Derry
+full_discord_snr20,Saya,29,153.41,simpuk gue setuju chat dipindah ke versi 2
+full_discord_snr20,Saya,30,157.44,jadi pembagian tugasnya gini ya biar jelas
+full_discord_snr20,Saya,31,161.41,akhirnya pegang UI di figma sama suman katalog di rient
+full_discord_snr20,Saya,32,166.37,"warren handle firebase mulai dari login, register, sampai database hewan"
+full_discord_snr20,Saya,33,173.41,gue sendiri bikin form adopsi terus sekalian ngurus SRS sama slide
+full_discord_snr20,Saya,34,180.06,semua kode di push ke github dan tiap fitur harus lewat pull request
+full_discord_snr20,Saya,35,185.98,progressnya kita update di trailer tiap malam jam 9
+full_discord_snr20,Saya,36,190.85,ada yang keberatan gak sama pembagiannya
+full_discord_snr20,Saya,37,198.53,enggak ada sih
+full_discord_snr20,Saya,38,200.13,tapi gue mau kasih tahu satu kendala
+full_discord_snr20,Saya,39,203.07,anjir
+full_discord_snr20,Saya,40,204.51,hari pagi gue coba npm install malah error terus dilapap gue kayaknya versi node.jf nya gak cocok sama package yang kita pakai
+full_discord_snr20,Saya,41,213.73,nanti malam gue coba update dulu
+full_discord_snr20,Saya,42,216.32,kalo masih gagal gue coba pinjem laptop ade
+full_discord_snr20,Saya,43,219.87,"oh iya, teman bulu mau gue bikin gambar anjing kecil yang lucu"
+full_discord_snr20,Saya,44,224.64,anjing
+full_discord_snr20,Saya,45,226.08,"gue baru inget belum ngumpulin kuis dari pak hendra bentar ya, abis ini gue subnet dulu, udah itu aja dari kuis"
+full_discord_snr20,Saya,46,236.22,"oke, gue rangkum ya biar ga ada yang miss"
+full_discord_snr20,Saya,47,240.13,"websitenya temen bulu, fitur utama katalog hewan, detail sama form adopsi"
+full_discord_snr20,Saya,48,246.14,chat dipindah ke versi 2
+full_discord_snr20,Saya,49,248.38,dan data darinya 50 hewan
+full_discord_snr20,Saya,50,251.2,"Akhiran UI, gue di firebase, jadi di form adopsi sama srs, monyet"
+full_discord_snr20,Saya,51,258.27,Gue hampir lupa
+full_discord_snr20,Saya,52,259.81,Latihan presentasinya kami jam 7 malam di diskur Terima kasih.
+full_discord_snr20,Saya,53,264.13,"Slidenya maksimal 15 halaman, jangan kebanyakan teks."
+full_discord_snr20,Saya,54,268.54,"Thanks ya, semuanya. Good job. Sampai ketemu hari Kamis."

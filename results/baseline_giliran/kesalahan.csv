@@ -1,0 +1,39 @@
+﻿kalimat,tipe,referensi,output,S,D,I
+p01_g1,Substitution,nyelesaiin,menyelesaikan,1,0,0
+p01_g1,Substitution,cuma,cuman,1,0,0
+p01_g1,Insertion+Substitution,temanbulu,teman bulu,1,0,1
+p01_g1,Insertion+Substitution,deadlinenya,day lainnya,1,0,1
+p01_g1,Deletion,hmm,,0,1,0
+p01_g4,Substitution,sip,simpuk,1,0,0
+p01_g4,Substitution,akira,akhirnya,1,0,0
+p01_g4,Substitution,sama halaman,dan kegemaran,2,0,0
+p01_g4,Substitution,form,forum,1,0,0
+p01_g4,Substitution,ngurus,mengurus,1,0,0
+p01_g4,Insertion+Substitution,dipush,di push,1,0,1
+p01_g4,Substitution,progressnya,progresnya,1,0,0
+p01_g4,Substitution,trello,trailer,1,0,0
+p01_g4,Substitution,nggak,gak,1,0,0
+p02_g2,Insertion+Substitution,difilter,di filter,1,0,1
+p02_g2,Substitution,responsive,responsif,1,0,0
+p02_g2,Deletion,eee,,0,1,0
+p02_g2,Substitution,boleh,sanggup,1,0,0
+p02_g2,Substitution,warren,waran,1,0,0
+p02_g5,Substitution,nggak,enggak,1,0,0
+p02_g5,Deletion,gue,,0,1,0
+p02_g5,Substitution,nggak,enggak,1,0,0
+p02_g5,Substitution,adek,ade,1,0,0
+p02_g5,Insertion+Substitution,temanbulu,teman bulu,1,0,1
+p02_g5,Substitution,gue,kuis,1,0,0
+p03_g3,Insertion,,terima kasih telah menonton,0,0,4
+p03_g3,Substitution,scopenya,skopnya,1,0,0
+p03_g3,Insertion,,hai,0,0,1
+p03_g3,Substitution,form,for,1,0,0
+p03_g3,Insertion+Substitution,dataset,data set,1,0,1
+p03_g3,Substitution,kaggle,kegel,1,0,0
+p03_g3,Substitution+Deletion,lo derry,dari,1,1,0
+p03_g6,Insertion,,selamat menikmati,0,0,2
+p03_g6,Substitution,nggak,gak,1,0,0
+p03_g6,Insertion+Substitution,temanbulu,teman bulu,1,0,1
+p03_g6,Substitution,akira,akhirnya,1,0,0
+p03_g6,Substitution,derry,dari,1,0,0
+p03_g6,Deletion,good,,0,1,0

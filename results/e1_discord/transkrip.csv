@@ -1,0 +1,54 @@
+﻿kalimat,sumber,ucapan,mulai_s,teks
+full_discord,Saya,0,9.7,Oke guys.
+full_discord,Saya,1,11.14,Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
+full_discord,Saya,2,16.48,Jadi hari ini kita mau nentuin ide project buat tugas software engineering
+full_discord,Saya,3,22.62,Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman CRUD biasa
+full_discord,Saya,4,30.24,ide gue kita bikin website adopsi hewan namanya teman bulu
+full_discord,Saya,5,35.87,Hai targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+full_discord,Saya,6,43.23,Hai delanya hari Jumat tanggal 18 jam 11 malam
+full_discord,Saya,7,49.12,Hai berarti kita
+full_discord,Saya,8,51.78,punya waktu sekitar dua minggu buat development
+full_discord,Saya,9,55.65,Hai sekarang gua pengen denger ide dari kalian dulu akhira duluan deh
+full_discord,Saya,10,67.78,menurut gue fitur utamanya catalog hewan yang bisa difilter
+full_discord,Saya,11,71.55,jadi user bisa pilih jenis hewan umur sama lokasi shelter terdekat
+full_discord,Saya,12,76.22,buat peron end nya kita bisa pakai react aja biar tampilannya responsif di hp back end nya pakai firebase soalnya udah ada authentication sama database terus ada fitur chat langsung sama pihak shelter sebelum adopsi
+full_discord,Saya,13,91.42,tapi
+full_discord,Saya,14,93.7,hewan liar kayak monyet nggak sanggup masuk katalog ya
+full_discord,Saya,15,97.73,desain UI nya bisa gue bikin dulu di Figma minggu ini
+full_discord,Saya,16,101.15,gitu sih ide dari gue Warren ada tambahan nggak?
+full_discord,Saya,17,106.88,gila sih idenya keren tapi gue agak khawatir soal skopnya
+full_discord,Saya,18,112.1,fitur chat itu lumayan ribet apalagi kalau harus real time
+full_discord,Saya,19,117.15,sarang gue
+full_discord,Saya,20,118.4,chatnya kita taruh di versi 2 aja
+full_discord,Saya,21,121.47,yang penting buat demo itu katalog
+full_discord,Saya,22,124.19,detail hewan sama for pengajuan adopsi
+full_discord,Saya,23,127.84,jangan lupa juga kita wajib bikin dokumen SRS sama use case diagram
+full_discord,Saya,24,133.92,kita juga perlu data dummy minimal 50 hewan
+full_discord,Saya,25,137.7,fotonya dari data set kucing sama anjing di kegel
+full_discord,Saya,26,141.41,oke segitu dulu dari gue balik ke dari lo dari
+full_discord,Saya,27,153.34,simpuk gue setuju chat dipindah ke versi 2
+full_discord,Saya,28,157.44,jadi pembagian tugasnya gini ya biar jelas
+full_discord,Saya,29,161.41,akhirnya pegang UI di figma sama kasuman katalog di react
+full_discord,Saya,30,166.37,"warren handle firebase mulai dari login, register, sampai database hewan"
+full_discord,Saya,31,173.41,gue sendiri bikin form adopsi terus sekalian mengurus SRS sama slide
+full_discord,Saya,32,180.1,semua kode di push ke github dan tiap fitur harus lewat pull request
+full_discord,Saya,33,185.98,progress ya
+full_discord,Saya,34,187.49,kita update di trailer tiap malam jam 9
+full_discord,Saya,35,190.85,ada yang keberatan nggak sama pembagiannya
+full_discord,Saya,36,198.34,nggak ada sih
+full_discord,Saya,37,200.1,tapi gue mau kasih tahu satu kendala
+full_discord,Saya,38,203.07,anjir
+full_discord,Saya,39,204.51,tadi pagi gue coba npm install malah error terus di laptop gue kayaknya versi Node.js-nya nggak cocok sama packaging kita pakai
+full_discord,Saya,40,213.7,nanti malam gue coba update dulu
+full_discord,Saya,41,216.32,kalau masih gagal gue coba pinjem laptop ade
+full_discord,Saya,42,219.9,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+full_discord,Saya,43,224.64,anjing gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue submit dulu udah itu aja dari gue
+full_discord,Saya,44,236.22,oke gue rangkum ya biar nggak ada yang miss
+full_discord,Saya,45,240.13,websitenya teman bulu fitur utama katalog hewan detail sama form adopsi
+full_discord,Saya,46,246.14,chat dipindah ke versi 2
+full_discord,Saya,47,248.38,dan data darinya 50 hewan
+full_discord,Saya,48,251.2,"Akhirnya UI, gue di firebase dari form adopsi sama SRS. Monyet!"
+full_discord,Saya,49,258.24,Gue hampir lupa
+full_discord,Saya,50,259.81,latihan presentasinya Kamis jam 7 malam di Discord
+full_discord,Saya,51,264.13,Slide-nya maksimal 15 halaman jangan kebanyakan teks Terima kasih.
+full_discord,Saya,52,268.58,Thanks ya semuanya. Sampai ketemu hari Kamis.

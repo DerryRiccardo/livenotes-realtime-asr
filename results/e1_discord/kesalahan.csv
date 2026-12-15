@@ -1,0 +1,37 @@
+﻿kalimat,tipe,referensi,output,S,D,I
+full_discord,Substitution,nyelesaiin,menyelesaikan,1,0,0
+full_discord,Substitution,cuma,cuman,1,0,0
+full_discord,Insertion+Substitution,temanbulu,teman bulu hai,1,0,2
+full_discord,Insertion+Substitution,deadlinenya,hai delanya,1,0,1
+full_discord,Substitution,hmm,hai,1,0,0
+full_discord,Insertion,,hai,0,0,1
+full_discord,Substitution,akira,akhira,1,0,0
+full_discord,Deletion,oke eh,,0,2,0
+full_discord,Substitution,katalog,catalog,1,0,0
+full_discord,Insertion+Substitution,frontendnya,peron endnya,1,0,1
+full_discord,Substitution,responsive,responsif,1,0,0
+full_discord,Insertion+Substitution,backendnya,back endnya,1,0,1
+full_discord,Deletion,eee,,0,1,0
+full_discord,Substitution,boleh,sanggup,1,0,0
+full_discord,Substitution,scopenya,skopnya,1,0,0
+full_discord,Insertion+Substitution,realtime saran,real time sarang,2,0,1
+full_discord,Substitution,form,for,1,0,0
+full_discord,Insertion+Substitution,dataset,data set,1,0,1
+full_discord,Substitution,kaggle,kegel,1,0,0
+full_discord,Insertion,,dari,0,0,1
+full_discord,Substitution,derry sip,dari simpuk,2,0,0
+full_discord,Substitution,akira,akhirnya,1,0,0
+full_discord,Substitution,halaman,kasuman,1,0,0
+full_discord,Substitution,ngurus,mengurus,1,0,0
+full_discord,Insertion+Substitution,dipush,di push,1,0,1
+full_discord,Insertion+Substitution,progressnya,progress ya,1,0,1
+full_discord,Substitution,trello,trailer,1,0,0
+full_discord,Substitution+Deletion,package yang,packaging,1,1,0
+full_discord,Substitution,adek,ade,1,0,0
+full_discord,Insertion+Substitution,temanbulu,teman bulu,1,0,1
+full_discord,Insertion+Substitution,temanbulu,teman bulu,1,0,1
+full_discord,Substitution,dummynya,darinya,1,0,0
+full_discord,Substitution+Deletion,akira di,akhirnya,1,1,0
+full_discord,Substitution+Deletion,derry di,dari,1,1,0
+full_discord,Insertion,,terima kasih,0,0,2
+full_discord,Deletion,good job,,0,2,0

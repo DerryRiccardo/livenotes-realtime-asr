@@ -1,0 +1,7 @@
+﻿kondisi,folder,audio,status,waktu_run,daya,durasi_audio_s,N,S,D,I,wer,wer_tanpa_filler,latency_final_median_s,latency_final_p90_s,latency_partial_pertama_median_s,latency_partial_pertama_p90_s,teks_pertama_per_ucapan_median_s,rtf
+Baseline,baseline_giliran,"D-GILIRAN: 6 rekaman giliran, mikrofon langsung",selesai,2026-12-15T23:10:30,charger,289.93,475,32,5,14,0.1074,0.1038,1.848,2.74,0.818,1.347,1.096,0.324
+E1 Discord nyata,e1_discord,D-DISCORD: full_discord.mp3,selesai,2026-12-15T23:15:11,charger,276.03,475,32,8,15,0.1158,0.1123,1.833,2.611,0.86,1.417,1.108,0.334
+E2 Discord + noise 20 dB,e2_discord_snr20,"D-DISCORD + ketikan, SNR 20 dB",selesai,2026-12-15T23:20:06,charger,276.03,475,41,6,9,0.1179,0.1123,1.86,2.635,0.859,1.402,1.104,0.329
+E2 Discord + noise 10 dB,e2_discord_snr10,"D-DISCORD + ketikan, SNR 10 dB",selesai,2026-12-15T23:24:48,charger,276.03,475,56,10,10,0.16,0.1547,1.867,2.844,0.911,1.51,1.103,0.324
+E2 Discord + noise 5 dB,e2_discord_snr5,"D-DISCORD + ketikan, SNR 5 dB",selesai,2026-12-15T23:29:28,charger,276.03,475,71,11,14,0.2021,0.1949,1.934,2.927,0.962,1.666,1.099,0.333
+E3 hotwords (opsional),e3_hotwords,D-GILIRAN dengan hotwords,BELUM DIJALANKAN,,,,,,,,,,,,,,,
