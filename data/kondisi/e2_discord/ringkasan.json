@@ -1,0 +1,41 @@
+{
+  "ucapan": "data\\test_data\\full_discord.mp3",
+  "noise": "data\\noise\\noise_voice.m4a",
+  "noise_panjang": "data\\noise\\noise_panjang_275s.wav",
+  "seed": 2026,
+  "offset_awal_noise_s": 51.104,
+  "crossfade_s": 0.5,
+  "durasi_ucapan_s": 275.03,
+  "durasi_noise_asli_s": 60.99,
+  "metode": "Noise disambung berulang dengan crossfade equal-power, mulai dari offset acak (seed tetap). Daya ucapan = rata-rata kuadrat sampel di jendela Silero VAD dengan peluang bicara >= 0.5; daya noise = seluruh noise panjang. SNR adalah rata-rata seluruh file; noise ketikan bergelombang, jadi di bagian ketikan ramai gangguannya lebih berat.",
+  "proporsi_bicara": 0.5889,
+  "daya_ucapan_dbfs": -16.06,
+  "daya_noise_dbfs": -47.58,
+  "sample_rate": 16000,
+  "kondisi": [
+    {
+      "snr_target_db": 20,
+      "snr_terukur_db": 20.0,
+      "gain_noise": 3.7672,
+      "skala_anti_clipping": 0.7573,
+      "puncak_sebelum_skala": 1.3072,
+      "file": "discord_snr20.wav"
+    },
+    {
+      "snr_target_db": 10,
+      "snr_terukur_db": 10.0,
+      "gain_noise": 11.9128,
+      "skala_anti_clipping": 0.3342,
+      "puncak_sebelum_skala": 2.962,
+      "file": "discord_snr10.wav"
+    },
+    {
+      "snr_target_db": 5,
+      "snr_terukur_db": 5.0,
+      "gain_noise": 21.1844,
+      "skala_anti_clipping": 0.1946,
+      "puncak_sebelum_skala": 5.0868,
+      "file": "discord_snr5.wav"
+    }
+  ]
+}

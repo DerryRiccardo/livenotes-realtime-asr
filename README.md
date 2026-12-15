@@ -107,15 +107,54 @@ run.bat     menjalankan aplikasi
 %PY% -m app.live_terminal --list-devices
 %PY% -m app.live_terminal --file contoh.wav
 
-:: evaluasi WER + latency lewat pipeline streaming yang sama
-%PY% eval\prepare_fleurs.py --n 50 --seed 42
-%PY% eval\run_eval.py --manifest data\fleurs\manifest.json --name fleurs_baseline
-
 :: development client dengan hot reload (server tetap jalan di port 8000)
 cd client && npm run dev
 ```
 
 `%PY%` = python.exe milik env `livenotes` (lokasinya tersimpan di `.livenotes_python` setelah setup).
+
+## Evaluasi
+
+Semua angka di laporan berasal dari perintah di bawah, dijalankan berurutan dari folder project.
+Evaluasi memakai **pipeline streaming yang sama** dengan aplikasi: audio diputar ulang dengan kecepatan
+real-time, jadi satu run butuh waktu sepanjang audionya (sekitar 5 menit per kondisi). Jalankan saat laptop
+tersambung ke charger, karena dalam mode baterai clock GPU turun dan latency ikut naik.
+
+Audio data uji tidak ada di repo (ukurannya besar). Letakkan dulu di `data/test_data/` dan
+`data/noise/`; teks referensinya ada di `data/rekaman/naskah.json` (lihat `data/rekaman/README.md`).
+
+```bat
+:: 1. manifest: 6 file giliran (baseline) dan rekaman Discord satu file (E1)
+%PY% eval\build_manifest_rekaman.py --audio-dir data\test_data --out data\test_data\manifest.json
+%PY% eval\build_manifest_rekaman.py --gabung data\test_data\full_discord.mp3 --out data\test_data\manifest_discord.json
+
+:: 2. baseline dan E1
+%PY% eval\run_eval.py --manifest data\test_data\manifest.json --name baseline_giliran
+%PY% eval\run_eval.py --manifest data\test_data\manifest_discord.json --name e1_discord
+
+:: 3. E2: campur noise ketikan (seed tetap) lalu jalankan; 10 dB = kondisi utama, 20/5 dB = sensitivitas
+%PY% eval\make_condition_noise.py
+%PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr10.json --name e2_discord_snr10
+%PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr20.json --name e2_discord_snr20
+%PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr5.json --name e2_discord_snr5
+
+:: 4. WER per giliran, evaluasi filter, tabel ringkasan, tabel & grafik analisis
+%PY% eval\per_giliran.py baseline_giliran e1_discord e2_discord_snr20 e2_discord_snr10 e2_discord_snr5
+%PY% eval\eval_filter.py baseline_giliran e1_discord e2_discord_snr20 e2_discord_snr10 e2_discord_snr5
+%PY% eval\build_summary.py
+%PY% eval\build_analysis.py
+```
+
+| Hasil | Isi |
+|---|---|
+| `results/<kondisi>/` | ringkasan.json (WER, S/D/I/N, latency, RTF, konfigurasi), per_kalimat.csv, kesalahan.csv, data latency per kata |
+| `results/filter_eval/` | hasil filter kata kasar per kasus dan penghapusan filler |
+| `results/ringkasan_eksperimen.md` | tabel ringkasan semua kondisi |
+| `results/analisis/analisis_hasil.md` | semua tabel analisis + grafik di `results/analisis/grafik/` |
+
+Evaluasi tambahan dengan FLEURS (bahasa baku, bukan bagian evaluasi utama):
+`%PY% eval\prepare_fleurs.py --n 50 --seed 42` lalu
+`%PY% eval\run_eval.py --manifest data\fleurs\manifest.json --name fleurs_baseline`.
 
 ## Batasan
 

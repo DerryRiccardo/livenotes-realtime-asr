@@ -1,0 +1,16 @@
+[
+ {
+  "id": "full_discord_snr20",
+  "pembicara": "semua",
+  "giliran": [
+   "g1",
+   "g2",
+   "g3",
+   "g4",
+   "g5",
+   "g6"
+  ],
+  "audio": "discord_snr20.wav",
+  "ref": "Oke guys, semuanya udah masuk call kan? Kita mulai aja ya diskusinya. Jadi hari ini kita mau nentuin ide project buat tugas Software Engineering. Pak Hendra minta website-nya harus nyelesaiin masalah nyata, bukan cuma CRUD biasa. Ide gue, kita bikin website adopsi hewan namanya TemanBulu. Targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana. Deadline-nya hari Jumat tanggal delapan belas, jam sebelas malam. Hmm, berarti kita punya waktu sekitar dua minggu buat development. Sekarang gue pengen denger ide dari kalian dulu, Akira duluan deh. Oke, eh, menurut gue fitur utamanya katalog hewan yang bisa difilter. Jadi user bisa pilih jenis hewan, umur, sama lokasi shelter terdekat. Buat frontend-nya kita bisa pakai React aja biar tampilannya responsive di HP. Backend-nya pakai Firebase, soalnya udah ada authentication sama database. Terus ada fitur chat langsung sama pihak shelter sebelum adopsi. Tapi, eee, hewan liar kayak monyet nggak boleh masuk katalog ya. Desain UI-nya bisa gue bikin dulu di Figma minggu ini. Gitu sih ide dari gue, Warren ada tambahan nggak? Gila sih, idenya keren, tapi gue agak khawatir soal scope-nya. Fitur chat itu lumayan ribet, apalagi kalau harus real-time. Saran gue, chat-nya kita taruh di versi dua aja. Yang penting buat demo itu katalog, detail hewan, sama form pengajuan adopsi. Jangan lupa juga, kita wajib bikin dokumen SRS sama use case diagram. Kita juga perlu data dummy minimal lima puluh hewan, fotonya dari dataset kucing sama anjing di Kaggle. Oke, segitu dulu dari gue, balik ke lo, Derry. Sip, gue setuju chat dipindah ke versi dua. Jadi pembagian tugasnya gini ya biar jelas. Akira pegang UI di Figma sama halaman katalog di React. Warren handle Firebase, mulai dari login, register, sampai database hewan. Gue sendiri bikin form adopsi, terus sekalian ngurus SRS sama slide. Semua kode di-push ke GitHub, dan tiap fitur harus lewat pull request. Progress-nya kita update di Trello tiap malam, jam sembilan. Ada yang keberatan nggak sama pembagiannya? Nggak ada sih, tapi gue mau kasih tahu satu kendala. Anjir, tadi pagi gue coba npm install malah error terus di laptop gue. Kayaknya versi Node.js-nya nggak cocok sama package yang kita pakai. Nanti malam gue coba update dulu, kalau masih gagal gue coba pinjem laptop adek. Oh iya, logo TemanBulu mau gue bikin gambar anjing kecil yang lucu. Anjing, gue baru inget belum ngumpulin kuis dari Pak Hendra. Bentar ya, abis ini gue submit dulu, udah itu aja dari gue. Oke, gue rangkum ya biar nggak ada yang miss. Website-nya TemanBulu, fitur utama katalog hewan, detail, sama form adopsi. Chat dipindah ke versi dua, dan data dummy-nya lima puluh hewan. Akira di UI, gue di Firebase, Derry di form adopsi sama SRS. Monyet, gue hampir lupa, latihan presentasinya Kamis jam tujuh malam di Discord. Slide-nya maksimal lima belas halaman, jangan kebanyakan teks. Thanks ya semuanya, good job, sampai ketemu hari Kamis."
+ }
+]

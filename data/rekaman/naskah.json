@@ -1,0 +1,182 @@
+{
+  "keterangan": "Naskah rekaman data uji LiveNotes: simulasi diskusi kelompok tugas Software Engineering (membuat website), 3 pembicara x 2 putaran. Satu giliran = satu file audio. Teks di sini adalah transkrip referensi untuk WER, jadi harus sama persis dengan yang diucapkan; kalau salah ucap, rekam ulang file giliran itu dari awal.",
+  "pembicara": {
+    "A": {
+      "nama": "Derry",
+      "kode": "p01"
+    },
+    "B": {
+      "nama": "Akira",
+      "kode": "p02"
+    },
+    "C": {
+      "nama": "Warren",
+      "kode": "p03"
+    }
+  },
+  "urutan_rapat": [
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6"
+  ],
+  "peran": {
+    "g1": "A",
+    "g2": "B",
+    "g3": "C",
+    "g4": "A",
+    "g5": "B",
+    "g6": "C"
+  },
+  "topik_giliran": {
+    "g1": "Derry: membuka diskusi, tujuan dan target",
+    "g2": "Akira: ide fitur dan teknologi",
+    "g3": "Warren: saran dan pendapat",
+    "g4": "Derry: pembagian tugas",
+    "g5": "Akira: kendala teknis",
+    "g6": "Warren: rangkuman dan penutup"
+  },
+  "blok": {
+    "g1": [
+      "k01",
+      "k02",
+      "k03",
+      "k04",
+      "k05",
+      "k06",
+      "k07",
+      "k08"
+    ],
+    "g2": [
+      "k09",
+      "k10",
+      "k11",
+      "k12",
+      "k13",
+      "k14",
+      "k15",
+      "k16"
+    ],
+    "g3": [
+      "k17",
+      "k18",
+      "k19",
+      "k20",
+      "k21",
+      "k22",
+      "k23"
+    ],
+    "g4": [
+      "k24",
+      "k25",
+      "k26",
+      "k27",
+      "k28",
+      "k29",
+      "k30",
+      "k31"
+    ],
+    "g5": [
+      "k32",
+      "k33",
+      "k34",
+      "k35",
+      "k36",
+      "k37",
+      "k38"
+    ],
+    "g6": [
+      "k39",
+      "k40",
+      "k41",
+      "k42",
+      "k43",
+      "k44",
+      "k45"
+    ]
+  },
+  "kalimat": {
+    "k01": "Oke guys, semuanya udah masuk call kan? Kita mulai aja ya diskusinya.",
+    "k02": "Jadi hari ini kita mau nentuin ide project buat tugas Software Engineering.",
+    "k03": "Pak Hendra minta website-nya harus nyelesaiin masalah nyata, bukan cuma CRUD biasa.",
+    "k04": "Ide gue, kita bikin website adopsi hewan namanya TemanBulu.",
+    "k05": "Targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana.",
+    "k06": "Deadline-nya hari Jumat tanggal delapan belas, jam sebelas malam.",
+    "k07": "Hmm, berarti kita punya waktu sekitar dua minggu buat development.",
+    "k08": "Sekarang gue pengen denger ide dari kalian dulu, Akira duluan deh.",
+    "k09": "Oke, eh, menurut gue fitur utamanya katalog hewan yang bisa difilter.",
+    "k10": "Jadi user bisa pilih jenis hewan, umur, sama lokasi shelter terdekat.",
+    "k11": "Buat frontend-nya kita bisa pakai React aja biar tampilannya responsive di HP.",
+    "k12": "Backend-nya pakai Firebase, soalnya udah ada authentication sama database.",
+    "k13": "Terus ada fitur chat langsung sama pihak shelter sebelum adopsi.",
+    "k14": "Tapi, eee, hewan liar kayak monyet nggak boleh masuk katalog ya.",
+    "k15": "Desain UI-nya bisa gue bikin dulu di Figma minggu ini.",
+    "k16": "Gitu sih ide dari gue, Warren ada tambahan nggak?",
+    "k17": "Gila sih, idenya keren, tapi gue agak khawatir soal scope-nya.",
+    "k18": "Fitur chat itu lumayan ribet, apalagi kalau harus real-time.",
+    "k19": "Saran gue, chat-nya kita taruh di versi dua aja.",
+    "k20": "Yang penting buat demo itu katalog, detail hewan, sama form pengajuan adopsi.",
+    "k21": "Jangan lupa juga, kita wajib bikin dokumen SRS sama use case diagram.",
+    "k22": "Kita juga perlu data dummy minimal lima puluh hewan, fotonya dari dataset kucing sama anjing di Kaggle.",
+    "k23": "Oke, segitu dulu dari gue, balik ke lo, Derry.",
+    "k24": "Sip, gue setuju chat dipindah ke versi dua.",
+    "k25": "Jadi pembagian tugasnya gini ya biar jelas.",
+    "k26": "Akira pegang UI di Figma sama halaman katalog di React.",
+    "k27": "Warren handle Firebase, mulai dari login, register, sampai database hewan.",
+    "k28": "Gue sendiri bikin form adopsi, terus sekalian ngurus SRS sama slide.",
+    "k29": "Semua kode di-push ke GitHub, dan tiap fitur harus lewat pull request.",
+    "k30": "Progress-nya kita update di Trello tiap malam, jam sembilan.",
+    "k31": "Ada yang keberatan nggak sama pembagiannya?",
+    "k32": "Nggak ada sih, tapi gue mau kasih tahu satu kendala.",
+    "k33": "Anjir, tadi pagi gue coba npm install malah error terus di laptop gue.",
+    "k34": "Kayaknya versi Node.js-nya nggak cocok sama package yang kita pakai.",
+    "k35": "Nanti malam gue coba update dulu, kalau masih gagal gue coba pinjem laptop adek.",
+    "k36": "Oh iya, logo TemanBulu mau gue bikin gambar anjing kecil yang lucu.",
+    "k37": "Anjing, gue baru inget belum ngumpulin kuis dari Pak Hendra.",
+    "k38": "Bentar ya, abis ini gue submit dulu, udah itu aja dari gue.",
+    "k39": "Oke, gue rangkum ya biar nggak ada yang miss.",
+    "k40": "Website-nya TemanBulu, fitur utama katalog hewan, detail, sama form adopsi.",
+    "k41": "Chat dipindah ke versi dua, dan data dummy-nya lima puluh hewan.",
+    "k42": "Akira di UI, gue di Firebase, Derry di form adopsi sama SRS.",
+    "k43": "Monyet, gue hampir lupa, latihan presentasinya Kamis jam tujuh malam di Discord.",
+    "k44": "Slide-nya maksimal lima belas halaman, jangan kebanyakan teks.",
+    "k45": "Thanks ya semuanya, good job, sampai ketemu hari Kamis."
+  },
+  "label_kata_kasar": {
+    "keterangan": "Label untuk evaluasi filter kata kasar kontekstual. 'umpatan' = seharusnya disensor; 'literal' dan 'penguat' = makna biasa, tidak boleh disensor.",
+    "k05": {
+      "kata": "anjing",
+      "label": "literal"
+    },
+    "k14": {
+      "kata": "monyet",
+      "label": "literal"
+    },
+    "k17": {
+      "kata": "gila",
+      "label": "penguat"
+    },
+    "k22": {
+      "kata": "anjing",
+      "label": "literal"
+    },
+    "k33": {
+      "kata": "anjir",
+      "label": "umpatan"
+    },
+    "k36": {
+      "kata": "anjing",
+      "label": "literal"
+    },
+    "k37": {
+      "kata": "anjing",
+      "label": "umpatan"
+    },
+    "k43": {
+      "kata": "monyet",
+      "label": "umpatan"
+    }
+  }
+}
