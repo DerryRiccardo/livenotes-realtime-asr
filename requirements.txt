@@ -14,8 +14,9 @@ nvidia-cudnn-cu12==9.*
 sounddevice
 PyAudioWPatch
 
-# Evaluasi WER
+# Evaluasi WER + grafik hasil untuk laporan (eval/build_analysis.py)
 jiwer
+matplotlib
 
 # Server UI lokal
 fastapi

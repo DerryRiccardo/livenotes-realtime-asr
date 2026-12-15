@@ -1,0 +1,227 @@
+﻿kondisi,item,referensi,output,tipe,kategori,jumlah_kata_salah,juga_salah_di_baseline
+Baseline,p01_g1,nyelesaiin,menyelesaikan,Substitution,Beda ejaan/penulisan,1,
+Baseline,p01_g1,cuma,cuman,Substitution,Beda ejaan/penulisan,1,
+Baseline,p01_g1,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p01_g1,deadlinenya,day lainnya,Insertion+Substitution,Istilah teknis/produk,2,
+Baseline,p01_g1,hmm,,Deletion,Filler,1,
+Baseline,p01_g4,sip,simpuk,Substitution,Salah dengar lainnya,1,
+Baseline,p01_g4,akira,akhirnya,Substitution,Nama orang,1,
+Baseline,p01_g4,sama halaman,dan kegemaran,Substitution,Salah dengar lainnya,2,
+Baseline,p01_g4,form,forum,Substitution,Istilah teknis/produk,1,
+Baseline,p01_g4,ngurus,mengurus,Substitution,Beda ejaan/penulisan,1,
+Baseline,p01_g4,dipush,di push,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p01_g4,progressnya,progresnya,Substitution,Beda ejaan/penulisan,1,
+Baseline,p01_g4,trello,trailer,Substitution,Istilah teknis/produk,1,
+Baseline,p01_g4,nggak,gak,Substitution,Beda ejaan/penulisan,1,
+Baseline,p02_g2,difilter,di filter,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p02_g2,responsive,responsif,Substitution,Beda ejaan/penulisan,1,
+Baseline,p02_g2,eee,,Deletion,Filler,1,
+Baseline,p02_g2,boleh,sanggup,Substitution,Salah dengar lainnya,1,
+Baseline,p02_g2,warren,waran,Substitution,Nama orang,1,
+Baseline,p02_g5,nggak,enggak,Substitution,Beda ejaan/penulisan,1,
+Baseline,p02_g5,gue,,Deletion,Salah dengar lainnya,1,
+Baseline,p02_g5,nggak,enggak,Substitution,Beda ejaan/penulisan,1,
+Baseline,p02_g5,adek,ade,Substitution,Beda ejaan/penulisan,1,
+Baseline,p02_g5,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p02_g5,gue,kuis,Substitution,Salah dengar lainnya,1,
+Baseline,p03_g3,,terima kasih telah menonton,Insertion,Halusinasi / sisipan,4,
+Baseline,p03_g3,scopenya,skopnya,Substitution,Beda ejaan/penulisan,1,
+Baseline,p03_g3,,hai,Insertion,Halusinasi / sisipan,1,
+Baseline,p03_g3,form,for,Substitution,Istilah teknis/produk,1,
+Baseline,p03_g3,dataset,data set,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p03_g3,kaggle,kegel,Substitution,Istilah teknis/produk,1,
+Baseline,p03_g3,lo derry,dari,Substitution+Deletion,Nama orang,2,
+Baseline,p03_g6,,selamat menikmati,Insertion,Halusinasi / sisipan,2,
+Baseline,p03_g6,nggak,gak,Substitution,Beda ejaan/penulisan,1,
+Baseline,p03_g6,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,
+Baseline,p03_g6,akira,akhirnya,Substitution,Nama orang,1,
+Baseline,p03_g6,derry,dari,Substitution,Nama orang,1,
+Baseline,p03_g6,good,,Deletion,Kata Inggris lain,1,
+E1 Discord,full_discord,nyelesaiin,menyelesaikan,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,cuma,cuman,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,temanbulu,teman bulu hai,Insertion+Substitution,Istilah teknis/produk,3,ya
+E1 Discord,full_discord,deadlinenya,hai delanya,Insertion+Substitution,Istilah teknis/produk,2,ya
+E1 Discord,full_discord,hmm,hai,Substitution,Filler,1,ya
+E1 Discord,full_discord,,hai,Insertion,Halusinasi / sisipan,1,ya
+E1 Discord,full_discord,akira,akhira,Substitution,Nama orang,1,ya
+E1 Discord,full_discord,oke eh,,Deletion,Filler,2,tidak
+E1 Discord,full_discord,katalog,catalog,Substitution,Beda ejaan/penulisan,1,tidak
+E1 Discord,full_discord,frontendnya,peron endnya,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E1 Discord,full_discord,responsive,responsif,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,backendnya,back endnya,Insertion+Substitution,Beda ejaan/penulisan,2,tidak
+E1 Discord,full_discord,eee,,Deletion,Filler,1,ya
+E1 Discord,full_discord,boleh,sanggup,Substitution,Salah dengar lainnya,1,ya
+E1 Discord,full_discord,scopenya,skopnya,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,realtime saran,real time sarang,Insertion+Substitution,Istilah teknis/produk,3,tidak
+E1 Discord,full_discord,form,for,Substitution,Istilah teknis/produk,1,ya
+E1 Discord,full_discord,dataset,data set,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E1 Discord,full_discord,kaggle,kegel,Substitution,Istilah teknis/produk,1,ya
+E1 Discord,full_discord,,dari,Insertion,Halusinasi / sisipan,1,ya
+E1 Discord,full_discord,derry sip,dari simpuk,Substitution,Nama orang,2,tidak
+E1 Discord,full_discord,akira,akhirnya,Substitution,Nama orang,1,ya
+E1 Discord,full_discord,halaman,kasuman,Substitution,Salah dengar lainnya,1,tidak
+E1 Discord,full_discord,ngurus,mengurus,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,dipush,di push,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E1 Discord,full_discord,progressnya,progress ya,Insertion+Substitution,Kata Inggris lain,2,ya
+E1 Discord,full_discord,trello,trailer,Substitution,Istilah teknis/produk,1,ya
+E1 Discord,full_discord,package yang,packaging,Substitution+Deletion,Istilah teknis/produk,2,tidak
+E1 Discord,full_discord,adek,ade,Substitution,Beda ejaan/penulisan,1,ya
+E1 Discord,full_discord,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E1 Discord,full_discord,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E1 Discord,full_discord,dummynya,darinya,Substitution,Istilah teknis/produk,1,tidak
+E1 Discord,full_discord,akira di,akhirnya,Substitution+Deletion,Nama orang,2,tidak
+E1 Discord,full_discord,derry di,dari,Substitution+Deletion,Nama orang,2,tidak
+E1 Discord,full_discord,,terima kasih,Insertion,Halusinasi / sisipan,2,ya
+E1 Discord,full_discord,good job,,Deletion,Kata Inggris lain,2,tidak
+E2 20 dB,full_discord_snr20,nyelesaiin,menyelesaikan,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,cuma crud,cuman cerude,Substitution,Istilah teknis/produk,2,tidak
+E2 20 dB,full_discord_snr20,temanbulu,temen bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 20 dB,full_discord_snr20,deadlinenya,dan lainnya,Insertion+Substitution,Istilah teknis/produk,2,ya
+E2 20 dB,full_discord_snr20,hmm,,Deletion,Filler,1,ya
+E2 20 dB,full_discord_snr20,akira,akhira,Substitution,Nama orang,1,ya
+E2 20 dB,full_discord_snr20,oke eh,,Deletion,Filler,2,tidak
+E2 20 dB,full_discord_snr20,frontendnya,peron endnya,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E2 20 dB,full_discord_snr20,responsive,responsif,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,eee,,Deletion,Filler,1,ya
+E2 20 dB,full_discord_snr20,boleh,sanggup,Substitution,Salah dengar lainnya,1,ya
+E2 20 dB,full_discord_snr20,scopenya,skopnya,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,saran,sekarang,Substitution,Salah dengar lainnya,1,tidak
+E2 20 dB,full_discord_snr20,form,for,Substitution,Istilah teknis/produk,1,ya
+E2 20 dB,full_discord_snr20,dokumen,dong kumen,Insertion+Substitution,Salah dengar lainnya,2,tidak
+E2 20 dB,full_discord_snr20,kaggle,kegel,Substitution,Istilah teknis/produk,1,ya
+E2 20 dB,full_discord_snr20,balik,kembali,Substitution,Salah dengar lainnya,1,tidak
+E2 20 dB,full_discord_snr20,lo,derry go,Insertion+Substitution,Salah dengar lainnya,2,tidak
+E2 20 dB,full_discord_snr20,sip,simpuk,Substitution,Salah dengar lainnya,1,ya
+E2 20 dB,full_discord_snr20,akira,akhirnya,Substitution,Nama orang,1,ya
+E2 20 dB,full_discord_snr20,halaman,suman,Substitution,Salah dengar lainnya,1,tidak
+E2 20 dB,full_discord_snr20,react,rient,Substitution,Istilah teknis/produk,1,tidak
+E2 20 dB,full_discord_snr20,dipush,di push,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 20 dB,full_discord_snr20,trello,trailer,Substitution,Istilah teknis/produk,1,ya
+E2 20 dB,full_discord_snr20,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,nggak,enggak,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,tadi,hari,Substitution,Salah dengar lainnya,1,tidak
+E2 20 dB,full_discord_snr20,di laptop,dilapap,Substitution+Deletion,Salah dengar lainnya,2,tidak
+E2 20 dB,full_discord_snr20,jsnya nggak,jfnya gak,Substitution,Istilah teknis/produk,2,tidak
+E2 20 dB,full_discord_snr20,kalau,kalo,Substitution,Beda ejaan/penulisan,1,tidak
+E2 20 dB,full_discord_snr20,adek,ade,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,logo temanbulu,teman bulu,Substitution,Istilah teknis/produk,2,tidak
+E2 20 dB,full_discord_snr20,submit,subnet,Substitution,Istilah teknis/produk,1,tidak
+E2 20 dB,full_discord_snr20,gue,kuis,Substitution,Salah dengar lainnya,1,ya
+E2 20 dB,full_discord_snr20,nggak,ga,Substitution,Beda ejaan/penulisan,1,ya
+E2 20 dB,full_discord_snr20,temanbulu,temen bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 20 dB,full_discord_snr20,dummynya,darinya,Substitution,Istilah teknis/produk,1,tidak
+E2 20 dB,full_discord_snr20,akira di,akhiran,Substitution+Deletion,Nama orang,2,tidak
+E2 20 dB,full_discord_snr20,derry,jadi,Substitution,Nama orang,1,ya
+E2 20 dB,full_discord_snr20,kamis,kami,Substitution,Salah dengar lainnya,1,tidak
+E2 20 dB,full_discord_snr20,discord,diskur terima kasih,Insertion+Substitution,Salah dengar lainnya,3,tidak
+E2 10 dB,full_discord_snr10,nyelesaiin,menyelesaikan,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,bukan cuma crud,cuman cerude,Substitution+Deletion,Istilah teknis/produk,3,tidak
+E2 10 dB,full_discord_snr10,temanbulu,temen bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 10 dB,full_discord_snr10,deadlinenya,dan lainnya,Insertion+Substitution,Istilah teknis/produk,2,ya
+E2 10 dB,full_discord_snr10,hmm,,Deletion,Filler,1,ya
+E2 10 dB,full_discord_snr10,akira,akhira,Substitution,Nama orang,1,ya
+E2 10 dB,full_discord_snr10,oke eh,,Deletion,Filler,2,tidak
+E2 10 dB,full_discord_snr10,katalog,catalog,Substitution,Beda ejaan/penulisan,1,tidak
+E2 10 dB,full_discord_snr10,umur,tumor,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,frontendnya,peron endnya,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E2 10 dB,full_discord_snr10,responsive,responsif,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,eee,,Deletion,Filler,1,ya
+E2 10 dB,full_discord_snr10,nggak boleh,gak sanggup,Substitution,Salah dengar lainnya,2,tidak
+E2 10 dB,full_discord_snr10,figma,vigno,Substitution,Istilah teknis/produk,1,tidak
+E2 10 dB,full_discord_snr10,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,scopenya,skopnya,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,realtime saran,real time karan,Insertion+Substitution,Istilah teknis/produk,3,tidak
+E2 10 dB,full_discord_snr10,dua,dulu,Substitution,Angka & waktu,1,tidak
+E2 10 dB,full_discord_snr10,katalog,catalog,Substitution,Beda ejaan/penulisan,1,tidak
+E2 10 dB,full_discord_snr10,form,korp,Substitution,Istilah teknis/produk,1,ya
+E2 10 dB,full_discord_snr10,dokumen,dok kumen,Insertion+Substitution,Salah dengar lainnya,2,tidak
+E2 10 dB,full_discord_snr10,dataset,data set,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 10 dB,full_discord_snr10,kaggle,kegel,Substitution,Istilah teknis/produk,1,ya
+E2 10 dB,full_discord_snr10,gue,gupe,Substitution,Salah dengar lainnya,1,ya
+E2 10 dB,full_discord_snr10,lo derry sip gue,deri go dari saya,Substitution,Nama orang,4,tidak
+E2 10 dB,full_discord_snr10,akira,akhirnya,Substitution,Nama orang,1,ya
+E2 10 dB,full_discord_snr10,halaman,hangman,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,ngurus,mengurus,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,dipush,di push,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 10 dB,full_discord_snr10,trello,trailer,Substitution,Istilah teknis/produk,1,ya
+E2 10 dB,full_discord_snr10,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,nggak,enggak,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,kendala anjir tadi,kendalaan kanji hari,Substitution,Salah dengar lainnya,3,tidak
+E2 10 dB,full_discord_snr10,di laptop,dilapap,Substitution+Deletion,Salah dengar lainnya,2,tidak
+E2 10 dB,full_discord_snr10,jsnya nggak,jfnya gak,Substitution,Istilah teknis/produk,2,tidak
+E2 10 dB,full_discord_snr10,package yang,packaging,Substitution+Deletion,Istilah teknis/produk,2,tidak
+E2 10 dB,full_discord_snr10,pinjem,pinjam,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,adek,aja,Substitution,Salah dengar lainnya,1,ya
+E2 10 dB,full_discord_snr10,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 10 dB,full_discord_snr10,ngumpulin,ngumpelin,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,submit,update,Substitution,Istilah teknis/produk,1,tidak
+E2 10 dB,full_discord_snr10,rangkum,rampu,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,nggak,ga,Substitution,Beda ejaan/penulisan,1,ya
+E2 10 dB,full_discord_snr10,temanbulu,temen bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 10 dB,full_discord_snr10,chat,set,Substitution,Istilah teknis/produk,1,tidak
+E2 10 dB,full_discord_snr10,dummynya,di dunia,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E2 10 dB,full_discord_snr10,akira di,akhiran,Substitution+Deletion,Nama orang,2,tidak
+E2 10 dB,full_discord_snr10,derry,jadi,Substitution,Nama orang,1,ya
+E2 10 dB,full_discord_snr10,kamis,kami,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,discord,diskur,Substitution,Salah dengar lainnya,1,tidak
+E2 10 dB,full_discord_snr10,good job,,Deletion,Kata Inggris lain,2,tidak
+E2 5 dB,full_discord_snr5,nyelesaiin,menyelesaikan,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,crud,cerude,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 5 dB,full_discord_snr5,deadlinenya,dan lainnya,Insertion+Substitution,Istilah teknis/produk,2,ya
+E2 5 dB,full_discord_snr5,hmm,,Deletion,Filler,1,ya
+E2 5 dB,full_discord_snr5,oke eh,,Deletion,Filler,2,tidak
+E2 5 dB,full_discord_snr5,katalog,catalog,Substitution,Beda ejaan/penulisan,1,tidak
+E2 5 dB,full_discord_snr5,difilter,dipilter,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,umur,food mode,Insertion+Substitution,Salah dengar lainnya,2,tidak
+E2 5 dB,full_discord_snr5,frontendnya,peran endnya,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E2 5 dB,full_discord_snr5,responsive,responsif,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,backendnya,paketnya,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,chat,check,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,eee,,Deletion,Filler,1,ya
+E2 5 dB,full_discord_snr5,nggak boleh,udah sambut,Substitution,Salah dengar lainnya,2,tidak
+E2 5 dB,full_discord_snr5,katalog ya,patah loket,Substitution,Istilah teknis/produk,2,tidak
+E2 5 dB,full_discord_snr5,figma,fikno,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,warren,waran,Substitution,Nama orang,1,ya
+E2 5 dB,full_discord_snr5,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,scopenya,skopnya,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,kalau,kalo,Substitution,Beda ejaan/penulisan,1,tidak
+E2 5 dB,full_discord_snr5,realtime saran gue,real time i don t know eh,Insertion+Substitution,Istilah teknis/produk,7,tidak
+E2 5 dB,full_discord_snr5,dua,dulu,Substitution,Angka & waktu,1,tidak
+E2 5 dB,full_discord_snr5,katalog,fatal load,Insertion+Substitution,Istilah teknis/produk,2,tidak
+E2 5 dB,full_discord_snr5,form,korp,Substitution,Istilah teknis/produk,1,ya
+E2 5 dB,full_discord_snr5,dokumen,untuk fumen,Insertion+Substitution,Salah dengar lainnya,2,tidak
+E2 5 dB,full_discord_snr5,dataset kucing,dasar putih,Substitution,Istilah teknis/produk,2,tidak
+E2 5 dB,full_discord_snr5,anjing,kanjig,Substitution,Salah dengar lainnya,1,tidak
+E2 5 dB,full_discord_snr5,kaggle,kagel,Substitution,Istilah teknis/produk,1,ya
+E2 5 dB,full_discord_snr5,segitu,sekitu,Substitution,Salah dengar lainnya,1,tidak
+E2 5 dB,full_discord_snr5,gue balik,gupe kembali,Substitution,Salah dengar lainnya,2,tidak
+E2 5 dB,full_discord_snr5,lo derry sip gue,dairy love saya,Substitution+Deletion,Nama orang,4,tidak
+E2 5 dB,full_discord_snr5,akira,akhirnya,Substitution,Nama orang,1,ya
+E2 5 dB,full_discord_snr5,halaman,ruman,Substitution,Salah dengar lainnya,1,tidak
+E2 5 dB,full_discord_snr5,dipush,di push,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 5 dB,full_discord_snr5,progressnya,progresnya,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,trello,trailer,Substitution,Istilah teknis/produk,1,ya
+E2 5 dB,full_discord_snr5,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,nggak,ga,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,tahu,tau,Substitution,Beda ejaan/penulisan,1,tidak
+E2 5 dB,full_discord_snr5,anjir tadi,kanji hari,Substitution,Salah dengar lainnya,2,tidak
+E2 5 dB,full_discord_snr5,di laptop gue,dilepap,Substitution+Deletion,Salah dengar lainnya,3,tidak
+E2 5 dB,full_discord_snr5,node jsnya nggak,note jfnya gak,Substitution,Istilah teknis/produk,3,tidak
+E2 5 dB,full_discord_snr5,package yang,packaging,Substitution+Deletion,Istilah teknis/produk,2,tidak
+E2 5 dB,full_discord_snr5,pakai,pake,Substitution,Beda ejaan/penulisan,1,tidak
+E2 5 dB,full_discord_snr5,kalau,kalo,Substitution,Beda ejaan/penulisan,1,tidak
+E2 5 dB,full_discord_snr5,laptop adek,lah tetep aja,Insertion+Substitution,Salah dengar lainnya,3,tidak
+E2 5 dB,full_discord_snr5,temanbulu,teman bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 5 dB,full_discord_snr5,hendra,hendak,Substitution,Nama orang,1,tidak
+E2 5 dB,full_discord_snr5,submit,sabit,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,rangkum,rampu,Substitution,Salah dengar lainnya,1,tidak
+E2 5 dB,full_discord_snr5,nggak,gak,Substitution,Beda ejaan/penulisan,1,ya
+E2 5 dB,full_discord_snr5,temanbulu,temen bulu,Insertion+Substitution,Beda ejaan/penulisan,2,ya
+E2 5 dB,full_discord_snr5,form adopsi chat,font aduksi set,Substitution,Istilah teknis/produk,3,tidak
+E2 5 dB,full_discord_snr5,dummynya,deliverynya,Substitution,Istilah teknis/produk,1,tidak
+E2 5 dB,full_discord_snr5,akira di,akhiran,Substitution+Deletion,Nama orang,2,tidak
+E2 5 dB,full_discord_snr5,derry,jadi,Substitution,Nama orang,1,ya
+E2 5 dB,full_discord_snr5,adopsi,aduksi,Substitution,Salah dengar lainnya,1,tidak
+E2 5 dB,full_discord_snr5,kamis jam tujuh,kami,Substitution+Deletion,Angka & waktu,3,tidak
+E2 5 dB,full_discord_snr5,slidenya,flightnya,Substitution,Istilah teknis/produk,1,tidak

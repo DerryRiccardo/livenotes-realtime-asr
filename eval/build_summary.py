@@ -33,7 +33,6 @@ KONDISI = [
     ("e2_discord_snr20", "E2 Discord + noise 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),
     ("e2_discord_snr10", "E2 Discord + noise 10 dB", "D-DISCORD + ketikan, SNR 10 dB"),
     ("e2_discord_snr5", "E2 Discord + noise 5 dB", "D-DISCORD + ketikan, SNR 5 dB"),
-    ("e3_hotwords", "E3 hotwords (opsional)", "D-GILIRAN dengan hotwords"),
 ]
 
 
@@ -94,7 +93,7 @@ def main():
 
     # WER per giliran dan per pembicara untuk kondisi yang sudah ada
     done = [(folder, nama) for folder, nama, _ in KONDISI
-            if load(folder) and folder != "e3_hotwords"]
+            if load(folder)]
     turns = {folder: per_giliran(RESULTS / folder) for folder, _ in done}
     if turns:
         md += ["", "## 2. WER per giliran", "",

@@ -12,7 +12,6 @@ Semua kondisi: large-v3-turbo, `language="id"`, mode streaming `run_eval.py`, no
 | E2 Discord + noise 20 dB | 11,79% | 41 | 6 | 9 | 475 | 11,23% | 1,86 / 2,635 | 0,859 | 0,329 | charger |
 | E2 Discord + noise 10 dB | 16,00% | 56 | 10 | 10 | 475 | 15,47% | 1,867 / 2,844 | 0,911 | 0,324 | charger |
 | E2 Discord + noise 5 dB | 20,21% | 71 | 11 | 14 | 475 | 19,49% | 1,934 / 2,927 | 0,962 | 0,333 | charger |
-| E3 hotwords (opsional) | BELUM DIJALANKAN | | | | | | | | | |
 
 ## 2. WER per giliran
 
