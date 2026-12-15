@@ -51,13 +51,22 @@ RESULTS = ROOT / "results"
 OUT = RESULTS / "analisis"
 FIG = OUT / "grafik"
 
-KONDISI = [  # (folder, label pendek untuk grafik/tabel)
+# Kondisi UTAMA yang dibahas di laporan: (folder, label pendek untuk grafik/tabel).
+# E2 utama = SNR 10 dB: tingkat tengah, mewakili teman yang mengetik catatan sambil ikut panggilan.
+KONDISI = [
     ("baseline_giliran", "Baseline"),
     ("e1_discord", "E1 Discord"),
-    ("e2_discord_snr20", "E2 20 dB"),
-    ("e2_discord_snr10", "E2 10 dB"),
-    ("e2_discord_snr5", "E2 5 dB"),
+    ("e2_discord_snr10", "E2 (SNR 10 dB)"),
 ]
+# Analisis sensitivitas (hanya satu tabel + satu grafik): E1 tanpa noise lalu tiga tingkat SNR.
+SENSITIVITAS = [
+    ("e1_discord", "Tanpa noise (E1)"),
+    ("e2_discord_snr20", "SNR 20 dB"),
+    ("e2_discord_snr10", "SNR 10 dB"),
+    ("e2_discord_snr5", "SNR 5 dB"),
+]
+SEMUA = list(dict.fromkeys(f for f, _ in KONDISI + SENSITIVITAS))  # folder yang dibaca
+LABEL = dict(SENSITIVITAS) | dict(KONDISI)
 
 # --- daftar kata untuk kategori ------------------------------------------------------
 NAMA = {"derry", "akira", "warren", "hendra"}
@@ -289,7 +298,7 @@ def fig_latency_waktu(words_e1: list[dict]):
 
 
 def fig_kategori(cat_counts: dict):
-    pilih = [("baseline_giliran", "Baseline"), ("e1_discord", "E1 Discord"), ("e2_discord_snr5", "E2 5 dB")]
+    pilih = KONDISI
     cats = URUTAN_KATEGORI[::-1]  # dari bawah ke atas supaya urutan tabel = urutan baca dari atas
     y = np.arange(len(cats))
     h = 0.26
@@ -300,8 +309,8 @@ def fig_kategori(cat_counts: dict):
     ax.set_yticks(y, cats)
     ax.set_xlabel("Jumlah kata salah (S + D + I)")
     ax.grid(axis="y", visible=False)
-    ax.set_title("Jenis kesalahan: Baseline, E1, dan E2 SNR 5 dB", loc="left")
-    ax.legend(loc="lower right")
+    ax.set_title("Jenis kesalahan per kondisi", loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.13), ncol=3)  # di bawah grafik, tidak menimpa batang
     fig.savefig(FIG / "kategori_kesalahan.png")
     plt.close(fig)
 
@@ -322,24 +331,52 @@ def fig_snr_lokal(levels: list[dict], turns: dict):
     ax.set_xlabel("SNR lokal giliran (dB)  ->  makin kanan makin bersih")
     ax.set_ylabel("WER giliran (%)")
     ax.set_ylim(0, None)
-    ax.set_title("E2: WER per giliran terhadap SNR lokalnya", loc="left")
+    ax.set_title("Sensitivitas: WER per giliran terhadap SNR lokalnya", loc="left")
     ax.legend(loc="upper right")
     fig.savefig(FIG / "wer_vs_snr_lokal.png")
+    plt.close(fig)
+
+
+def fig_sensitivitas(summ: dict, spk: dict):
+    """WER keseluruhan dan per pembicara dari tanpa noise sampai SNR 5 dB."""
+    x = np.arange(len(SENSITIVITAS))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    ax.axvspan(1.6, 2.4, color="#f2f2f2", zorder=0)
+    ax.text(2, 1, "kondisi utama", ha="center", color=TEKS2, fontsize=8)
+    total = [summ[f]["wer_korpus"] * 100 for f, _ in SENSITIVITAS]
+    ax.plot(x, total, color=TEKS, linewidth=2, linestyle="--", marker="s", markersize=6, label="Semua")
+    ax.text(x[-1] + 0.12, total[-1], f"Semua {koma(total[-1], 1)}%", va="center", color=TEKS)
+    names = [p["pembicara"] for p in spk[SENSITIVITAS[0][0]]]
+    for i, (name, col) in enumerate(zip(names, WARNA)):
+        y = [spk[f][i]["wer"] * 100 for f, _ in SENSITIVITAS]
+        ax.plot(x, y, color=col, linewidth=2, marker="o", markersize=7,
+                markeredgecolor="white", markeredgewidth=1.5, label=name)
+        dy = -1.2 if name == "Akira" else 0  # geser sedikit supaya label Akira tidak menimpa "Semua"
+        ax.text(x[-1] + 0.12, y[-1] + dy, f"{name} {koma(y[-1], 1)}%", va="center", color=TEKS)
+    ax.set_xticks(x, [lab for _, lab in SENSITIVITAS])
+    ax.set_xlim(-0.3, len(x) - 0.3 + 0.9)
+    ax.set_ylim(0, None)
+    ax.set_ylabel("WER (%)")
+    ax.grid(axis="x", visible=False)
+    ax.set_title("Sensitivitas: WER makin naik saat noise ketikan makin keras", loc="left")
+    ax.legend(loc="upper left")
+    fig.savefig(FIG / "sensitivitas_snr.png")
     plt.close(fig)
 
 
 # --- utama ----------------------------------------------------------------------------------
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
-    summ = {f: json.loads((RESULTS / f / "ringkasan.json").read_text(encoding="utf-8")) for f, _ in KONDISI}
-    words = {f: read_csv(RESULTS / f / "kata.csv") for f, _ in KONDISI}
-    turns = {f: per_giliran(RESULTS / f) for f, _ in KONDISI}
-    spk = {f: per_pembicara(turns[f]) for f, _ in KONDISI}
+    summ = {f: json.loads((RESULTS / f / "ringkasan.json").read_text(encoding="utf-8")) for f in SEMUA}
+    words = {f: read_csv(RESULTS / f / "kata.csv") for f in SEMUA}
+    turns = {f: per_giliran(RESULTS / f) for f in SEMUA}
+    spk = {f: per_pembicara(turns[f]) for f in SEMUA}
 
     # kesalahan + kategori
     errs, cat_counts = [], {}
     base_refs = set()
-    for f, lab in KONDISI:
+    for f in SEMUA:
+        lab = LABEL[f]
         cat_counts[f] = {}
         for r in read_csv(RESULTS / f / "kesalahan.csv"):
             n = int(r["S"]) + int(r["D"]) + int(r["I"])
@@ -362,6 +399,7 @@ def main():
     fig_latency_waktu(words["e1_discord"])
     fig_kategori(cat_counts)
     fig_snr_lokal(levels, turns)
+    fig_sensitivitas(summ, spk)
 
     # ---------------- markdown ----------------
     labs = [lab for _, lab in KONDISI]
@@ -427,12 +465,12 @@ def main():
            "Posisi giliran di `full_discord.mp3` dicari dengan korelasi silang pola energi terhadap file "
            "gilirannya (r = kemiripan; 1 = identik). Level ucapan hanya dari bagian yang terdeteksi bicara "
            "(Silero VAD). SNR lokal = level ucapan giliran itu dibanding noise yang dicampur pada rentang "
-           "waktu yang sama.", "", "![WER vs SNR lokal](grafik/wer_vs_snr_lokal.png)", ""]
+           "waktu yang sama (kondisi utama E2, SNR rata-rata 10 dB).", ""]
     rows = [[r["giliran"], r["pembicara"], f"{koma(r['mulai_s'], 1)}-{koma(r['selesai_s'], 1)}",
-             koma(r["korelasi_r"]), koma(r["level_ucapan_dbfs"], 1), koma(r["snr_lokal_20db"], 1),
-             koma(r["snr_lokal_10db"], 1), koma(r["snr_lokal_5db"], 1)] for r in levels]
+             koma(r["korelasi_r"]), koma(r["level_ucapan_dbfs"], 1), koma(r["snr_lokal_10db"], 1),
+             pct(turns["e2_discord_snr10"][i]["wer"], 1)] for i, r in enumerate(levels)]
     md += md_table(["Giliran", "Pembicara", "Rentang (s)", "r", "Level ucapan (dBFS)",
-                    "SNR lokal @20 dB", "@10 dB", "@5 dB"], rows)
+                    "SNR lokal E2 (dB)", "WER giliran E2"], rows)
 
     # 5. latency
     md += ["", "## 5. Latency dan kecepatan", "", "![Latency per kondisi](grafik/latency_per_kondisi.png)", ""]
@@ -474,7 +512,7 @@ def main():
         k = 0
         for e in errs:
             key = (e["referensi"], e["output"])
-            if e["kategori"] != c or key in seen:
+            if e["kategori"] != c or key in seen or e["kondisi"] not in labs:
                 continue
             seen.add(key)
             rows.append([c, e["kondisi"], e["referensi"] or "-", e["output"] or "-", e["tipe"]])
@@ -506,7 +544,9 @@ def main():
     rows = [[k, f"{m['benar']}/{m['jumlah_kasus']}", m["TP"], m["FP"], m["FN"], m["TN"],
              koma(m["precision"], 3) if isinstance(m["precision"], float) else m["precision"],
              koma(m["recall"], 3) if isinstance(m["recall"], float) else m["recall"]]
-            for k, m in fe["kata_kasar"].items()]
+            for k, m in fe["kata_kasar"].items() if k == "referensi" or k in dict(KONDISI)]
+    for r in rows:
+        r[0] = "Teks referensi" if r[0] == "referensi" else LABEL[r[0]]
     md += md_table(["Teks yang difilter", "Benar", "TP", "FP", "FN", "TN", "Precision", "Recall"], rows)
     md += [""]
     kasus = read_csv(RESULTS / "filter_eval" / "kasus_kata_kasar.csv")
@@ -529,8 +569,30 @@ def main():
     md += md_table(["Kalimat", "Kata", "Label", "Referensi"] + labs, rows)
     md += [""]
     md += md_table(["Kondisi", "Filler di referensi", "Filler di output ASR", "Dibuang filter", "Sisa"],
-                   [[f["kondisi"], f["filler_di_referensi"], f["filler_di_output_asr"], f["dibuang_filter"],
-                     f["sisa_setelah_filter"]] for f in fe["filler"]])
+                   [[LABEL[f["kondisi"]], f["filler_di_referensi"], f["filler_di_output_asr"], f["dibuang_filter"],
+                     f["sisa_setelah_filter"]] for f in fe["filler"] if f["kondisi"] in dict(KONDISI)])
+
+    # 10. sensitivitas tingkat noise
+    md += ["", "## 10. Analisis sensitivitas tingkat noise (pelengkap E2)", "",
+           "Kondisi utama E2 memakai SNR 10 dB. Sebagai pelengkap, rekaman Discord yang sama juga dicampur "
+           "noise pada SNR 20 dB (ketikan pelan) dan 5 dB (ketikan keras di dekat mic). Cukup dibahas singkat.",
+           "", "![Sensitivitas SNR](grafik/sensitivitas_snr.png)", ""]
+    rows = []
+    for f, lab in SENSITIVITAS:
+        s_, sp = summ[f], spk[f]
+        m = fe["kata_kasar"][f]
+        rows.append([lab, pct(s_["wer_korpus"]), f"{s_['S']}/{s_['D']}/{s_['I']}"]
+                    + [pct(p["wer"], 1) for p in sp]
+                    + [koma(s_["realtime"]["latency_final"]["median"]), koma(s_["realtime"]["rtf"], 3),
+                       f"{m['benar']}/{m['jumlah_kasus']}"])
+    names = [p["pembicara"] for p in spk[SENSITIVITAS[0][0]]]
+    md += md_table(["Kondisi", "WER", "S/D/I"] + [f"WER {n}" for n in names]
+                   + ["Latency final median (s)", "RTF", "Filter kata kasar benar"], rows)
+    md += ["", "SNR lokal per giliran pada ketiga tingkat (SNR rata-rata file sama, tetapi tiap pembicara "
+           "punya level suara berbeda):", "", "![WER vs SNR lokal](grafik/wer_vs_snr_lokal.png)", ""]
+    md += md_table(["Giliran", "Pembicara", "SNR lokal @20 dB", "@10 dB", "@5 dB"],
+                   [[r["giliran"], r["pembicara"], koma(r["snr_lokal_20db"], 1), koma(r["snr_lokal_10db"], 1),
+                     koma(r["snr_lokal_5db"], 1)] for r in levels])
 
     (OUT / "analisis_hasil.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"Selesai -> {OUT}")

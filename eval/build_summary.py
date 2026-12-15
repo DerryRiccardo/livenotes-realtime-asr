@@ -30,9 +30,10 @@ BELUM = "BELUM DIJALANKAN"
 KONDISI = [
     ("baseline_giliran", "Baseline", "D-GILIRAN: 6 rekaman giliran, mikrofon langsung"),
     ("e1_discord", "E1 Discord nyata", "D-DISCORD: full_discord.mp3"),
-    ("e2_discord_snr20", "E2 Discord + noise 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),
-    ("e2_discord_snr10", "E2 Discord + noise 10 dB", "D-DISCORD + ketikan, SNR 10 dB"),
-    ("e2_discord_snr5", "E2 Discord + noise 5 dB", "D-DISCORD + ketikan, SNR 5 dB"),
+    # E2 utama = SNR 10 dB; 20 dan 5 dB hanya analisis sensitivitas (dibahas singkat)
+    ("e2_discord_snr10", "E2 Discord + noise 10 dB (utama)", "D-DISCORD + ketikan, SNR 10 dB"),
+    ("e2_discord_snr20", "Sensitivitas: noise 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),
+    ("e2_discord_snr5", "Sensitivitas: noise 5 dB", "D-DISCORD + ketikan, SNR 5 dB"),
 ]
 
 
