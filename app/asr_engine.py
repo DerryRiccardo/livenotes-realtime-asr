@@ -21,12 +21,14 @@ Tambahan dari kita:
   - Saat hening >= SILENCE_END detik, ucapan dianggap selesai: buffer ditranskripsi
     sekali lagi dan SEMUA katanya difinalkan. Ini membuat teks final cepat muncul di
     jeda bicara, tidak perlu menunggu kata berikutnya.
+  - Empat lapis anti-halusinasi untuk lingkungan ramai (lihat konstanta MIN_SPEECH dst.).
 """
 
 import re
 import threading
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 
@@ -45,6 +47,46 @@ PRE_ROLL = 0.3         # simpan 0,3 s audio sebelum suara terdeteksi (awal kata 
 VAD_WINDOW = 512       # Silero menilai per 512 sampel = 32 ms
 MAX_TOKENS_PER_SEC = 12      # batas output Whisper per detik audio (anti halusinasi berulang)
 COMPRESSION_RATIO_MAX = 2.4  # segmen dengan rasio kompresi di atas ini = teks berulang
+
+# --- Anti-halusinasi --------------------------------------------------------------
+# Ditambahkan setelah testing di tempat ramai: obrolan orang di sekitar memicu VAD,
+# Whisper menerima potongan 1-2 s tanpa ucapan yang jelas, lalu mengarang kalimat seperti
+# "Terima kasih telah menonton". Ada empat lapis pencegahan, dari hulu ke hilir:
+#   1. MIN_SPEECH        : ucapan yang total bicaranya (menurut VAD) terlalu pendek tidak
+#                          dikirim ke Whisper sama sekali (sebelum ASR).
+#   2. NO_SPEECH_MAX     : segmen dibuang kalau Whisper sendiri menilai peluang "tidak ada
+#                          ucapan" tinggi. Dulu syaratnya DAN keyakinan rendah; kalimat
+#                          halusinasi justru ditulis dengan yakin, jadi lolos (di dalam ASR).
+#   3. Daftar frasa      : segmen yang isinya HANYA frasa halusinasi khas dibuang
+#                          (data/wordlists/halusinasi.txt) (di dalam ASR, sebelum LocalAgreement).
+#   4. PROMPT_MIN_WORDS  : ucapan pendek tidak dipakai sebagai konteks prompt, supaya satu
+#                          halusinasi tidak "mengajari" Whisper untuk mengulanginya.
+MIN_SPEECH = 0.3          # detik bicara minimum dalam satu ucapan. Di data uji, halusinasi
+                          # di awal file hanya 0,03 s bicara; ucapan asli terpendek ("anjir") 0,45 s
+NO_SPEECH_MAX = 0.6       # ambang no_speech_prob (nilai bawaan Whisper)
+PROMPT_MIN_WORDS = 4      # ucapan < 4 kata tidak masuk prompt riwayat
+HALLUCINATION_FILE = Path(__file__).resolve().parent.parent / "data" / "wordlists" / "halusinasi.txt"
+
+
+def normalize_phrase(text: str) -> str:
+    """Huruf kecil, tanda baca jadi spasi: "Terima kasih telah menonton!" -> "terima kasih telah menonton"."""
+    return " ".join(re.sub(r"[^\w\s]", " ", text.lower()).split())
+
+
+def load_hallucinations(path: Path = HALLUCINATION_FILE) -> tuple[set[str], set[str]]:
+    """Baca daftar frasa halusinasi (satu per baris, '#' = komentar).
+    Mengembalikan (frasa utuh, awalan). Baris yang diakhiri '*' adalah AWALAN:
+    "subtitle oleh *" cocok dengan "Subtitle oleh siapa pun"."""
+    phrases, prefixes = set(), set()
+    if not path.exists():
+        return phrases, prefixes
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line.endswith("*"):
+            prefixes.add(normalize_phrase(line[:-1]))
+        elif line:
+            phrases.add(normalize_phrase(line))
+    return phrases, prefixes
 
 
 @dataclass
@@ -65,7 +107,8 @@ class Word:
 # ---------------------------------------------------------------------------
 class WhisperASR:
     def __init__(self, model_name="large-v3-turbo", device="cuda", compute_type="float16",
-                 language="id", beam_size=5, hotwords: list[str] | None = None):
+                 language="id", beam_size=5, hotwords: list[str] | None = None,
+                 anti_hallucination: bool = True):
         from faster_whisper import WhisperModel
         self.model_name, self.device, self.compute_type = model_name, device, compute_type
         self.model = WhisperModel(model_name, device=device, compute_type=compute_type)
@@ -75,6 +118,12 @@ class WhisperASR:
         # Satu GPU dipakai bergantian oleh sumber "Saya" dan "Peserta lain".
         # Lock memastikan hanya satu transkripsi berjalan pada satu waktu.
         self.lock = threading.Lock()
+        # False = keempat lapis anti-halusinasi dimatikan (perilaku kode lama). Hanya dipakai
+        # untuk eksperimen ablation (run_eval.py --tanpa-anti-halusinasi), bukan di aplikasi.
+        self.anti_hallucination = anti_hallucination
+        self.hallucinations, self.hallucination_prefixes = load_hallucinations()
+        # Jumlah segmen yang dibuang per alasan (dicatat di ringkasan run/sesi)
+        self.dropped = {"tanpa_ucapan": 0, "berulang": 0, "frasa_halusinasi": 0}
 
     def transcribe(self, audio: np.ndarray, prompt: str = "") -> list[Word]:
         # Batas token sebanding panjang audio. Orang bicara cepat pun jarang > 8 token/detik,
@@ -101,20 +150,38 @@ class WhisperASR:
             )
             words = []
             for seg in segments:  # generator: inferensi sebenarnya terjadi saat diiterasi
-                # Aturan "hening" bawaan Whisper: no_speech tinggi DAN keyakinan rendah
-                if seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
+                # Whisper sendiri menilai peluang "tidak ada ucapan" tinggi -> buang.
+                # (Aturan bawaan Whisper mensyaratkan keyakinan rendah juga, tetapi kalimat
+                # halusinasi seperti "Terima kasih telah menonton" ditulis dengan sangat yakin.)
+                # (Saat ablation: kembali ke aturan lama, wajib keyakinan rendah juga.)
+                if seg.no_speech_prob > NO_SPEECH_MAX and (self.anti_hallucination or seg.avg_logprob < -1.0):
+                    self.dropped["tanpa_ucapan"] += 1
                     continue
                 # Teks yang sangat berulang mudah dikompres (rasio tinggi). Whisper sendiri
                 # memakai ambang 2,4 sebagai tanda halusinasi berulang -> buang segmennya.
                 if seg.compression_ratio > COMPRESSION_RATIO_MAX:
+                    self.dropped["berulang"] += 1
+                    continue
+                # Segmen yang isinya HANYA frasa halusinasi khas -> buang. Dicocokkan utuh, jadi
+                # "terima kasih telah menonton" dibuang, tetapi "oke, terima kasih ya" tidak.
+                if self.anti_hallucination and self.is_hallucination(seg.text):
+                    self.dropped["frasa_halusinasi"] += 1
                     continue
                 for w in seg.words or []:
                     words.append(Word(w.start, w.end, w.word))
         return words
 
+    def is_hallucination(self, text: str) -> bool:
+        """True kalau seluruh teks segmen adalah frasa halusinasi khas (atau hanya simbol, mis. "♪")."""
+        t = normalize_phrase(text)
+        if not t:
+            return bool(text.strip())  # hanya simbol/tanda baca -> bukan ucapan
+        return t in self.hallucinations or any(t.startswith(p) for p in self.hallucination_prefixes)
+
     def warmup(self):
         """Inferensi pertama di GPU lambat (inisialisasi CUDA). Lakukan sebelum mulai mendengar."""
         self.transcribe(np.zeros(SR, dtype=np.float32))
+        self.dropped = dict.fromkeys(self.dropped, 0)  # segmen hening warmup tidak dihitung
 
 
 # ---------------------------------------------------------------------------
@@ -191,6 +258,9 @@ class StreamingTranscriber:
         self.min_chunk = min_chunk
         self.silence_end = silence_end
         self.use_prompt = use_prompt      # False = Whisper tidak diberi teks final sebelumnya sebagai konteks
+        # Ambang anti-halusinasi 1 dan 4; nol = tidak ada batas (ablation / perilaku kode lama)
+        self.min_speech = MIN_SPEECH if asr.anti_hallucination else 0.0
+        self.prompt_min_words = PROMPT_MIN_WORDS if asr.anti_hallucination else 0
         self.vad = StreamingVAD()         # Silero VAD (ONNX, CPU) yang menyimpan memori antar-potongan
 
         self.total_samples = 0            # jumlah sampel yang sudah diterima sejak awal stream
@@ -204,6 +274,8 @@ class StreamingTranscriber:
         self.utt_id = 0
         self.utt_final: list[Word] = []
         self.utt_speech_start = 0.0
+        self.utt_speech = 0.0             # total detik "bicara" (VAD >= 0,5) di ucapan ini
+        self.dropped_utts = 0             # ucapan yang dibuang karena bicaranya < MIN_SPEECH
         self.history = ""                 # teks final sebelumnya (untuk prompt)
 
     # --- VAD -----------------------------------------------------------------
@@ -224,7 +296,9 @@ class StreamingTranscriber:
                     self.in_speech = True
                     started = True
                     self.utt_speech_start = x_start + i * VAD_WINDOW / SR
+                    self.utt_speech = 0.0
                 self.silence_run = 0.0
+                self.utt_speech += VAD_WINDOW / SR  # total waktu yang benar-benar dinilai "bicara"
             elif p < VAD_NEG_THRESHOLD and self.in_speech:
                 self.silence_run += VAD_WINDOW / SR
                 if self.silence_run >= self.silence_end:
@@ -257,15 +331,23 @@ class StreamingTranscriber:
             self.unprocessed += len(chunk) / SR
 
         if ended:
-            updates.append(self._finish_utterance())
+            upd = self._finish_utterance()
+            if upd is not None:
+                updates.append(upd)
         elif self.unprocessed >= self.min_chunk:
-            updates.append(self._process())
+            if self.utt_speech >= self.min_speech:
+                updates.append(self._process())
+            else:
+                # Bicaranya belum cukup panjang: Whisper belum dijalankan (anti-halusinasi 1).
+                # Buffer tetap dijaga agar tidak tumbuh tanpa batas.
+                self._trim()
         return updates
 
     def flush(self) -> list[Update]:
         """Sumber audio berhenti (Stop / file habis): finalkan ucapan yang tersisa."""
         if self.in_speech and len(self.buf):
-            return [self._finish_utterance()]
+            upd = self._finish_utterance()
+            return [upd] if upd is not None else []
         return []
 
     # --- inferensi -------------------------------------------------------------
@@ -298,7 +380,16 @@ class StreamingTranscriber:
         return Update(self.label, self.utt_id, commit, list(self.hyp.prev), list(self.utt_final),
                       False, self.utt_speech_start, compute, buffer_s, "agreement")
 
-    def _finish_utterance(self) -> Update:
+    def _finish_utterance(self) -> Update | None:
+        # Anti-halusinasi 1: total bicara terlalu pendek -> kemungkinan besar bunyi sesaat
+        # (batuk, ketukan, potongan obrolan di latar). Whisper tidak dijalankan sama sekali.
+        # Aman dibuang: Whisper belum pernah dijalankan di ucapan ini (lihat add_audio), jadi
+        # belum ada teks apa pun yang tampil di layar.
+        if self.utt_speech < self.min_speech:
+            self.dropped_utts += 1
+            self._reset_utterance()
+            return None
+
         buffer_s = len(self.buf) / SR
         compute, words = self._run_whisper()
         self.hyp.insert(words)
@@ -306,10 +397,20 @@ class StreamingTranscriber:
         self.utt_final += commit
         upd = Update(self.label, self.utt_id, commit, [], list(self.utt_final), True,
                      self.utt_speech_start, compute, buffer_s, "end_of_utterance")
-        # reset untuk ucapan berikutnya; teks final disimpan sebagai konteks prompt
-        self.history = (self.history + "".join(w.text for w in self.utt_final))[-400:]
-        self.utt_final = []
+        # Teks final disimpan sebagai konteks prompt, KECUALI ucapan pendek (anti-halusinasi 4):
+        # halusinasi hampir selalu pendek, dan kalau masuk prompt Whisper cenderung mengulanginya
+        # di ucapan berikutnya. Ucapan pendek asli ("oke", "siap") juga hampir tidak menambah konteks.
+        text = "".join(w.text for w in self.utt_final)
+        if len(text.split()) >= self.prompt_min_words:
+            self.history = (self.history + text)[-400:]
         self.utt_id += 1
+        self._reset_utterance()
+        return upd
+
+    def _reset_utterance(self):
+        """Kosongkan keadaan ucapan; siap untuk ucapan berikutnya."""
+        self.utt_final = []
+        self.utt_speech = 0.0
         self.in_speech = False
         self.silence_run = 0.0
         self.unprocessed = 0.0
@@ -320,7 +421,6 @@ class StreamingTranscriber:
         keep = int(PRE_ROLL * SR)
         self.buf = self.buf[-keep:]
         self.buf_offset = self.total_samples / SR - len(self.buf) / SR
-        return upd
 
     def _trim(self):
         """Pangkas buffer di ujung kata final terakhir kalau buffer sudah terlalu panjang."""

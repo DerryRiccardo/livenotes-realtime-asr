@@ -70,6 +70,8 @@ class LiveSession:
 
     # ------------------------------------------------------------------
     def start(self):
+        # hitungan segmen yang dibuang anti-halusinasi dimulai dari nol untuk setiap sesi
+        self.asr.dropped = dict.fromkeys(self.asr.dropped, 0)
         for src in self.sources:
             tr = StreamingTranscriber(self.asr, src.label)
             self.transcribers.append(tr)
@@ -140,6 +142,9 @@ class LiveSession:
         for t in self.threads:
             t.join()
         session_s = max((tr.total_samples for tr in self.transcribers), default=0) / 16000
+        # berapa kali tiap lapis anti-halusinasi membuang sesuatu (sebelum referensi model dilepas)
+        dropped = {"ucapan_terlalu_pendek": sum(tr.dropped_utts for tr in self.transcribers),
+                   **{f"segmen_{k}": v for k, v in self.asr.dropped.items()}}
         # Sesi terakhir tetap disimpan (untuk ekspor transkrip), tetapi model tidak lagi
         # dibutuhkan. Lepas referensinya supaya saat model diganti di Settings, model lama
         # benar-benar keluar dari VRAM (terukur: tanpa ini +-580 MB model small tertahan).
@@ -148,6 +153,7 @@ class LiveSession:
             tr.asr = None
         summary = self.logger.close(session_s)
         summary["jeda_ui_ack"] = self._ui_stats()
+        summary["dibuang_anti_halusinasi"] = dropped
         (self.out_dir / "ringkasan.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         with open(self.out_dir / "jeda_ui.csv", "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)

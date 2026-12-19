@@ -54,8 +54,9 @@ def load_manifest(spec: str) -> list[dict]:
     return items
 
 
-def run_streaming(asr, audio, logger, args) -> tuple[str, float]:
-    """Alirkan satu file lewat pipeline streaming; kembalikan teks final dan durasi stream."""
+def run_streaming(asr, audio, logger, args) -> tuple[str, float, int]:
+    """Alirkan satu file lewat pipeline streaming.
+    Mengembalikan teks final, durasi stream, dan jumlah ucapan yang dibuang karena terlalu pendek."""
     from app.asr_engine import StreamingTranscriber, run_stream
     from app.audio_capture import FileSource
 
@@ -70,7 +71,7 @@ def run_streaming(asr, audio, logger, args) -> tuple[str, float]:
         finals.extend(u.new_final)
 
     run_stream(src, tr, on_update, threading.Event())
-    return "".join(w.text for w in finals).strip(), tr.total_samples / 16000
+    return "".join(w.text for w in finals).strip(), tr.total_samples / 16000, tr.dropped_utts
 
 
 def main():
@@ -83,11 +84,13 @@ def main():
     ap.add_argument("--min-chunk", type=float, default=1.0)
     ap.add_argument("--silence-end", type=float, default=0.6)
     ap.add_argument("--no-prompt", action="store_true", help="matikan prompt teks final sebelumnya")
+    ap.add_argument("--tanpa-anti-halusinasi", action="store_true",
+                    help="ablation: matikan keempat lapis anti-halusinasi (perilaku kode lama)")
     ap.add_argument("--limit", type=int, default=None, help="hanya N item pertama (debug)")
     args = ap.parse_args()
 
     setup_cuda_dlls()
-    from app.asr_engine import WhisperASR
+    from app.asr_engine import MIN_SPEECH, NO_SPEECH_MAX, PROMPT_MIN_WORDS, WhisperASR
     from app.audio_utils import load_audio
     from app.latency_log import LatencyLogger
 
@@ -97,16 +100,18 @@ def main():
 
     ctype = "float16" if args.device == "cuda" else "int8"
     print(f"Memuat {args.model} ({args.device}, {ctype}); {len(items)} item; mode {args.mode}")
-    asr = WhisperASR(args.model, device=args.device, compute_type=ctype, language="id")
+    asr = WhisperASR(args.model, device=args.device, compute_type=ctype, language="id",
+                     anti_hallucination=not args.tanpa_anti_halusinasi)
     asr.warmup()
     logger = LatencyLogger(out, {})
 
-    rows, errors, total_audio, offline_compute = [], [], 0.0, 0.0
+    rows, errors, total_audio, offline_compute, dropped_utts = [], [], 0.0, 0.0, 0
     for k, it in enumerate(items, 1):
         audio = load_audio(it["audio"])
         if args.mode == "streaming":
             logger.context = {"kalimat": it["id"]}
-            hyp, dur = run_streaming(asr, audio, logger, args)
+            hyp, dur, n_drop = run_streaming(asr, audio, logger, args)
+            dropped_utts += n_drop
         else:
             t = time.perf_counter()
             hyp = "".join(w.text for w in asr.transcribe(audio)).strip()
@@ -136,10 +141,16 @@ def main():
         "manifest": args.manifest, "jumlah_item": len(rows), "mode": args.mode,
         "konfigurasi": {"model": args.model, "device": args.device, "compute_type": ctype,
                         "language": "id", "beam_size": asr.beam_size, "min_chunk": args.min_chunk,
-                        "silence_end": args.silence_end, "prompt_riwayat": not args.no_prompt},
+                        "silence_end": args.silence_end, "prompt_riwayat": not args.no_prompt,
+                        "anti_halusinasi": {"aktif": asr.anti_hallucination, "min_speech_s": MIN_SPEECH, "no_speech_max": NO_SPEECH_MAX,
+                                            "prompt_min_kata": PROMPT_MIN_WORDS,
+                                            "jumlah_frasa_halusinasi": len(asr.hallucinations) + len(asr.hallucination_prefixes)}},
         "perangkat": {"os": platform.platform(), "python": platform.python_version(),
                       "gpu": gpu_name(args.device), "daya": power_state()},
         "wer_korpus": round((tot["S"] + tot["D"] + tot["I"]) / tot["N"], 4), **tot,
+        # berapa kali tiap lapis anti-halusinasi membuang sesuatu di run ini
+        "dibuang_anti_halusinasi": {"ucapan_terlalu_pendek": dropped_utts,
+                                    **{f"segmen_{k}": v for k, v in asr.dropped.items()}},
         "wer_korpus_tanpa_filler": round((nf_tot["S"] + nf_tot["D"] + nf_tot["I"]) / nf_tot["N"], 4),
     }
     if args.mode == "streaming":

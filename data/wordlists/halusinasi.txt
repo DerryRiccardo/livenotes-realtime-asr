@@ -1,0 +1,39 @@
+# Frasa halusinasi khas Whisper. Segmen ASR yang isinya HANYA salah satu frasa ini dibuang
+# (app/asr_engine.py). Dicocokkan utuh setelah huruf kecil dan tanda baca dibuang, jadi
+# "Terima kasih telah menonton!" cocok, tetapi "oke, terima kasih ya" tidak.
+# Baris yang diakhiri '*' adalah AWALAN: "subtitle oleh *" cocok dengan "Subtitle oleh siapa pun".
+# Segmen yang isinya hanya simbol (mis. "♪") juga dibuang.
+#
+# Asal frasa: Whisper dilatih dari banyak video bersubtitle yang diakhiri kalimat penutup
+# seperti ini, lalu memunculkannya pada audio yang hening, pelan, atau bising.
+# Frasa yang wajar diucapkan sungguhan saat diskusi ("terima kasih", "thank you", "sampai jumpa", "amin")
+# sengaja TIDAK dimasukkan.
+#
+# Teramati di LiveNotes (evaluasi baseline dan sesi uji di tempat ramai, 19 Des 2026):
+terima kasih telah menonton
+terima kasih sudah menonton
+selamat menikmati
+amen
+you
+#
+# Pola halusinasi Whisper yang dikenal (pencegahan, belum teramati di data LiveNotes):
+terima kasih telah menyaksikan
+terima kasih sudah menyaksikan
+terima kasih telah menonton video ini
+terima kasih sudah menonton video ini
+selamat menonton
+sampai jumpa di video berikutnya
+sampai jumpa di video selanjutnya
+sampai jumpa di video selanjutnya ya
+jangan lupa subscribe
+jangan lupa like dan subscribe
+jangan lupa like share dan subscribe
+silakan subscribe
+thank you for watching
+thanks for watching
+subtitles by the amara org community
+[musik]
+subtitle oleh *
+teks oleh *
+diterjemahkan oleh *
+disponsori oleh *
