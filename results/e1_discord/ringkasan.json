@@ -1,6 +1,6 @@
 {
   "nama_run": "e1_discord",
-  "waktu_run": "2026-12-15T23:15:11",
+  "waktu_run": "2026-12-19T14:24:19",
   "manifest": "data/test_data/manifest_discord.json",
   "jumlah_item": 1,
   "mode": "streaming",
@@ -12,7 +12,14 @@
     "beam_size": 5,
     "min_chunk": 1.0,
     "silence_end": 0.6,
-    "prompt_riwayat": true
+    "prompt_riwayat": true,
+    "anti_halusinasi": {
+      "aktif": true,
+      "min_speech_s": 0.3,
+      "no_speech_max": 0.6,
+      "prompt_min_kata": 4,
+      "jumlah_frasa_halusinasi": 25
+    }
   },
   "perangkat": {
     "os": "Windows-10-10.0.26300-SP0",
@@ -20,50 +27,56 @@
     "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
     "daya": "charger"
   },
-  "wer_korpus": 0.1158,
-  "S": 32,
-  "D": 8,
-  "I": 15,
-  "H": 435,
+  "wer_korpus": 0.1053,
+  "S": 34,
+  "D": 5,
+  "I": 11,
+  "H": 436,
   "N": 475,
-  "wer_korpus_tanpa_filler": 0.1123,
+  "dibuang_anti_halusinasi": {
+    "ucapan_terlalu_pendek": 0,
+    "segmen_tanpa_ucapan": 0,
+    "segmen_berulang": 0,
+    "segmen_frasa_halusinasi": 0
+  },
+  "wer_korpus_tanpa_filler": 0.1017,
   "realtime": {
     "durasi_audio_s": 276.03,
-    "jumlah_kata_final": 483,
-    "jumlah_putaran_whisper": 246,
-    "total_komputasi_s": 92.13,
-    "rtf": 0.334,
+    "jumlah_kata_final": 482,
+    "jumlah_putaran_whisper": 245,
+    "total_komputasi_s": 91.93,
+    "rtf": 0.333,
     "latency_final": {
-      "n": 483,
-      "mean": 1.949,
-      "median": 1.833,
-      "p90": 2.611,
-      "min": 1.056,
-      "max": 5.08
+      "n": 482,
+      "mean": 1.958,
+      "median": 1.835,
+      "p90": 2.788,
+      "min": 1.029,
+      "max": 5.04
     },
     "latency_awal": {
-      "n": 483,
-      "mean": 0.914,
-      "median": 0.86,
-      "p90": 1.417,
-      "min": 0.141,
-      "max": 3.68
+      "n": 482,
+      "mean": 0.899,
+      "median": 0.842,
+      "p90": 1.398,
+      "min": 0.148,
+      "max": 3.463
     },
     "latency_tampil_pertama_ucapan": {
       "n": 53,
-      "mean": 1.059,
-      "median": 1.108,
-      "p90": 1.158,
-      "min": 0.689,
-      "max": 1.2
+      "mean": 1.067,
+      "median": 1.105,
+      "p90": 1.16,
+      "min": 0.691,
+      "max": 1.202
     },
     "komputasi_per_putaran": {
-      "n": 246,
+      "n": 245,
       "mean": 0.375,
-      "median": 0.362,
-      "p90": 0.416,
-      "min": 0.307,
-      "max": 0.869
+      "median": 0.361,
+      "p90": 0.421,
+      "min": 0.306,
+      "max": 0.731
     }
   }
 }

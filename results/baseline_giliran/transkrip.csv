@@ -2,13 +2,13 @@
 p01_g1,Saya,0,3.55,Oke guys.
 p01_g1,Saya,1,4.99,Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
 p01_g1,Saya,2,10.4,Jadi hari ini kita mau nentuin ide project buat tugas software engineering
-p01_g1,Saya,3,16.51,Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman CRUD biasa
+p01_g1,Saya,3,16.51,Pak Hendra minta websitenya harus nyelesain masalah nyata bukan cuman CRUD biasa
 p01_g1,Saya,4,24.16,ide gue kita bikin website adopsi hewan namanya teman bulu
 p01_g1,Saya,5,29.76,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 p01_g1,Saya,6,37.12,day lainnya hari Jumat tanggal 18 jam 11 malam
 p01_g1,Saya,7,43.01,berarti kita
 p01_g1,Saya,8,45.66,punya waktu sekitar 2 minggu buat development
-p01_g1,Saya,9,49.54,Sekarang gue pengen denger ide dari kalian dulu Akira duluan deh
+p01_g1,Saya,9,49.54,Sekarang gue pengen denger ide dari kalian dulu Akhira duluan deh
 p01_g4,Saya,0,2.88,"Simpuk Gue setuju, chat dipindah ke versi 2"
 p01_g4,Saya,1,6.98,"Jadi pembagian tugasnya gini, ya biar jelas"
 p01_g4,Saya,2,10.98,Akhirnya pegang UI di Figma dan kegemaran katalog di React
@@ -28,29 +28,27 @@ p02_g2,Saya,7,36.58,"gitu sih ide dari gue, waran ada tambahan nggak?"
 p02_g5,Saya,0,1.57,enggak ada sih
 p02_g5,Saya,1,3.33,tapi gue mau kasih tahu satu kendala
 p02_g5,Saya,2,6.4,anjir
-p02_g5,Saya,3,7.74,tadi pagi gue coba npm install malah error terus di laptop kayaknya versi node.js nya enggak cocok sama package yang kita pakai
+p02_g5,Saya,3,7.74,"tadi pagi gue coba npm install, malah error terus di laptop kayaknya versi node.js nya gak cocok sama package yang kita pakai"
 p02_g5,Saya,4,16.99,nanti malam gue coba update dulu
 p02_g5,Saya,5,19.62,kalau masih gagal gue coba pinjem laptop ade
-p02_g5,Saya,6,23.14,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+p02_g5,Saya,6,23.14,"oh iya, logo teman bulu mau gue bikin gambar anjing yang lucu"
 p02_g5,Saya,7,27.94,anjing
-p02_g5,Saya,8,29.38,gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue submit dulu udah itu aja dari kuis
-p03_g3,Saya,0,0.03,Terima kasih telah menonton
-p03_g3,Saya,1,13.25,gila sih idenya keren tapi gue agak khawatir soal skopnya
-p03_g3,Saya,2,18.18,fitur chat itu lumayan ribet apalagi kalau harus real-time
-p03_g3,Saya,3,23.2,saran gue
-p03_g3,Saya,4,24.58,Hai chatnya kita taruh di versi 2 aja
-p03_g3,Saya,5,27.58,yang penting buat demo itu katalog
-p03_g3,Saya,6,30.3,detail hewan sama for pengajuan adopsi
-p03_g3,Saya,7,33.95,jangan lupa juga kita wajib bikin dokumen SRS sama use case diagram
-p03_g3,Saya,8,40.0,kita juga perlu data dummy minimal 50 hewan
-p03_g3,Saya,9,43.87,fotonya dari data set kucing sama anjing di kegel
-p03_g3,Saya,10,47.58,oke segitu dulu dari gue balik ke Dari
-p03_g6,Saya,0,0.03,Selamat menikmati
-p03_g6,Saya,1,4.77,"Oke, gue rangkum ya biar gak ada yang miss"
-p03_g6,Saya,2,8.8,"Websitenya teman bulu, fitur utama katalog hewan, detail sama form adopsi"
-p03_g6,Saya,3,14.78,"Chat dipindah ke versi 2, dan data dummy nya 50 hewan"
-p03_g6,Saya,4,19.81,"Akhirnya di UI, gue di firebase Dari di form adopsi sama SRS Monyet!"
-p03_g6,Saya,5,26.88,Gue hampir lupa
-p03_g6,Saya,6,28.45,latihan presentasinya Kamis jam 7 malam di discord
-p03_g6,Saya,7,32.58,Slide nya maksimal 15 halaman Jangan kebanyakan teks
-p03_g6,Saya,8,37.02,"Thanks ya semuanya, job! Sampai ketemu hari Kamis!"
+p02_g5,Saya,8,29.38,"gue baru inget belum ngumpulin quiz dari pak hendra bentar ya, abis ini gue submit dulu, udah itu aja dari quiz"
+p03_g3,Saya,0,13.25,"Gila sih, idenya keren, gue agak khawatir soal skopnya."
+p03_g3,Saya,1,18.18,"Fitur chat itu lumayan ribet, apalagi kalau harus real time."
+p03_g3,Saya,2,23.2,"Saran gue,"
+p03_g3,Saya,3,24.58,Chatnya kita taruh di versi 2 aja.
+p03_g3,Saya,4,27.58,Yang penting buat demo itu katalog.
+p03_g3,Saya,5,30.3,"Detail hewan, sama 4 pengajuan adopsi."
+p03_g3,Saya,6,33.95,"Jangan lupa juga, kita wajib bikin dokumen SRS sama use case diagram."
+p03_g3,Saya,7,40.0,Kita juga perlu data dummy minimal 50 hewan.
+p03_g3,Saya,8,43.87,Fotonya dari data set kucing sama anjing di kegel.
+p03_g3,Saya,9,47.58,"Oke, segitu dulu dari gue, balik ke lo, Derry."
+p03_g6,Saya,0,4.77,"Oke, gue rangkum ya Biar gak ada yang miss"
+p03_g6,Saya,1,8.8,"Websitenya teman bulu fitur utama katalog hewan, detail sama form adopsi"
+p03_g6,Saya,2,14.78,"Chat dipindah ke versi 2, dan data dummy nya 50 hewan"
+p03_g6,Saya,3,19.81,"Akhirnya di UI, gue di firebase Dari di form adopsi sama SRS Monyet!"
+p03_g6,Saya,4,26.88,Gue hampir lupa
+p03_g6,Saya,5,28.45,Latihan presentasinya Kamis jam 7 malam di discord
+p03_g6,Saya,6,32.58,Slide nya maksimal 15 halaman Jangan kebanyakan teks
+p03_g6,Saya,7,37.02,"Thanks ya semuanya, job! Sampai ketemu hari Kamis!"

@@ -1,0 +1,82 @@
+{
+  "nama_run": "e2_campuran_snr5",
+  "waktu_run": "2026-12-19T14:48:43",
+  "manifest": "data/kondisi/e2_campuran/manifest_snr5.json",
+  "jumlah_item": 1,
+  "mode": "streaming",
+  "konfigurasi": {
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "id",
+    "beam_size": 5,
+    "min_chunk": 1.0,
+    "silence_end": 0.6,
+    "prompt_riwayat": true,
+    "anti_halusinasi": {
+      "aktif": true,
+      "min_speech_s": 0.3,
+      "no_speech_max": 0.6,
+      "prompt_min_kata": 4,
+      "jumlah_frasa_halusinasi": 25
+    }
+  },
+  "perangkat": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "daya": "charger"
+  },
+  "wer_korpus": 0.2884,
+  "S": 89,
+  "D": 29,
+  "I": 19,
+  "H": 357,
+  "N": 475,
+  "dibuang_anti_halusinasi": {
+    "ucapan_terlalu_pendek": 1,
+    "segmen_tanpa_ucapan": 0,
+    "segmen_berulang": 1,
+    "segmen_frasa_halusinasi": 3
+  },
+  "wer_korpus_tanpa_filler": 0.2839,
+  "realtime": {
+    "durasi_audio_s": 276.03,
+    "jumlah_kata_final": 464,
+    "jumlah_putaran_whisper": 244,
+    "total_komputasi_s": 95.65,
+    "rtf": 0.347,
+    "latency_final": {
+      "n": 464,
+      "mean": 2.634,
+      "median": 2.229,
+      "p90": 4.316,
+      "min": 0.443,
+      "max": 10.131
+    },
+    "latency_awal": {
+      "n": 464,
+      "mean": 1.222,
+      "median": 1.052,
+      "p90": 2.172,
+      "min": 0.08,
+      "max": 8.789
+    },
+    "latency_tampil_pertama_ucapan": {
+      "n": 32,
+      "mean": 1.088,
+      "median": 1.091,
+      "p90": 1.181,
+      "min": 0.788,
+      "max": 2.189
+    },
+    "komputasi_per_putaran": {
+      "n": 244,
+      "mean": 0.392,
+      "median": 0.371,
+      "p90": 0.479,
+      "min": 0.303,
+      "max": 0.908
+    }
+  }
+}

@@ -1,20 +1,20 @@
 [00:09] Saya: Oke guys
-[00:11] Saya: Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
+[00:11] Saya: Semuanya udah masuk kol kan Kita mulai aja ya diskusinya
 [00:16] Saya: Jadi hari ini kita mau nentuin ide project buat tugas software engineering
-[00:22] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuma cerude biasa
+[00:22] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman cerude biasa
 [00:30] Saya: ide gue kita bikin website adopsi hewan namanya teman bulu
 [00:35] Saya: targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 [00:43] Saya: dan lainnya hari Jumat tanggal 18 jam 11 malam
 [00:49] Saya: berarti kita
 [00:51] Saya: punya waktu sekitar 2 minggu buat development
-[00:55] Saya: Sekarang gue pengen denger ide dari kalian dulu Akira duluan deh
+[00:55] Saya: sekarang gue pengen denger ide dari kalian dulu akhirah duluan deh
 [01:07] Saya: menurut gue fitur utamanya catalog hewan yang bisa dipilter
-[01:11] Saya: Jadi user bisa pilih jenis hewan, food mode, sama lokasi shelter terdekat
-[01:16] Saya: Buat peran endnya kita bisa pakai react aja biar tampilannya responsif di hp
+[01:11] Saya: jadi user bisa pilih jenis hewan, food mode, sama lokasi shelter terdekat
+[01:16] Saya: buat peran end nya kita bisa pakai react aja biar tampilannya responsif di hp
 [01:22] Saya: paketnya pakai firebase soalnya udah ada authentication sama database
 [01:27] Saya: terus ada fitur check langsung sama pihak shelter sebelum adopsi
 [01:31] Saya: tapi
-[01:33] Saya: hewan liar kayak monyet udah sambut masuk patah loket
+[01:33] Saya: hewan liar kayak monyet dan sambut mas pata lobet
 [01:37] Saya: desain UI nya bisa gue bikin dulu di Fikno minggu ini
 [01:41] Saya: gitu sih ide dari gue waran ada tambahan gak?
 [01:46] Saya: gila sih idenya keren tapi gue agak khawatir soal skopnya
@@ -24,30 +24,29 @@
 [02:01] Saya: yang penting buat demo itu fatal load
 [02:04] Saya: detail hewan sama korp pengajuan adopsi
 [02:07] Saya: jangan lupa juga kita wajib bikin untuk fumen SRS sama use case diagram
-[02:14] Saya: kita juga perlu data dummy minimal 50 hewan
-[02:17] Saya: fotonya dari dasar putih sama kanjig di kagel
+[02:14] Saya: kita juga perlu dari dalam ini minimal 50 hewan
+[02:17] Saya: fotonya dari dasar putih sama kanjig di kego
 [02:21] Saya: oke, sekitu dulu dari gupe, kembali ke Dairy Love
-[02:33] Saya: saya setuju chat dipindah ke versi 2
+[02:33] Saya: gue setuju chat dipindah ke versi 2
 [02:37] Saya: jadi pembagian tugasnya gini ya biar jelas
-[02:41] Saya: akhirnya pegang UI di figma sama ruman katalog di react
+[02:41] Saya: akhirnya pegang UI di figma sama hangman katalog di react
 [02:46] Saya: warren handle firebase mulai dari login, register, sampai database hewan
 [02:53] Saya: gue sendiri bikin form adopsi terus sekalian ngurus SRS sama slide
 [03:00] Saya: semua kode di push ke github dan tiap fitur harus lewat pull request
-[03:05] Saya: progresnya kita update di trailer tiap malam jam 9
+[03:05] Saya: kita update di trailer tiap malam jam 9
 [03:10] Saya: ada yang keberatan gak sama pembagiannya
-[03:18] Saya: ga ada sih
 [03:20] Saya: tapi gue mau kasih tau satu kendala
 [03:23] Saya: kanji
-[03:24] Saya: hari pagi gue coba npm install malah error terus dilepap kayaknya versi note jf nya gak cocok sama packaging kita pake
+[03:24] Saya: hari pagi gue coba npm install malah error terus dilepap kayaknya versi note jf nya cocok sama packaging kita pake
 [03:33] Saya: nanti malam gue coba update dulu
-[03:36] Saya: kalo masih gagal gue coba pinjem lah tetep aja
-[03:39] Saya: oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+[03:36] Saya: kalo masih gagal, gue coba pinjam setepadnya
+[03:39] Saya: oh iya, teman bulu mau gue bikin gambar anjing kecil yang lucu
 [03:44] Saya: anjing
-[03:46] Saya: gue baru inget belum ngumpulin kuis dari pak hendak bentar ya abis ini gue sabit dulu udah itu aja dari gue
-[03:56] Saya: oke gue rampu ya biar gak ada yang miss
-[04:00] Saya: website nya temen bulu fitur utama katalog hewan detail sama font aduksi
+[03:46] Saya: gue baru inget, belum ngumpulin kuis dari pak hendra, bentar ya, update ini gue sabit dulu, udah itu aja dari gue
+[03:56] Saya: oke, gue rampun ya biar ga ada yang miss
+[04:00] Saya: website nya temen bulu, fitur utama katalog hewan, detail sama font aduksi
 [04:06] Saya: set dipindah ke versi 2 dan data delivery nya 50 hewan
-[04:11] Saya: akhiran UI gue di Firebase jadi di form aduksi sama SRS monyet
-[04:18] Saya: gue hampir lupa latihan presentasinya kami malam di discord
-[04:24] Saya: flight nya maksimal 15 halaman jangan kebanyakan teks
-[04:28] Saya: thanks ya semuanya good job Sampai ketemu hari Kamis
+[04:11] Saya: akhiran UI, gue di Firebase, jadi di form aduksi sama SRS, monyet!
+[04:18] Saya: gue hampir lupa latihan presentasinya, kami malam di discord
+[04:24] Saya: slide nya maksimal 15 hewan, jangan kebanyakan teks
+[04:28] Saya: thanks ya semuanya, good job, ketemu hari kamis

@@ -1,6 +1,10 @@
 ﻿kondisi,filler_di_referensi,filler_di_output_asr,dibuang_filter,sisa_setelah_filter,contoh_dibuang
 baseline_giliran,3,1,1,0,eh
 e1_discord,3,0,0,0,
+e2_campuran_snr20,3,0,0,0,
+e2_campuran_snr10,3,0,0,0,
+e2_campuran_snr5,3,0,0,0,
+e2_campuran_snr10_tanpa_antihalusinasi,3,0,0,0,
 e2_discord_snr20,3,0,0,0,
 e2_discord_snr10,3,0,0,0,
 e2_discord_snr5,3,1,1,0,eh

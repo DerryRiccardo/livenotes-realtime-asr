@@ -1,19 +1,19 @@
 [00:09] Saya: Oke guys.
-[00:11] Saya: Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
+[00:11] Saya: Semuanya udah masuk call kan Kita mulai aja ya diskusinya
 [00:16] Saya: Jadi hari ini kita mau nentuin ide project buat tugas software engineering
-[00:22] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman CRUD biasa
-[00:30] Saya: ide gue kita bikin website adopsi hewan namanya teman bulu
+[00:22] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman cerude biasa
+[00:30] Saya: ide gue kita bikin website adopsi hewan namanya temen bulu
 [00:35] Saya: Hai targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
-[00:43] Saya: Hai delanya hari Jumat tanggal 18 jam 11 malam
+[00:43] Saya: delanya hari Jumat tanggal 18 jam 11 malam
 [00:49] Saya: Hai berarti kita
 [00:51] Saya: punya waktu sekitar dua minggu buat development
-[00:55] Saya: Hai sekarang gua pengen denger ide dari kalian dulu akhira duluan deh
-[01:07] Saya: menurut gue fitur utamanya catalog hewan yang bisa difilter
-[01:11] Saya: jadi user bisa pilih jenis hewan umur sama lokasi shelter terdekat
+[00:55] Saya: sekarang gua pengen denger ide dari kalian dulu akhira duluan deh
+[01:07] Saya: menurut gue fitur utamanya katalog hewan yang bisa difilter
+[01:11] Saya: jadi user bisa pilih jenis hewan umur, sama lokasi shelter terdekat
 [01:16] Saya: buat peron end nya kita bisa pakai react aja biar tampilannya responsif di hp back end nya pakai firebase soalnya udah ada authentication sama database terus ada fitur chat langsung sama pihak shelter sebelum adopsi
 [01:31] Saya: tapi
 [01:33] Saya: hewan liar kayak monyet nggak sanggup masuk katalog ya
-[01:37] Saya: desain UI nya bisa gue bikin dulu di Figma minggu ini
+[01:37] Saya: desain UI nya bisa gue bikin dulu di figma minggu ini
 [01:41] Saya: gitu sih ide dari gue Warren ada tambahan nggak?
 [01:46] Saya: gila sih idenya keren tapi gue agak khawatir soal skopnya
 [01:52] Saya: fitur chat itu lumayan ribet apalagi kalau harus real time
@@ -33,11 +33,11 @@
 [03:00] Saya: semua kode di push ke github dan tiap fitur harus lewat pull request
 [03:05] Saya: progress ya
 [03:07] Saya: kita update di trailer tiap malam jam 9
-[03:10] Saya: ada yang keberatan nggak sama pembagiannya
-[03:18] Saya: nggak ada sih
+[03:10] Saya: ada yang keberatan gak sama pembagiannya
+[03:18] Saya: gak ada sih
 [03:20] Saya: tapi gue mau kasih tahu satu kendala
 [03:23] Saya: anjir
-[03:24] Saya: tadi pagi gue coba npm install malah error terus di laptop gue kayaknya versi Node.js-nya nggak cocok sama packaging kita pakai
+[03:24] Saya: tadi pagi gue coba npm install malah error terus di laptop gue kayaknya versi node.js nya gak cocok sama package yang kita pakai
 [03:33] Saya: nanti malam gue coba update dulu
 [03:36] Saya: kalau masih gagal gue coba pinjem laptop ade
 [03:39] Saya: oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
@@ -48,6 +48,6 @@
 [04:08] Saya: dan data darinya 50 hewan
 [04:11] Saya: Akhirnya UI, gue di firebase dari form adopsi sama SRS. Monyet!
 [04:18] Saya: Gue hampir lupa
-[04:19] Saya: latihan presentasinya Kamis jam 7 malam di Discord
-[04:24] Saya: Slide-nya maksimal 15 halaman jangan kebanyakan teks Terima kasih.
-[04:28] Saya: Thanks ya semuanya. Sampai ketemu hari Kamis.
+[04:19] Saya: Latihan presentasinya Kamis jam 7 malam di Discord
+[04:24] Saya: Slide-nya maksimal 15 halaman, jangan kebanyakan teks.
+[04:28] Saya: Thanks ya, semuanya. Good job. Sampai ketemu hari Kamis.

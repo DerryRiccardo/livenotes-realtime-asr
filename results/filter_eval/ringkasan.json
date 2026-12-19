@@ -30,7 +30,7 @@
       "precision": 0.75,
       "recall": 1.0
     },
-    "e2_discord_snr20": {
+    "e2_campuran_snr20": {
       "TP": 2,
       "FP": 1,
       "FN": 1,
@@ -39,6 +39,46 @@
       "benar": 6,
       "precision": 0.667,
       "recall": 0.667
+    },
+    "e2_campuran_snr10": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "TN": 5,
+      "jumlah_kasus": 8,
+      "benar": 5,
+      "precision": "tidak terdefinisi (tidak ada yang disensor)",
+      "recall": 0.0
+    },
+    "e2_campuran_snr5": {
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 5,
+      "jumlah_kasus": 8,
+      "benar": 6,
+      "precision": 1.0,
+      "recall": 0.333
+    },
+    "e2_campuran_snr10_tanpa_antihalusinasi": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "TN": 5,
+      "jumlah_kasus": 8,
+      "benar": 5,
+      "precision": "tidak terdefinisi (tidak ada yang disensor)",
+      "recall": 0.0
+    },
+    "e2_discord_snr20": {
+      "TP": 1,
+      "FP": 1,
+      "FN": 2,
+      "TN": 4,
+      "jumlah_kasus": 8,
+      "benar": 5,
+      "precision": 0.5,
+      "recall": 0.333
     },
     "e2_discord_snr10": {
       "TP": 1,
@@ -51,14 +91,14 @@
       "recall": 0.333
     },
     "e2_discord_snr5": {
-      "TP": 1,
+      "TP": 2,
       "FP": 1,
-      "FN": 2,
+      "FN": 1,
       "TN": 4,
       "jumlah_kasus": 8,
-      "benar": 5,
-      "precision": 0.5,
-      "recall": 0.333
+      "benar": 6,
+      "precision": 0.667,
+      "recall": 0.667
     }
   },
   "filler": [
@@ -72,6 +112,38 @@
     },
     {
       "kondisi": "e1_discord",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_campuran_snr20",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_campuran_snr10",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_campuran_snr5",
+      "filler_di_referensi": 3,
+      "filler_di_output_asr": 0,
+      "dibuang_filter": 0,
+      "sisa_setelah_filter": 0,
+      "contoh_dibuang": ""
+    },
+    {
+      "kondisi": "e2_campuran_snr10_tanpa_antihalusinasi",
       "filler_di_referensi": 3,
       "filler_di_output_asr": 0,
       "dibuang_filter": 0,

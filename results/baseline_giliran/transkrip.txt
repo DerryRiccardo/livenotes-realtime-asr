@@ -1,13 +1,13 @@
 [00:03] Saya: Oke guys.
 [00:04] Saya: Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
 [00:10] Saya: Jadi hari ini kita mau nentuin ide project buat tugas software engineering
-[00:16] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman CRUD biasa
+[00:16] Saya: Pak Hendra minta websitenya harus nyelesain masalah nyata bukan cuman CRUD biasa
 [00:24] Saya: ide gue kita bikin website adopsi hewan namanya teman bulu
 [00:29] Saya: targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 [00:37] Saya: day lainnya hari Jumat tanggal 18 jam 11 malam
 [00:43] Saya: berarti kita
 [00:45] Saya: punya waktu sekitar 2 minggu buat development
-[00:49] Saya: Sekarang gue pengen denger ide dari kalian dulu Akira duluan deh
+[00:49] Saya: Sekarang gue pengen denger ide dari kalian dulu Akhira duluan deh
 [00:02] Saya: Simpuk Gue setuju, chat dipindah ke versi 2
 [00:06] Saya: Jadi pembagian tugasnya gini, ya biar jelas
 [00:10] Saya: Akhirnya pegang UI di Figma dan kegemaran katalog di React
@@ -27,29 +27,27 @@
 [00:01] Saya: enggak ada sih
 [00:03] Saya: tapi gue mau kasih tahu satu kendala
 [00:06] Saya: anjir
-[00:07] Saya: tadi pagi gue coba npm install malah error terus di laptop kayaknya versi node.js nya enggak cocok sama package yang kita pakai
+[00:07] Saya: tadi pagi gue coba npm install, malah error terus di laptop kayaknya versi node.js nya gak cocok sama package yang kita pakai
 [00:16] Saya: nanti malam gue coba update dulu
 [00:19] Saya: kalau masih gagal gue coba pinjem laptop ade
-[00:23] Saya: oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+[00:23] Saya: oh iya, logo teman bulu mau gue bikin gambar anjing yang lucu
 [00:27] Saya: anjing
-[00:29] Saya: gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue submit dulu udah itu aja dari kuis
-[00:00] Saya: Terima kasih telah menonton
-[00:13] Saya: gila sih idenya keren tapi gue agak khawatir soal skopnya
-[00:18] Saya: fitur chat itu lumayan ribet apalagi kalau harus real-time
-[00:23] Saya: saran gue
-[00:24] Saya: Hai chatnya kita taruh di versi 2 aja
-[00:27] Saya: yang penting buat demo itu katalog
-[00:30] Saya: detail hewan sama for pengajuan adopsi
-[00:33] Saya: jangan lupa juga kita wajib bikin dokumen SRS sama use case diagram
-[00:40] Saya: kita juga perlu data dummy minimal 50 hewan
-[00:43] Saya: fotonya dari data set kucing sama anjing di kegel
-[00:47] Saya: oke segitu dulu dari gue balik ke Dari
-[00:00] Saya: Selamat menikmati
-[00:04] Saya: Oke, gue rangkum ya biar gak ada yang miss
-[00:08] Saya: Websitenya teman bulu, fitur utama katalog hewan, detail sama form adopsi
+[00:29] Saya: gue baru inget belum ngumpulin quiz dari pak hendra bentar ya, abis ini gue submit dulu, udah itu aja dari quiz
+[00:13] Saya: Gila sih, idenya keren, gue agak khawatir soal skopnya.
+[00:18] Saya: Fitur chat itu lumayan ribet, apalagi kalau harus real time.
+[00:23] Saya: Saran gue,
+[00:24] Saya: Chatnya kita taruh di versi 2 aja.
+[00:27] Saya: Yang penting buat demo itu katalog.
+[00:30] Saya: Detail hewan, sama 4 pengajuan adopsi.
+[00:33] Saya: Jangan lupa juga, kita wajib bikin dokumen SRS sama use case diagram.
+[00:40] Saya: Kita juga perlu data dummy minimal 50 hewan.
+[00:43] Saya: Fotonya dari data set kucing sama anjing di kegel.
+[00:47] Saya: Oke, segitu dulu dari gue, balik ke lo, Derry.
+[00:04] Saya: Oke, gue rangkum ya Biar gak ada yang miss
+[00:08] Saya: Websitenya teman bulu fitur utama katalog hewan, detail sama form adopsi
 [00:14] Saya: Chat dipindah ke versi 2, dan data dummy nya 50 hewan
 [00:19] Saya: Akhirnya di UI, gue di firebase Dari di form adopsi sama SRS Monyet!
 [00:26] Saya: Gue hampir lupa
-[00:28] Saya: latihan presentasinya Kamis jam 7 malam di discord
+[00:28] Saya: Latihan presentasinya Kamis jam 7 malam di discord
 [00:32] Saya: Slide nya maksimal 15 halaman Jangan kebanyakan teks
 [00:37] Saya: Thanks ya semuanya, job! Sampai ketemu hari Kamis!

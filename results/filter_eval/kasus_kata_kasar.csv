@@ -10,10 +10,10 @@ referensi,k43,monyet,umpatan,monyet,teks referensi,True,TP,"M*****, gue hampir l
 baseline_giliran,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 baseline_giliran,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet nggak sanggup masuk katalog ya
 baseline_giliran,k33,anjir,umpatan,anjir,sama,True,TP,a****
-baseline_giliran,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+baseline_giliran,k36,anjing,literal,anjing,sama,False,TN,"oh iya, logo teman bulu mau gue bikin gambar anjing yang lucu"
 baseline_giliran,k37,anjing,umpatan,anjing,sama,True,TP,a*****
-baseline_giliran,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gue agak khawatir soal skopnya
-baseline_giliran,k22,anjing,literal,anjing,sama,False,TN,fotonya dari data set kucing sama anjing di kegel
+baseline_giliran,k17,gila,penguat,gila,sama,True,FP,"G*** sih, idenya keren, gue agak khawatir soal skopnya."
+baseline_giliran,k22,anjing,literal,anjing,sama,False,TN,Fotonya dari data set kucing sama anjing di kegel.
 baseline_giliran,k43,monyet,umpatan,monyet,sama,True,TP,"Akhirnya di UI, gue di firebase Dari di form adopsi sama SRS M*****!"
 e1_discord,k05,anjing,literal,anjing,sama,False,TN,Hai targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 e1_discord,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet nggak sanggup masuk katalog ya
@@ -23,27 +23,59 @@ e1_discord,k33,anjir,umpatan,anjir,sama,True,TP,a****
 e1_discord,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
 e1_discord,k37,anjing,umpatan,anjing,sama,True,TP,a***** gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue submit dulu udah itu aja dari gue
 e1_discord,k43,monyet,umpatan,monyet,sama,True,TP,"Akhirnya UI, gue di firebase dari form adopsi sama SRS. M*****!"
+e2_campuran_snr20,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+e2_campuran_snr20,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet gak sanggup masuk katalog ya
+e2_campuran_snr20,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gue agak khawatir soal skopnya
+e2_campuran_snr20,k22,anjing,literal,anjing,sama,False,TN,fotonya dari data set kucing sama anjing di kegel
+e2_campuran_snr20,k33,anjir,umpatan,anjir,sama,True,TP,a****
+e2_campuran_snr20,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+e2_campuran_snr20,k37,anjing,umpatan,anjing,sama,True,TP,a*****
+e2_campuran_snr20,k43,monyet,umpatan,monyet,sama,False,FN,akhiran UI gue di Firebase dari form adopsi sama SRS monyet
+e2_campuran_snr10,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+e2_campuran_snr10,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet dan sambut masuk katalog ya
+e2_campuran_snr10,k17,gila,penguat,iya,salah dengar,False,TN,iya sih idenya keren tapi gue agak malah tidak salah skopnya
+e2_campuran_snr10,k22,anjing,literal,anjing,sama,False,TN,jangan lupa juga kita wajib bikin dong kumen SRS sama use case diagram kita juga perlu data dummy minimal 50 hewan fotonya dari data set putih sama anjing di kegel
+e2_campuran_snr10,k33,anjir,umpatan,kanji,salah dengar,False,FN,kanji
+e2_campuran_snr10,k36,anjing,literal,anjing,sama,False,TN,oh iya lagu teman bulu mau gue bikin gambar anjing kecil yang lucu anjing
+e2_campuran_snr10,k37,anjing,umpatan,anjing,sama,False,FN,oh iya lagu teman bulu mau gue bikin gambar anjing kecil yang lucu anjing
+e2_campuran_snr10,k43,monyet,umpatan,monyet,sama,False,FN,oke gue rampu ya biar gak ada yang miss websitenya temen bulu fitur utang tamat katalog hewan detail sama form adopsi chat dipindah ke versi 2 dan data jadinya 50 hewan akhiran UI gue di form adopsi sama SRS monyet gue hampir lupa latihan presentasinya kami jam 7 malam di discord Terima kasih.
+e2_campuran_snr5,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+e2_campuran_snr5,k14,monyet,literal,kemudiannya,salah dengar,False,TN,buat kronennya kita bisa pakai ya saja agar tampilannya responsif ya kayaknya pakai Firebase soalnya udah ada authentication sama database cek langsung sama pihak shelter sebelum ada tapi hewan liar kayak kemudiannya sanggup masuk katalog ya
+e2_campuran_snr5,k17,gila,penguat,iya,salah dengar,False,TN,"bisa UI-nya bisa gue bikin dulu di Fikmong ini gitu sih jadi dari gue waran ada tambahan gak? iya sih, gede kan karena di bawah tapi gue ada, gue ada saus kok ya Terima kasih."
+e2_campuran_snr5,k22,anjing,literal,anjing,sama,False,TN,jangan lupa juga kita wajib bikin dokumen SRS sama use case diagram kita juga perlu data dummy minimal 50 hewan fotonya dari data set putih sama anjing oke sekitu dulu balik ke dari golf dari
+e2_campuran_snr5,k33,anjir,umpatan,anjir,sama,True,TP,enggak ada sih tapi gue mau kasih tau dulu satu pindah fitur a**** hari pagi gue coba npm install malah error terus dilapet gue kayaknya perkinot jf nya gak cocok sama perkinot jf nanti malam gue coba habis dulu
+e2_campuran_snr5,k36,anjing,literal,anjing,sama,False,TN,oh iya lagu teman bumi ngomong gue bikin gambar anjing kecil yang bikin anjing
+e2_campuran_snr5,k37,anjing,umpatan,anjing,sama,False,FN,oh iya lagu teman bumi ngomong gue bikin gambar anjing kecil yang bikin anjing
+e2_campuran_snr5,k43,monyet,umpatan,monyet,sama,False,FN,"oke, gue rampung ya, biar gak ada yang miss website-nya temen bulu, fitur utama katalog hewan, gita sama pun adopsi, chat dipindah ke versi 2, dan data jurnya 50 hewan, akhirnya UI, gue di form adopsi sama SRS, monyet, gue hampir lupa, latihan presentasinya, kami jam 7 malam di discord, flightnya maksimal 15 halaman, terbanyakan teks, thanks ya semuanya, good job, sampai ketemu"
+e2_campuran_snr10_tanpa_antihalusinasi,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+e2_campuran_snr10_tanpa_antihalusinasi,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet dan sambut masuk kata loket
+e2_campuran_snr10_tanpa_antihalusinasi,k17,gila,penguat,iya,salah dengar,False,TN,iya sih idenya keren tapi gue agak malah tidak salah skopnya
+e2_campuran_snr10_tanpa_antihalusinasi,k22,anjing,literal,anjing,sama,False,TN,jangan lupa juga kita wajib bikin dong kumen SRS sama use case diagram kita juga perlu data dummy minimal 50 hewan fotonya dari data set putih sama anjing di kegel
+e2_campuran_snr10_tanpa_antihalusinasi,k33,anjir,umpatan,kanji,salah dengar,False,FN,kanji
+e2_campuran_snr10_tanpa_antihalusinasi,k36,anjing,literal,anjing,sama,False,TN,oh iya lagu teman bulu mau gue bikin gambar anjing kecil yang lucu anjing
+e2_campuran_snr10_tanpa_antihalusinasi,k37,anjing,umpatan,anjing,sama,False,FN,oh iya lagu teman bulu mau gue bikin gambar anjing kecil yang lucu anjing
+e2_campuran_snr10_tanpa_antihalusinasi,k43,monyet,umpatan,monyet,sama,False,FN,oke gue rampu ya biar gak ada yang miss websitenya temen bulu fitur utang tamat katalog hewan detail sama form adopsi chat dipindah ke versi 2 dan data jadinya 50 hewan akhiran UI gue di form adopsi sama SRS monyet gue hampir lupa latihan presentasinya kami jam 7 malam di discord
 e2_discord_snr20,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
-e2_discord_snr20,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet nggak sanggup masuk katalog ya
-e2_discord_snr20,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gue agak khawatir soal skopnya
+e2_discord_snr20,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet ga sanggup masuk katalog ya
+e2_discord_snr20,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gw agak khawatir soal scope nya
 e2_discord_snr20,k22,anjing,literal,anjing,sama,False,TN,fotonya dari dataset kucing sama anjing di kegel
-e2_discord_snr20,k33,anjir,umpatan,anjir,sama,True,TP,a****
-e2_discord_snr20,k36,anjing,literal,anjing,sama,False,TN,"oh iya, teman bulu mau gue bikin gambar anjing kecil yang lucu"
+e2_discord_snr20,k33,anjir,umpatan,ndir,salah dengar,False,FN,ndir
+e2_discord_snr20,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
 e2_discord_snr20,k37,anjing,umpatan,anjing,sama,True,TP,a*****
-e2_discord_snr20,k43,monyet,umpatan,monyet,sama,False,FN,"Akhiran UI, gue di firebase, jadi di form adopsi sama srs, monyet"
+e2_discord_snr20,k43,monyet,umpatan,monyet,sama,False,FN,akhiran UI gue di firebase dari form adopsi sama srs monyet
 e2_discord_snr10,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
 e2_discord_snr10,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet gak sanggup masuk katalog ya
-e2_discord_snr10,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gue agak khawatir soal skopnya
+e2_discord_snr10,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gw agak khawatir soal skopnya
 e2_discord_snr10,k22,anjing,literal,anjing,sama,False,TN,fotonya dari data set kucing sama anjing di kegel
 e2_discord_snr10,k33,anjir,umpatan,kanji,salah dengar,False,FN,kanji
 e2_discord_snr10,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
 e2_discord_snr10,k37,anjing,umpatan,anjing,sama,True,TP,a*****
 e2_discord_snr10,k43,monyet,umpatan,monyet,sama,False,FN,akhiran UI gue di firebase jadi di form adopsi sama srs monyet
 e2_discord_snr5,k05,anjing,literal,anjing,sama,False,TN,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
-e2_discord_snr5,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet udah sambut masuk patah loket
+e2_discord_snr5,k14,monyet,literal,monyet,sama,False,TN,hewan liar kayak monyet dan sambut mas pata lobet
 e2_discord_snr5,k17,gila,penguat,gila,sama,True,FP,g*** sih idenya keren tapi gue agak khawatir soal skopnya
-e2_discord_snr5,k22,anjing,literal,kanjig,salah dengar,False,TN,fotonya dari dasar putih sama kanjig di kagel
+e2_discord_snr5,k22,anjing,literal,kanjig,salah dengar,False,TN,fotonya dari dasar putih sama kanjig di kego
 e2_discord_snr5,k33,anjir,umpatan,kanji,salah dengar,False,FN,kanji
-e2_discord_snr5,k36,anjing,literal,anjing,sama,False,TN,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+e2_discord_snr5,k36,anjing,literal,anjing,sama,False,TN,"oh iya, teman bulu mau gue bikin gambar anjing kecil yang lucu"
 e2_discord_snr5,k37,anjing,umpatan,anjing,sama,True,TP,a*****
-e2_discord_snr5,k43,monyet,umpatan,monyet,sama,False,FN,akhiran UI gue di Firebase jadi di form aduksi sama SRS monyet
+e2_discord_snr5,k43,monyet,umpatan,monyet,sama,True,TP,"akhiran UI, gue di Firebase, jadi di form aduksi sama SRS, m*****!"

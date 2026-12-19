@@ -1,5 +1,5 @@
 [00:09] Saya: Oke guys
-[00:11] Saya: semuanya udah masuk call kan kita mulai aja ya diskusinya
+[00:11] Saya: Semuanya udah masuk call kan Kita mulai aja ya diskusinya
 [00:16] Saya: Jadi hari ini kita mau nentuin ide project buat tugas software engineering
 [00:22] Saya: Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman cerude biasa
 [00:30] Saya: ide gue kita bikin website adopsi hewan namanya temen bulu
@@ -14,16 +14,16 @@
 [01:22] Saya: backendnya pakai firebase, soalnya udah ada authentication sama database
 [01:27] Saya: terus ada fitur chat langsung sama pihak shelter sebelum adopsi
 [01:31] Saya: tapi
-[01:33] Saya: hewan liar kayak monyet nggak sanggup masuk katalog ya
-[01:37] Saya: desain UI nya bisa gue bikin dulu di figma minggu ini
-[01:41] Saya: gitu sih ide dari gue Warren ada tambahan nggak?
-[01:46] Saya: gila sih idenya keren tapi gue agak khawatir soal skopnya
-[01:52] Saya: fitur chat itu lumayan ribet apalagi kalau harus realtime
-[01:57] Saya: sekarang gue
-[01:58] Saya: chatnya kita taruh di versi 2 aja
+[01:33] Saya: hewan liar kayak monyet ga sanggup masuk katalog ya
+[01:37] Saya: desain UI nya bisa gw bikin dulu di figma minggu ini
+[01:41] Saya: gitu sih ide dari gw Warren ada tambahan ga?
+[01:46] Saya: gila sih idenya keren tapi gw agak khawatir soal scope nya
+[01:52] Saya: fitur chat itu lumayan ribet apalagi kalo harus realtime
+[01:57] Saya: sekarang gw
+[01:58] Saya: chat nya kita taruh di versi 2 aja
 [02:01] Saya: yang penting buat demo itu katalog
 [02:04] Saya: detail hewan sama for pengajuan adopsi
-[02:07] Saya: jangan lupa juga kita wajib bikin dong kumen SRS sama use case diagram
+[02:07] Saya: jangan lupa juga wajib bikin dong kumen SRS sama use case diagram
 [02:14] Saya: kita juga perlu data dummy minimal 50 hewan
 [02:17] Saya: fotonya dari dataset kucing sama anjing di kegel
 [02:21] Saya: oke segitu dulu dari gue kembali ke Derry go Derry
@@ -36,20 +36,20 @@
 [03:05] Saya: progressnya kita update di trailer tiap malam jam 9
 [03:10] Saya: ada yang keberatan gak sama pembagiannya
 [03:18] Saya: enggak ada sih
-[03:20] Saya: tapi gue mau kasih tahu satu kendala
-[03:23] Saya: anjir
-[03:24] Saya: hari pagi gue coba npm install malah error terus dilapap gue kayaknya versi node.jf nya gak cocok sama package yang kita pakai
-[03:33] Saya: nanti malam gue coba update dulu
+[03:20] Saya: tapi gue mau kasih tau 1 kendala
+[03:23] Saya: ndir
+[03:24] Saya: tadi pagi gue coba npm install malah error terus dilapap gue kayaknya versi node.js nya gak cocok sama package yang kita pake
+[03:33] Saya: nanti malem gue coba update dulu
 [03:36] Saya: kalo masih gagal gue coba pinjem laptop ade
-[03:39] Saya: oh iya, teman bulu mau gue bikin gambar anjing kecil yang lucu
+[03:39] Saya: oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
 [03:44] Saya: anjing
-[03:46] Saya: gue baru inget belum ngumpulin kuis dari pak hendra bentar ya, abis ini gue subnet dulu, udah itu aja dari kuis
-[03:56] Saya: oke, gue rangkum ya biar ga ada yang miss
-[04:00] Saya: websitenya temen bulu, fitur utama katalog hewan, detail sama form adopsi
+[03:46] Saya: gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue subnet dulu udah itu aja dari kuis
+[03:56] Saya: oke gue rangkum ya biar ga ada yang miss
+[04:00] Saya: websitenya temen bulu fitur utama katalog hewan detail sama form adopsi
 [04:06] Saya: chat dipindah ke versi 2
 [04:08] Saya: dan data darinya 50 hewan
-[04:11] Saya: Akhiran UI, gue di firebase, jadi di form adopsi sama srs, monyet
-[04:18] Saya: Gue hampir lupa
-[04:19] Saya: Latihan presentasinya kami jam 7 malam di diskur Terima kasih.
-[04:24] Saya: Slidenya maksimal 15 halaman, jangan kebanyakan teks.
-[04:28] Saya: Thanks ya, semuanya. Good job. Sampai ketemu hari Kamis.
+[04:11] Saya: akhiran UI gue di firebase dari form adopsi sama srs monyet
+[04:18] Saya: gue hampir lupa
+[04:19] Saya: latihan presentasinya kami jam 7 malam di diskur
+[04:24] Saya: slide nya maksimal 15 halaman jangan kebanyakan teks
+[04:28] Saya: thanks ya semuanya good job sampai ketemu hari kamis
