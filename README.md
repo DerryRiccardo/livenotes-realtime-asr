@@ -132,15 +132,24 @@ Audio data uji tidak ada di repo (ukurannya besar). Letakkan dulu di `data/test_
 %PY% eval\run_eval.py --manifest data\test_data\manifest.json --name baseline_giliran
 %PY% eval\run_eval.py --manifest data\test_data\manifest_discord.json --name e1_discord
 
-:: 3. E2: campur noise ketikan (seed tetap) lalu jalankan; 10 dB = kondisi utama, 20/5 dB = sensitivitas
+:: 3. E2 utama: campur noise ketikan + suasana ramai + percakapan pelan (seed tetap);
+::    10 dB = kondisi utama, 20/5 dB = sensitivitas, plus ablation tanpa anti-halusinasi
+%PY% eval\make_condition_noise_campuran.py
+%PY% eval\run_eval.py --manifest data\kondisi\e2_campuran\manifest_snr10.json --name e2_campuran_snr10
+%PY% eval\run_eval.py --manifest data\kondisi\e2_campuran\manifest_snr20.json --name e2_campuran_snr20
+%PY% eval\run_eval.py --manifest data\kondisi\e2_campuran\manifest_snr5.json --name e2_campuran_snr5
+%PY% eval\run_eval.py --manifest data\kondisi\e2_campuran\manifest_snr10.json --name e2_campuran_snr10_tanpa_antihalusinasi --tanpa-anti-halusinasi
+
+:: 4. pembanding jenis noise: ketikan saja
 %PY% eval\make_condition_noise.py
 %PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr10.json --name e2_discord_snr10
 %PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr20.json --name e2_discord_snr20
 %PY% eval\run_eval.py --manifest data\kondisi\e2_discord\manifest_snr5.json --name e2_discord_snr5
 
-:: 4. WER per giliran, evaluasi filter, tabel ringkasan, tabel & grafik analisis
-%PY% eval\per_giliran.py baseline_giliran e1_discord e2_discord_snr20 e2_discord_snr10 e2_discord_snr5
-%PY% eval\eval_filter.py baseline_giliran e1_discord e2_discord_snr20 e2_discord_snr10 e2_discord_snr5
+:: 5. WER per giliran, evaluasi filter, tabel ringkasan, tabel & grafik analisis
+set RUNS=baseline_giliran e1_discord e2_campuran_snr20 e2_campuran_snr10 e2_campuran_snr5 e2_campuran_snr10_tanpa_antihalusinasi e2_discord_snr20 e2_discord_snr10 e2_discord_snr5
+%PY% eval\per_giliran.py %RUNS%
+%PY% eval\eval_filter.py %RUNS%
 %PY% eval\build_summary.py
 %PY% eval\build_analysis.py
 ```

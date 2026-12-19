@@ -4,7 +4,8 @@ Tabel ringkasan semua kondisi eksperimen, dibuat OTOMATIS dari file hasil (bukan
 Sumber angka:
   results/<kondisi>/ringkasan.json   WER, S/D/I/N, latency, RTF (dari run_eval.py)
   results/<kondisi>/per_kalimat.csv  untuk WER per giliran/pembicara (eval/per_giliran.py)
-  data/kondisi/e2_discord/ringkasan.json   SNR terukur (eval/make_condition_noise.py)
+  data/kondisi/e2_campuran/ringkasan.json  SNR terukur E2 utama (eval/make_condition_noise_campuran.py)
+  data/kondisi/e2_discord/ringkasan.json   SNR terukur E2 ketikan saja (eval/make_condition_noise.py)
   results/filter_eval/ringkasan.json        evaluasi filter (eval/eval_filter.py)
 Kondisi yang folder hasilnya belum ada ditulis "BELUM DIJALANKAN".
 
@@ -30,10 +31,19 @@ BELUM = "BELUM DIJALANKAN"
 KONDISI = [
     ("baseline_giliran", "Baseline", "D-GILIRAN: 6 rekaman giliran, mikrofon langsung"),
     ("e1_discord", "E1 Discord nyata", "D-DISCORD: full_discord.mp3"),
-    # E2 utama = SNR 10 dB; 20 dan 5 dB hanya analisis sensitivitas (dibahas singkat)
-    ("e2_discord_snr10", "E2 Discord + noise 10 dB (utama)", "D-DISCORD + ketikan, SNR 10 dB"),
-    ("e2_discord_snr20", "Sensitivitas: noise 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),
-    ("e2_discord_snr5", "Sensitivitas: noise 5 dB", "D-DISCORD + ketikan, SNR 5 dB"),
+    # E2 utama = campuran tiga noise (ketikan + suasana ramai + percakapan) pada SNR total 10 dB;
+    # 20 dan 5 dB hanya analisis sensitivitas (dibahas singkat)
+    ("e2_campuran_snr10", "E2 Discord + noise campuran 10 dB (utama)",
+     "D-DISCORD + ketikan + ramai + percakapan, SNR total 10 dB"),
+    ("e2_campuran_snr20", "Sensitivitas: noise campuran 20 dB", "D-DISCORD + noise campuran, SNR total 20 dB"),
+    ("e2_campuran_snr5", "Sensitivitas: noise campuran 5 dB", "D-DISCORD + noise campuran, SNR total 5 dB"),
+    # Ablation: E2 utama yang sama, keempat lapis anti-halusinasi dimatikan
+    ("e2_campuran_snr10_tanpa_antihalusinasi", "Ablation: E2 utama tanpa anti-halusinasi",
+     "sama dengan E2 utama, run_eval.py --tanpa-anti-halusinasi"),
+    # Pembanding jenis noise: ketikan saja (E2 versi awal)
+    ("e2_discord_snr10", "Pembanding: noise ketikan saja 10 dB", "D-DISCORD + ketikan, SNR 10 dB"),
+    ("e2_discord_snr20", "Pembanding: noise ketikan saja 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),
+    ("e2_discord_snr5", "Pembanding: noise ketikan saja 5 dB", "D-DISCORD + ketikan, SNR 5 dB"),
 ]
 
 
@@ -56,7 +66,8 @@ def row_for(folder, nama, ket) -> dict:
             "latency_partial_pertama_median_s": rt["latency_awal"]["median"],
             "latency_partial_pertama_p90_s": rt["latency_awal"]["p90"],
             "teks_pertama_per_ucapan_median_s": rt["latency_tampil_pertama_ucapan"]["median"],
-            "rtf": rt["rtf"]}
+            "rtf": rt["rtf"], "anti_halusinasi_aktif": s["konfigurasi"]["anti_halusinasi"].get("aktif", True),
+            **{f"dibuang_{k}": v for k, v in s.get("dibuang_anti_halusinasi", {}).items()}}
 
 
 def pct(x) -> str:
@@ -117,10 +128,26 @@ def main():
             md.append(f"| {p['pembicara']} ({p['giliran']}) | "
                       + " | ".join(pct(spk[folder][i]["wer"]) for folder, _ in done) + " |")
 
+    camp = ROOT / "data" / "kondisi" / "e2_campuran" / "ringkasan.json"
+    if camp.is_file():
+        info = json.loads(camp.read_text(encoding="utf-8"))
+        md += ["", "## 4a. Pembuatan kondisi E2 utama (noise campuran)", "", info["metode"], "",
+               "| Noise | File | Seed | Offset awal (s) | Durasi asli (s) |", "|---|---|---|---|---|"]
+        for n, v in info["noise"].items():
+            md.append(f"| {n} | {v['file']} | {v['seed']} | {num(v['offset_awal_s'])} | {num(v['durasi_asli_s'])} |")
+        names = list(info["noise"])
+        md += ["", "| SNR target total (dB) | SNR terukur total (dB) | "
+               + " | ".join(f"SNR {n} (dB)" for n in names) + " | Skala anti-clipping |",
+               "|---|---|" + "---|" * len(names) + "---|"]
+        for k in info["kondisi"]:
+            md.append(f"| {k['snr_target_db']} | {num(k['snr_terukur_total_db'])} | "
+                      + " | ".join(num(k["snr_terukur_per_noise_db"][n]) for n in names)
+                      + f" | {num(k['skala_anti_clipping'])} |")
+
     e2 = ROOT / "data" / "kondisi" / "e2_discord" / "ringkasan.json"
     if e2.is_file():
         info = json.loads(e2.read_text(encoding="utf-8"))
-        md += ["", "## 4. Pembuatan kondisi E2", "", info["metode"], "",
+        md += ["", "## 4b. Pembuatan kondisi pembanding (noise ketikan saja)", "", info["metode"], "",
                f"Seed {info['seed']}, offset awal noise {num(info['offset_awal_noise_s'])} s, crossfade "
                f"{num(info['crossfade_s'])} s, proporsi bagian bicara {pct(info['proporsi_bicara'])}.", "",
                "| SNR target (dB) | SNR terukur (dB) | Gain noise | Skala anti-clipping |", "|---|---|---|---|"]

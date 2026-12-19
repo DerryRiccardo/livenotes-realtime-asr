@@ -2,10 +2,10 @@
 Bahan analisis untuk laporan (Bab 5 & 7): tabel dan grafik, SEMUANYA dihitung dari file hasil.
 
 Masukan (harus sudah ada; dibuat oleh run_eval.py, per_giliran.py, eval_filter.py,
-make_condition_noise.py):
-  results/<kondisi>/ringkasan.json, kesalahan.csv, kata.csv, per_kalimat.csv
+make_condition_noise_campuran.py):
+  results/<kondisi>/ringkasan.json, kesalahan.csv, kata.csv, per_kalimat.csv, transkrip.csv
   results/filter_eval/ringkasan.json
-  data/kondisi/e2_discord/ringkasan.json, data/noise/noise_panjang_275s.wav, data/test_data/*
+  data/kondisi/e2_campuran/ringkasan.json + noise_campuran_snr*.wav, data/test_data/*
 
 Keluaran di results/analisis/:
   analisis_hasil.md            semua tabel + tautan grafik (siap disalin ke laporan)
@@ -52,21 +52,34 @@ OUT = RESULTS / "analisis"
 FIG = OUT / "grafik"
 
 # Kondisi UTAMA yang dibahas di laporan: (folder, label pendek untuk grafik/tabel).
-# E2 utama = SNR 10 dB: tingkat tengah, mewakili teman yang mengetik catatan sambil ikut panggilan.
+# E2 utama = noise campuran (ketikan + suasana ramai + percakapan pelan) pada SNR total 10 dB.
 KONDISI = [
     ("baseline_giliran", "Baseline"),
     ("e1_discord", "E1 Discord"),
-    ("e2_discord_snr10", "E2 (SNR 10 dB)"),
+    ("e2_campuran_snr10", "E2 (campuran 10 dB)"),
 ]
 # Analisis sensitivitas (hanya satu tabel + satu grafik): E1 tanpa noise lalu tiga tingkat SNR.
 SENSITIVITAS = [
     ("e1_discord", "Tanpa noise (E1)"),
-    ("e2_discord_snr20", "SNR 20 dB"),
-    ("e2_discord_snr10", "SNR 10 dB"),
-    ("e2_discord_snr5", "SNR 5 dB"),
+    ("e2_campuran_snr20", "SNR 20 dB"),
+    ("e2_campuran_snr10", "SNR 10 dB"),
+    ("e2_campuran_snr5", "SNR 5 dB"),
 ]
-SEMUA = list(dict.fromkeys(f for f, _ in KONDISI + SENSITIVITAS))  # folder yang dibaca
-LABEL = dict(SENSITIVITAS) | dict(KONDISI)
+# Pembanding jenis noise (SNR sama 10 dB) dan ablation anti-halusinasi
+JENIS_NOISE = [
+    ("e1_discord", "Tanpa noise (E1)"),
+    ("e2_discord_snr10", "Ketikan saja 10 dB"),
+    ("e2_campuran_snr10", "Campuran 10 dB"),
+]
+ABLATION = [
+    ("e2_campuran_snr10_tanpa_antihalusinasi", "Anti-halusinasi MATI"),
+    ("e2_campuran_snr10", "Anti-halusinasi AKTIF"),
+]
+SEMUA = list(dict.fromkeys(f for f, _ in KONDISI + SENSITIVITAS + JENIS_NOISE + ABLATION))  # folder yang dibaca
+LABEL = dict(ABLATION) | dict(JENIS_NOISE) | dict(SENSITIVITAS) | dict(KONDISI)
+# Kata dianggap "di luar ucapan asli" kalau rentangnya tidak menyentuh bagian bicara rekaman
+# Discord asli (Silero VAD, file tanpa noise) yang dilebarkan MARGIN detik di kedua sisi.
+MARGIN_UCAPAN_S = 0.5
 
 # --- daftar kata untuk kategori ------------------------------------------------------
 NAMA = {"derry", "akira", "warren", "hendra"}
@@ -164,17 +177,26 @@ def read_wav(path: Path) -> np.ndarray:
         return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
 
 
-def level_per_giliran() -> list[dict]:
-    """Posisi tiap giliran di full_discord dicari dengan korelasi silang pola energi terhadap
-    file gilirannya. Lalu dihitung level ucapan (hanya jendela VAD bicara) dan, untuk E2,
-    SNR LOKAL = level ucapan giliran itu dibanding level noise yang dicampur di rentang yang sama.
-    Ini menjelaskan kenapa noise berdampak beda pada tiap pembicara walaupun SNR rata-ratanya sama."""
+def full_discord_mask() -> tuple[np.ndarray, np.ndarray]:
+    """Rekaman Discord asli (tanpa noise) dan masker per sampel 'ada orang bicara' (Silero VAD)."""
     full = load_audio(ROOT / "data" / "test_data" / "full_discord.mp3")
     n = len(full) // WINDOW * WINDOW
     mask = np.concatenate([np.repeat(StreamingVAD()(full[:n]) >= 0.5, WINDOW),
                            np.zeros(len(full) - n, bool)])
-    e2 = json.loads((ROOT / "data" / "kondisi" / "e2_discord" / "ringkasan.json").read_text(encoding="utf-8"))
-    noise = read_wav(ROOT / e2["noise_panjang"])
+    return full, mask
+
+
+def level_per_giliran(full: np.ndarray, mask: np.ndarray) -> list[dict]:
+    """Posisi tiap giliran di full_discord dicari dengan korelasi silang pola energi terhadap
+    file gilirannya. Lalu dihitung level ucapan (hanya jendela VAD bicara) dan, untuk E2,
+    SNR LOKAL = level ucapan giliran itu dibanding level noise yang dicampur di rentang yang sama.
+    Ini menjelaskan kenapa noise berdampak beda pada tiap pembicara walaupun SNR rata-ratanya sama."""
+    camp_dir = ROOT / "data" / "kondisi" / "e2_campuran"
+    e2 = json.loads((camp_dir / "ringkasan.json").read_text(encoding="utf-8"))
+    # noise_campuran_snrX.wav = noise yang dicampur SETELAH skala anti-clipping; dibagi skalanya
+    # supaya levelnya sebanding dengan ucapan asli (ucapan di campuran juga ikut dikecilkan).
+    noises = {k["snr_target_db"]: read_wav(camp_dir / f"noise_campuran_snr{k['snr_target_db']}.wav")
+              / k["skala_anti_clipping"] for k in e2["kondisi"]}
     env_full = envelope(full)
 
     # tahap 1: cari posisi awal setiap giliran
@@ -202,9 +224,9 @@ def level_per_giliran() -> list[dict]:
         row = {"giliran": g, "pembicara": NASKAH["pembicara"][NASKAH["peran"][g]]["nama"],
                "mulai_s": round(a / SR, 1), "selesai_s": round(b / SR, 1), "korelasi_r": round(r, 2),
                "level_ucapan_dbfs": round(10 * np.log10(p_sp), 1)}
-        for k in e2["kondisi"]:
-            p_n = float(np.mean((k["gain_noise"] * noise[a:b]) ** 2))
-            row[f"snr_lokal_{k['snr_target_db']}db"] = round(10 * np.log10(p_sp / p_n), 1)
+        for snr, noise in noises.items():
+            p_n = float(np.mean(noise[a:b] ** 2))
+            row[f"snr_lokal_{snr}db"] = round(10 * np.log10(p_sp / p_n), 1)
         rows.append(row)
     return rows
 
@@ -322,7 +344,7 @@ def fig_snr_lokal(levels: list[dict], turns: dict):
     for name, col in zip(names, WARNA):
         xs, ys = [], []
         for snr in (20, 10, 5):
-            tw = {t["giliran"]: t for t in turns[f"e2_discord_snr{snr}"]}
+            tw = {t["giliran"]: t for t in turns[f"e2_campuran_snr{snr}"]}
             for r in levels:
                 if r["pembicara"] == name:
                     xs.append(r[f"snr_lokal_{snr}db"])
@@ -358,10 +380,42 @@ def fig_sensitivitas(summ: dict, spk: dict):
     ax.set_ylim(0, None)
     ax.set_ylabel("WER (%)")
     ax.grid(axis="x", visible=False)
-    ax.set_title("Sensitivitas: WER makin naik saat noise ketikan makin keras", loc="left")
+    ax.set_title("Sensitivitas: WER saat noise campuran makin keras", loc="left")
     ax.legend(loc="upper left")
     fig.savefig(FIG / "sensitivitas_snr.png")
     plt.close(fig)
+
+
+# --- teks di luar ucapan asli (indikator halusinasi / suara orang lain) ----------------------
+def teks_di_luar_ucapan(folder: str, mask: np.ndarray, phrases: set, prefixes: set) -> dict:
+    """Hitung kata final yang muncul di bagian yang pada rekaman Discord ASLI tidak ada orang bicara.
+    Kata seperti ini pasti bukan ucapan peserta rapat: isinya bisa halusinasi Whisper atau ucapan
+    percakapan di latar yang ikut tertangkap. Ucapan (baris transkrip) yang isinya frasa
+    halusinasi khas juga dihitung terpisah."""
+    from app.asr_engine import normalize_phrase
+
+    margin = int(MARGIN_UCAPAN_S * SR)
+    # lebarkan masker: kata yang ujungnya mepet ucapan asli tidak dihitung "di luar"
+    idx = np.flatnonzero(mask)
+    wide = np.zeros(len(mask), bool)
+    if len(idx):
+        # jendela bicara digabung, lalu tiap rentang dilebarkan margin
+        cuts = np.flatnonzero(np.diff(idx) > 1)
+        for a, b in zip(np.r_[idx[0], idx[cuts + 1]], np.r_[idx[cuts], idx[-1]]):
+            wide[max(0, a - margin): b + margin + 1] = True
+    words = read_csv(RESULTS / folder / "kata.csv")
+    luar = [w for w in words
+            if not wide[int(float(w["mulai_s"]) * SR): max(int(float(w["akhir_s"]) * SR), int(float(w["mulai_s"]) * SR) + 1)].any()]
+    utts = read_csv(RESULTS / folder / "transkrip.csv")
+    halu = [u["teks"] for u in utts
+            # dicocokkan per kata utuh (spasi di kedua sisi), supaya "you" tidak cocok dengan "young"
+            if (t := normalize_phrase(u["teks"])) and (any(f" {ph} " in f" {t} " for ph in phrases)
+                                                       or any(t.startswith(p) for p in prefixes))]
+    dur_min = len(mask) / SR / 60
+    return {"kata_final": len(words), "kata_di_luar_ucapan": len(luar),
+            "kata_di_luar_per_menit": round(len(luar) / dur_min, 2),
+            "contoh_di_luar": " | ".join(w["kata"].strip() for w in luar[:25]),
+            "ucapan_frasa_halusinasi": len(halu), "contoh_frasa_halusinasi": " | ".join(halu[:6])}
 
 
 # --- utama ----------------------------------------------------------------------------------
@@ -390,7 +444,8 @@ def main():
                          else ("ya" if r["referensi"] in base_refs else "tidak")})
     write_csv(OUT / "kesalahan_berkategori.csv", errs)
 
-    levels = level_per_giliran()
+    full, mask = full_discord_mask()
+    levels = level_per_giliran(full, mask)
     write_csv(OUT / "level_per_giliran.csv", levels)
 
     fig_wer_kondisi(summ)
@@ -468,7 +523,7 @@ def main():
            "waktu yang sama (kondisi utama E2, SNR rata-rata 10 dB).", ""]
     rows = [[r["giliran"], r["pembicara"], f"{koma(r['mulai_s'], 1)}-{koma(r['selesai_s'], 1)}",
              koma(r["korelasi_r"]), koma(r["level_ucapan_dbfs"], 1), koma(r["snr_lokal_10db"], 1),
-             pct(turns["e2_discord_snr10"][i]["wer"], 1)] for i, r in enumerate(levels)]
+             pct(turns["e2_campuran_snr10"][i]["wer"], 1)] for i, r in enumerate(levels)]
     md += md_table(["Giliran", "Pembicara", "Rentang (s)", "r", "Level ucapan (dBFS)",
                     "SNR lokal E2 (dB)", "WER giliran E2"], rows)
 
@@ -574,8 +629,8 @@ def main():
 
     # 10. sensitivitas tingkat noise
     md += ["", "## 10. Analisis sensitivitas tingkat noise (pelengkap E2)", "",
-           "Kondisi utama E2 memakai SNR 10 dB. Sebagai pelengkap, rekaman Discord yang sama juga dicampur "
-           "noise pada SNR 20 dB (ketikan pelan) dan 5 dB (ketikan keras di dekat mic). Cukup dibahas singkat.",
+           "Kondisi utama E2 memakai SNR total 10 dB. Sebagai pelengkap, rekaman Discord yang sama juga dicampur "
+           "noise campuran yang sama pada SNR total 20 dB (lebih pelan) dan 5 dB (lebih keras). Cukup dibahas singkat.",
            "", "![Sensitivitas SNR](grafik/sensitivitas_snr.png)", ""]
     rows = []
     for f, lab in SENSITIVITAS:
@@ -593,6 +648,55 @@ def main():
     md += md_table(["Giliran", "Pembicara", "SNR lokal @20 dB", "@10 dB", "@5 dB"],
                    [[r["giliran"], r["pembicara"], koma(r["snr_lokal_20db"], 1), koma(r["snr_lokal_10db"], 1),
                      koma(r["snr_lokal_5db"], 1)] for r in levels])
+
+    # 11. jenis noise pada SNR yang sama
+    md += ["", "## 11. Pengaruh jenis noise (SNR total sama, 10 dB)", "",
+           "Audio Discord sama persis; yang berbeda hanya isi noise-nya. Ketikan saja = versi awal E2; "
+           "campuran = ketikan + suasana ramai + percakapan pelan (E2 utama).", ""]
+    rows = []
+    for f, lab in JENIS_NOISE:
+        s_ = summ[f]
+        rows.append([lab, pct(s_["wer_korpus"]), s_["S"], s_["D"], s_["I"]] + [pct(p["wer"], 1) for p in spk[f]]
+                    + [koma(s_["realtime"]["latency_final"]["median"])])
+    names = [p["pembicara"] for p in spk[JENIS_NOISE[0][0]]]
+    md += md_table(["Kondisi", "WER", "S", "D", "I"] + [f"WER {n}" for n in names]
+                   + ["Latency final median (s)"], rows)
+
+    # 12. anti-halusinasi: teks di luar ucapan asli + ablation
+    from app.asr_engine import load_hallucinations
+    phrases, prefixes = load_hallucinations()
+    luar = {f: teks_di_luar_ucapan(f, mask, phrases, prefixes) for f in SEMUA if f != "baseline_giliran"}
+    write_csv(OUT / "teks_di_luar_ucapan.csv", [{"kondisi": LABEL[f], "folder": f, **v} for f, v in luar.items()])
+    md += ["", "## 12. Teks di luar ucapan asli dan ablation anti-halusinasi", "",
+           "Kata di luar ucapan = kata final yang waktunya tidak menyentuh bagian bicara rekaman Discord ASLI "
+           f"(Silero VAD pada file tanpa noise, dilebarkan {koma(MARGIN_UCAPAN_S, 1)} s). Kata ini pasti bukan "
+           "ucapan peserta rapat: bisa halusinasi Whisper atau ucapan percakapan latar yang ikut tertangkap. "
+           "Frasa halusinasi = baris transkrip yang memuat frasa di `data/wordlists/halusinasi.txt`. "
+           "Daftar lengkap: `results/analisis/teks_di_luar_ucapan.csv`.", ""]
+    rows = []
+    for f, lab in [("e1_discord", "E1 Discord")] + SENSITIVITAS[1:] + [("e2_discord_snr10", "Ketikan saja 10 dB")]:
+        v = luar[f]
+        rows.append([lab, v["kata_final"], v["kata_di_luar_ucapan"], koma(v["kata_di_luar_per_menit"]),
+                     v["ucapan_frasa_halusinasi"]])
+    md += md_table(["Kondisi", "Kata final", "Kata di luar ucapan", "Per menit", "Ucapan berisi frasa halusinasi"], rows)
+    md += ["", "Ablation: E2 utama (campuran 10 dB) dijalankan dua kali, keempat lapis anti-halusinasi "
+           "dimatikan (`run_eval.py --tanpa-anti-halusinasi`, perilaku kode sebelum perbaikan) dan dinyalakan.", ""]
+    rows = []
+    for f, lab in ABLATION:
+        s_, v = summ[f], luar[f]
+        d = s_.get("dibuang_anti_halusinasi", {})
+        rows.append([lab, pct(s_["wer_korpus"]), s_["S"], s_["D"], s_["I"], v["kata_di_luar_ucapan"],
+                     koma(v["kata_di_luar_per_menit"]), v["ucapan_frasa_halusinasi"],
+                     d.get("ucapan_terlalu_pendek", 0), d.get("segmen_tanpa_ucapan", 0),
+                     d.get("segmen_frasa_halusinasi", 0), d.get("segmen_berulang", 0),
+                     koma(s_["realtime"]["latency_final"]["median"])])
+    md += md_table(["Run", "WER", "S", "D", "I", "Kata di luar ucapan", "Per menit", "Frasa halusinasi",
+                    "Dibuang: ucapan < 0,3 s", "Dibuang: no_speech", "Dibuang: frasa", "Dibuang: berulang",
+                    "Latency final median (s)"], rows)
+    md += ["", "Contoh kata di luar ucapan:", ""]
+    md += md_table(["Run", "Contoh (maks. 25 kata pertama)", "Contoh frasa halusinasi"],
+                   [[lab, luar[f]["contoh_di_luar"] or "-", luar[f]["contoh_frasa_halusinasi"] or "-"]
+                    for f, lab in ABLATION])
 
     (OUT / "analisis_hasil.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"Selesai -> {OUT}")

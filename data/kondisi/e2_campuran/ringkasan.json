@@ -1,0 +1,88 @@
+{
+  "ucapan": "data\\test_data\\full_discord.mp3",
+  "noise": {
+    "ketikan": {
+      "file": "data\\noise\\noise_voice.m4a",
+      "seed": 2026,
+      "durasi_asli_s": 60.99,
+      "offset_awal_s": 51.104
+    },
+    "ramai": {
+      "file": "data\\noise\\noise_environment.m4a",
+      "seed": 2027,
+      "durasi_asli_s": 190.27,
+      "offset_awal_s": 119.656
+    },
+    "percakapan": {
+      "file": "data\\noise\\noise_vad.m4a",
+      "seed": 2028,
+      "durasi_asli_s": 323.97,
+      "offset_awal_s": 182.612
+    }
+  },
+  "crossfade_s": 0.5,
+  "durasi_ucapan_s": 275.03,
+  "percakapan_di_atas_total_db": 8,
+  "metode": "Tiga noise (ketikan, suasana ramai, percakapan) masing-masing disambung berulang dengan crossfade equal-power dari offset acak (seed tetap). Percakapan diberi SNR = target + 8 dB (dipilih dari pengukuran VAD di jeda supaya hanya sesekali tertangkap); sisa daya noise dibagi sama ke ketikan dan suasana ramai sehingga SNR total = target. Daya ucapan = rata-rata kuadrat sampel di jendela Silero VAD dengan peluang bicara >= 0.5; daya noise = seluruh noise panjang. Noise dicampur ke seluruh file.",
+  "proporsi_bicara": 0.5889,
+  "daya_ucapan_dbfs": -16.06,
+  "daya_noise_dbfs": {
+    "ketikan": -47.58,
+    "ramai": -24.57,
+    "percakapan": -17.71
+  },
+  "sample_rate": 16000,
+  "kondisi": [
+    {
+      "snr_target_db": 20,
+      "snr_terukur_total_db": 20.0,
+      "snr_terukur_per_noise_db": {
+        "ketikan": 23.76,
+        "ramai": 23.76,
+        "percakapan": 28.0
+      },
+      "gain_per_noise": {
+        "ketikan": 2.4436,
+        "ramai": 0.1727,
+        "percakapan": 0.0481
+      },
+      "skala_anti_clipping": 0.9314,
+      "puncak_sebelum_skala": 1.0629,
+      "file": "discord_campuran_snr20.wav"
+    },
+    {
+      "snr_target_db": 10,
+      "snr_terukur_total_db": 10.0,
+      "snr_terukur_per_noise_db": {
+        "ketikan": 13.76,
+        "ramai": 13.76,
+        "percakapan": 18.0
+      },
+      "gain_per_noise": {
+        "ketikan": 7.7273,
+        "ramai": 0.5462,
+        "percakapan": 0.1522
+      },
+      "skala_anti_clipping": 0.4842,
+      "puncak_sebelum_skala": 2.0444,
+      "file": "discord_campuran_snr10.wav"
+    },
+    {
+      "snr_target_db": 5,
+      "snr_terukur_total_db": 5.0,
+      "snr_terukur_per_noise_db": {
+        "ketikan": 8.76,
+        "ramai": 8.76,
+        "percakapan": 13.0
+      },
+      "gain_per_noise": {
+        "ketikan": 13.7414,
+        "ramai": 0.9712,
+        "percakapan": 0.2707
+      },
+      "skala_anti_clipping": 0.2934,
+      "puncak_sebelum_skala": 3.3741,
+      "file": "discord_campuran_snr5.wav"
+    }
+  ]
+}
