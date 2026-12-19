@@ -1,0 +1,56 @@
+﻿kalimat,sumber,ucapan,mulai_s,teks
+p01_g1,Saya,0,3.55,Oke guys.
+p01_g1,Saya,1,4.99,Semuanya udah masuk call kan? Kita mulai aja ya diskusinya
+p01_g1,Saya,2,10.4,Jadi hari ini kita mau nentuin ide project buat tugas software engineering
+p01_g1,Saya,3,16.51,Pak Hendra minta websitenya harus menyelesaikan masalah nyata bukan cuman CRUD biasa
+p01_g1,Saya,4,24.16,ide gue kita bikin website adopsi hewan namanya teman bulu
+p01_g1,Saya,5,29.76,targetnya mahasiswa yang pengen pelihara kucing atau anjing tapi bingung mulai dari mana
+p01_g1,Saya,6,37.12,day lainnya hari Jumat tanggal 18 jam 11 malam
+p01_g1,Saya,7,43.01,berarti kita
+p01_g1,Saya,8,45.66,punya waktu sekitar 2 minggu buat development
+p01_g1,Saya,9,49.54,Sekarang gue pengen denger ide dari kalian dulu Akira duluan deh
+p01_g4,Saya,0,2.88,"Simpuk Gue setuju, chat dipindah ke versi 2"
+p01_g4,Saya,1,6.98,"Jadi pembagian tugasnya gini, ya biar jelas"
+p01_g4,Saya,2,10.98,"Akhirnya pegang UI di Figma, sama kegembangan katalog di React selamat menikmati"
+p01_g4,Saya,3,15.9,"Warren handle Firebase, mulai dari login, register, sampai database hewan"
+p01_g4,Saya,4,22.94,"Gue sendiri bikin forum adopsi, terus mengurus SRS sama slide"
+p01_g4,Saya,5,29.6,semua kode di push ke github dan tiap fitur harus lewat pull request
+p01_g4,Saya,6,35.52,"progressnya, kita update di trailer tiap malam jam 9"
+p01_g4,Saya,7,40.42,ada yang keberatan gak sama pembagiannya
+p02_g2,Saya,0,1.47,"oke, eh menurut gue fitur utamanya katalog hewan yang bisa di filter jadi"
+p02_g2,Saya,1,7.07,"user bisa pilih jenis hewan, umur, sama lokasi shelter terdekat"
+p02_g2,Saya,2,11.62,buat frontend nya kita bisa pakai react aja biar tampilannya responsif di hp
+p02_g2,Saya,3,17.5,backend nya pakai firebase soalnya udah ada authentication sama database terus ada fitur chat langsung sama pihak shelter sebelum adopsi
+p02_g2,Saya,4,26.82,tapi
+p02_g2,Saya,5,29.12,hewan liar kayak monyet nggak sanggup masuk katalog ya
+p02_g2,Saya,6,33.09,desain UI nya bisa gue bikin dulu di figma minggu ini
+p02_g2,Saya,7,36.58,gitu sih ide dari gue Warren ada tambahan nggak?
+p02_g5,Saya,0,1.57,enggak ada sih
+p02_g5,Saya,1,3.33,tapi gue mau kasih tahu satu kendala
+p02_g5,Saya,2,6.4,anjir
+p02_g5,Saya,3,7.74,tadi pagi gue coba npm install malah error terus di laptop kayaknya versi node.js nya enggak cocok sama package yang kita pakai
+p02_g5,Saya,4,16.99,nanti malam gue coba update dulu
+p02_g5,Saya,5,19.62,kalau masih gagal gue coba pinjem laptop ade
+p02_g5,Saya,6,23.14,oh iya logo teman bulu mau gue bikin gambar anjing kecil yang lucu
+p02_g5,Saya,7,27.94,anjing
+p02_g5,Saya,8,29.38,gue baru inget belum ngumpulin kuis dari pak hendra bentar ya abis ini gue submit dulu udah itu aja dari kuis
+p03_g3,Saya,0,0.03,Terima kasih telah menonton
+p03_g3,Saya,1,13.25,gila sih idenya keren tapi gue agak khawatir soal skopnya
+p03_g3,Saya,2,18.18,fitur chat itu lumayan ribet apalagi kalau harus real-time
+p03_g3,Saya,3,23.2,saran gue
+p03_g3,Saya,4,24.58,Hai chatnya kita taruh di versi 2 aja
+p03_g3,Saya,5,27.58,yang penting buat demo itu katalog
+p03_g3,Saya,6,30.3,detail hewan sama for pengajuan adopsi
+p03_g3,Saya,7,33.95,jangan lupa juga kita wajib bikin dokumen SRS sama use case diagram
+p03_g3,Saya,8,40.0,kita juga perlu data dummy minimal 50 hewan
+p03_g3,Saya,9,43.87,fotonya dari data set kucing sama anjing di kegel
+p03_g3,Saya,10,47.58,oke segitu dulu dari gue balik ke Dari
+p03_g6,Saya,0,0.03,Selamat menikmati
+p03_g6,Saya,1,4.77,"Oke, gue rangkum ya biar gak ada yang miss"
+p03_g6,Saya,2,8.8,"Websitenya teman bulu, fitur utama katalog hewan, detail sama form adopsi"
+p03_g6,Saya,3,14.78,"Chat dipindah ke versi 2, dan data dummy nya 50 hewan"
+p03_g6,Saya,4,19.81,"Akhirnya di UI, gue di Firebase, dari di form adopsi sama SRS, monyet!"
+p03_g6,Saya,5,26.88,Gue hampir lupa
+p03_g6,Saya,6,28.45,latihan presentasinya Kamis jam 7 malam di Discord
+p03_g6,Saya,7,32.58,Slide nya maksimal 15 halaman jangan kebanyakan teks
+p03_g6,Saya,8,37.02,"thanks ya semuanya, job, sampai ketemu hari Kamis."

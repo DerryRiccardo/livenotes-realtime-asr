@@ -13,6 +13,7 @@ Semua kondisi: large-v3-turbo, `language="id"`, mode streaming `run_eval.py`, no
 | Sensitivitas: noise campuran 20 dB | 14,53% | 49 | 10 | 10 | 475 | 13,98% | 1,875 / 2,672 | 0,884 | 0,341 | charger |
 | Sensitivitas: noise campuran 5 dB | 28,84% | 89 | 29 | 19 | 475 | 28,39% | 2,229 / 4,316 | 1,052 | 0,347 | charger |
 | Ablation: E2 utama tanpa anti-halusinasi | 19,58% | 65 | 12 | 16 | 475 | 19,07% | 2,006 / 3,282 | 0,935 | 0,325 | charger |
+| Ablation: baseline tanpa anti-halusinasi | 10,74% | 29 | 6 | 16 | 475 | 10,38% | 1,85 / 2,811 | 0,833 | 0,334 | charger |
 | Pembanding: noise ketikan saja 10 dB | 16,21% | 59 | 9 | 9 | 475 | 15,68% | 1,869 / 2,691 | 0,878 | 0,328 | charger |
 | Pembanding: noise ketikan saja 20 dB | 13,47% | 48 | 8 | 8 | 475 | 12,92% | 1,86 / 2,581 | 0,869 | 0,331 | charger |
 | Pembanding: noise ketikan saja 5 dB | 22,11% | 74 | 18 | 13 | 475 | 21,40% | 1,939 / 3,035 | 0,954 | 0,322 | charger |
@@ -21,22 +22,22 @@ Semua kondisi: large-v3-turbo, `language="id"`, mode streaming `run_eval.py`, no
 
 Baseline: satu file per giliran. E1/E2: satu file panjang, kesalahan dibagi ke giliran lewat penyejajaran referensi-hipotesis (lihat `eval/per_giliran.py`).
 
-| Giliran | Pembicara | Baseline | E1 Discord nyata | E2 Discord + noise campuran 10 dB (utama) | Sensitivitas: noise campuran 20 dB | Sensitivitas: noise campuran 5 dB | Ablation: E2 utama tanpa anti-halusinasi | Pembanding: noise ketikan saja 10 dB | Pembanding: noise ketikan saja 20 dB | Pembanding: noise ketikan saja 5 dB |
-|---|---|---|---|---|---|---|---|---|---|---|
-| g1 | Derry | 9,09% (S5 D1 I2 / N88) | 10,23% (S7 D0 I2 / N88) | 11,36% (S5 D1 I4 / N88) | 11,36% (S6 D1 I3 / N88) | 11,36% (S5 D1 I4 / N88) | 11,36% (S5 D2 I3 / N88) | 10,23% (S6 D1 I2 / N88) | 10,23% (S6 D1 I2 / N88) | 11,36% (S7 D1 I2 / N88) |
-| g2 | Akira | 7,23% (S4 D1 I1 / N83) | 10,84% (S4 D3 I2 / N83) | 26,51% (S14 D8 I0 / N83) | 10,84% (S6 D3 I0 / N83) | 39,76% (S22 D11 I0 / N83) | 26,51% (S15 D3 I4 / N83) | 19,28% (S11 D3 I2 / N83) | 13,25% (S7 D3 I1 / N83) | 24,10% (S15 D3 I2 / N83) |
-| g3 | Warren | 10,26% (S5 D1 I2 / N78) | 12,82% (S7 D0 I3 / N78) | 25,64% (S14 D0 I6 / N78) | 17,95% (S10 D0 I4 / N78) | 43,59% (S21 D4 I9 / N78) | 24,36% (S14 D0 I5 / N78) | 19,23% (S13 D0 I2 / N78) | 15,38% (S9 D1 I2 / N78) | 34,62% (S20 D0 I7 / N78) |
-| g4 | Derry | 15,07% (S10 D0 I1 / N73) | 13,70% (S8 D0 I2 / N73) | 9,59% (S7 D0 I0 / N73) | 12,33% (S8 D0 I1 / N73) | 15,07% (S9 D2 I0 / N73) | 9,59% (S7 D0 I0 / N73) | 12,33% (S8 D0 I1 / N73) | 10,96% (S7 D0 I1 / N73) | 10,96% (S5 D2 I1 / N73) |
-| g5 | Akira | 10,98% (S6 D2 I1 / N82) | 6,10% (S4 D0 I1 / N82) | 23,17% (S16 D1 I2 / N82) | 20,73% (S12 D4 I1 / N82) | 37,80% (S22 D4 I5 / N82) | 23,17% (S16 D1 I2 / N82) | 20,73% (S12 D4 I1 / N82) | 17,07% (S12 D1 I1 / N82) | 28,05% (S15 D8 I0 / N82) |
-| g6 | Warren | 8,45% (S4 D1 I1 / N71) | 9,86% (S4 D2 I1 / N71) | 21,13% (S8 D4 I3 / N71) | 14,08% (S7 D2 I1 / N71) | 25,35% (S10 D7 I1 / N71) | 22,54% (S8 D6 I2 / N71) | 15,49% (S9 D1 I1 / N71) | 14,08% (S7 D2 I1 / N71) | 23,94% (S12 D4 I1 / N71) |
+| Giliran | Pembicara | Baseline | E1 Discord nyata | E2 Discord + noise campuran 10 dB (utama) | Sensitivitas: noise campuran 20 dB | Sensitivitas: noise campuran 5 dB | Ablation: E2 utama tanpa anti-halusinasi | Ablation: baseline tanpa anti-halusinasi | Pembanding: noise ketikan saja 10 dB | Pembanding: noise ketikan saja 20 dB | Pembanding: noise ketikan saja 5 dB |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| g1 | Derry | 9,09% (S5 D1 I2 / N88) | 10,23% (S7 D0 I2 / N88) | 11,36% (S5 D1 I4 / N88) | 11,36% (S6 D1 I3 / N88) | 11,36% (S5 D1 I4 / N88) | 11,36% (S5 D2 I3 / N88) | 7,95% (S4 D1 I2 / N88) | 10,23% (S6 D1 I2 / N88) | 10,23% (S6 D1 I2 / N88) | 11,36% (S7 D1 I2 / N88) |
+| g2 | Akira | 7,23% (S4 D1 I1 / N83) | 10,84% (S4 D3 I2 / N83) | 26,51% (S14 D8 I0 / N83) | 10,84% (S6 D3 I0 / N83) | 39,76% (S22 D11 I0 / N83) | 26,51% (S15 D3 I4 / N83) | 6,02% (S3 D1 I1 / N83) | 19,28% (S11 D3 I2 / N83) | 13,25% (S7 D3 I1 / N83) | 24,10% (S15 D3 I2 / N83) |
+| g3 | Warren | 10,26% (S5 D1 I2 / N78) | 12,82% (S7 D0 I3 / N78) | 25,64% (S14 D0 I6 / N78) | 17,95% (S10 D0 I4 / N78) | 43,59% (S21 D4 I9 / N78) | 24,36% (S14 D0 I5 / N78) | 15,38% (S5 D1 I6 / N78) | 19,23% (S13 D0 I2 / N78) | 15,38% (S9 D1 I2 / N78) | 34,62% (S20 D0 I7 / N78) |
+| g4 | Derry | 15,07% (S10 D0 I1 / N73) | 13,70% (S8 D0 I2 / N73) | 9,59% (S7 D0 I0 / N73) | 12,33% (S8 D0 I1 / N73) | 15,07% (S9 D2 I0 / N73) | 9,59% (S7 D0 I0 / N73) | 16,44% (S8 D1 I3 / N73) | 12,33% (S8 D0 I1 / N73) | 10,96% (S7 D0 I1 / N73) | 10,96% (S5 D2 I1 / N73) |
+| g5 | Akira | 10,98% (S6 D2 I1 / N82) | 6,10% (S4 D0 I1 / N82) | 23,17% (S16 D1 I2 / N82) | 20,73% (S12 D4 I1 / N82) | 37,80% (S22 D4 I5 / N82) | 23,17% (S16 D1 I2 / N82) | 8,54% (S5 D1 I1 / N82) | 20,73% (S12 D4 I1 / N82) | 17,07% (S12 D1 I1 / N82) | 28,05% (S15 D8 I0 / N82) |
+| g6 | Warren | 8,45% (S4 D1 I1 / N71) | 9,86% (S4 D2 I1 / N71) | 21,13% (S8 D4 I3 / N71) | 14,08% (S7 D2 I1 / N71) | 25,35% (S10 D7 I1 / N71) | 22,54% (S8 D6 I2 / N71) | 11,27% (S4 D1 I3 / N71) | 15,49% (S9 D1 I1 / N71) | 14,08% (S7 D2 I1 / N71) | 23,94% (S12 D4 I1 / N71) |
 
 ## 3. WER per pembicara
 
-| Pembicara | Baseline | E1 Discord nyata | E2 Discord + noise campuran 10 dB (utama) | Sensitivitas: noise campuran 20 dB | Sensitivitas: noise campuran 5 dB | Ablation: E2 utama tanpa anti-halusinasi | Pembanding: noise ketikan saja 10 dB | Pembanding: noise ketikan saja 20 dB | Pembanding: noise ketikan saja 5 dB |
-|---|---|---|---|---|---|---|---|---|---|
-| Derry (g1+g4) | 11,80% | 11,80% | 10,56% | 11,80% | 13,04% | 10,56% | 11,18% | 10,56% | 11,18% |
-| Akira (g2+g5) | 9,09% | 8,48% | 24,85% | 15,76% | 38,79% | 24,85% | 20,00% | 15,15% | 26,06% |
-| Warren (g3+g6) | 9,40% | 11,41% | 23,49% | 16,11% | 34,90% | 23,49% | 17,45% | 14,77% | 29,53% |
+| Pembicara | Baseline | E1 Discord nyata | E2 Discord + noise campuran 10 dB (utama) | Sensitivitas: noise campuran 20 dB | Sensitivitas: noise campuran 5 dB | Ablation: E2 utama tanpa anti-halusinasi | Ablation: baseline tanpa anti-halusinasi | Pembanding: noise ketikan saja 10 dB | Pembanding: noise ketikan saja 20 dB | Pembanding: noise ketikan saja 5 dB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Derry (g1+g4) | 11,80% | 11,80% | 10,56% | 11,80% | 13,04% | 10,56% | 11,80% | 11,18% | 10,56% | 11,18% |
+| Akira (g2+g5) | 9,09% | 8,48% | 24,85% | 15,76% | 38,79% | 24,85% | 7,27% | 20,00% | 15,15% | 26,06% |
+| Warren (g3+g6) | 9,40% | 11,41% | 23,49% | 16,11% | 34,90% | 23,49% | 13,42% | 17,45% | 14,77% | 29,53% |
 
 ## 4a. Pembuatan kondisi E2 utama (noise campuran)
 

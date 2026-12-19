@@ -234,5 +234,12 @@ Contoh kata di luar ucapan:
 
 | Run | Contoh (maks. 25 kata pertama) | Contoh frasa halusinasi |
 |---|---|---|
-| Anti-halusinasi MATI | Terima | kasih. | terima | kasih | - |
-| Anti-halusinasi AKTIF | Terima | kasih. | - |
+| Anti-halusinasi MATI | Terima / kasih. / terima / kasih | - |
+| Anti-halusinasi AKTIF | Terima / kasih. | - |
+
+Ablation pada audio bersih: baseline (6 file giliran) dijalankan dengan keempat lapis anti-halusinasi dimatikan dan dinyalakan. Frasa halusinasi = ucapan final yang memuat frasa di `halusinasi.txt`.
+
+| Run | WER | S | D | I | WER Warren | Ucapan berisi frasa halusinasi | Contoh | Dibuang: ucapan < 0,3 s | Dibuang: no_speech | Dibuang: frasa | Latency final median (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Anti-halusinasi MATI | 10,74% | 29 | 6 | 16 | 13,42% | 3 | Akhirnya pegang UI di Figma, sama kegembangan katalog di React selamat menikmati / Terima kasih telah menonton / Selamat menikmati | 0 | 0 | 0 | 1,85 |
+| Anti-halusinasi AKTIF | 10,11% | 34 | 6 | 8 | 9,40% | 0 | - | 2 | 0 | 0 | 1,85 |

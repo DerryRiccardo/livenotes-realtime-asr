@@ -131,6 +131,7 @@ Audio data uji tidak ada di repo (ukurannya besar). Letakkan dulu di `data/test_
 :: 2. baseline dan E1
 %PY% eval\run_eval.py --manifest data\test_data\manifest.json --name baseline_giliran
 %PY% eval\run_eval.py --manifest data\test_data\manifest_discord.json --name e1_discord
+%PY% eval\run_eval.py --manifest data\test_data\manifest.json --name baseline_giliran_tanpa_antihalusinasi --tanpa-anti-halusinasi
 
 :: 3. E2 utama: campur noise ketikan + suasana ramai + percakapan pelan (seed tetap);
 ::    10 dB = kondisi utama, 20/5 dB = sensitivitas, plus ablation tanpa anti-halusinasi

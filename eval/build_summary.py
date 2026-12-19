@@ -40,6 +40,9 @@ KONDISI = [
     # Ablation: E2 utama yang sama, keempat lapis anti-halusinasi dimatikan
     ("e2_campuran_snr10_tanpa_antihalusinasi", "Ablation: E2 utama tanpa anti-halusinasi",
      "sama dengan E2 utama, run_eval.py --tanpa-anti-halusinasi"),
+    # Ablation pada audio bersih: baseline yang sama, keempat lapis anti-halusinasi dimatikan
+    ("baseline_giliran_tanpa_antihalusinasi", "Ablation: baseline tanpa anti-halusinasi",
+     "sama dengan Baseline, run_eval.py --tanpa-anti-halusinasi"),
     # Pembanding jenis noise: ketikan saja (E2 versi awal)
     ("e2_discord_snr10", "Pembanding: noise ketikan saja 10 dB", "D-DISCORD + ketikan, SNR 10 dB"),
     ("e2_discord_snr20", "Pembanding: noise ketikan saja 20 dB", "D-DISCORD + ketikan, SNR 20 dB"),

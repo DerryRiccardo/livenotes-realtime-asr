@@ -75,6 +75,12 @@ ABLATION = [
     ("e2_campuran_snr10_tanpa_antihalusinasi", "Anti-halusinasi MATI"),
     ("e2_campuran_snr10", "Anti-halusinasi AKTIF"),
 ]
+# Ablation pada audio bersih (baseline). Dibahas terpisah karena baseline terdiri dari 6 file,
+# jadi "kata di luar ucapan" (butuh masker rekaman Discord) tidak bisa dihitung di sini.
+ABLATION_BASELINE = [
+    ("baseline_giliran_tanpa_antihalusinasi", "Anti-halusinasi MATI"),
+    ("baseline_giliran", "Anti-halusinasi AKTIF"),
+]
 SEMUA = list(dict.fromkeys(f for f, _ in KONDISI + SENSITIVITAS + JENIS_NOISE + ABLATION))  # folder yang dibaca
 LABEL = dict(ABLATION) | dict(JENIS_NOISE) | dict(SENSITIVITAS) | dict(KONDISI)
 # Kata dianggap "di luar ucapan asli" kalau rentangnya tidak menyentuh bagian bicara rekaman
@@ -387,6 +393,16 @@ def fig_sensitivitas(summ: dict, spk: dict):
 
 
 # --- teks di luar ucapan asli (indikator halusinasi / suara orang lain) ----------------------
+def ucapan_frasa_halusinasi(folder: str, phrases: set, prefixes: set) -> list[str]:
+    """Baris transkrip (ucapan final) yang memuat frasa halusinasi khas dari halusinasi.txt."""
+    from app.asr_engine import normalize_phrase
+
+    return [u["teks"] for u in read_csv(RESULTS / folder / "transkrip.csv")
+            # dicocokkan per kata utuh (spasi di kedua sisi), supaya "you" tidak cocok dengan "young"
+            if (t := normalize_phrase(u["teks"])) and (any(f" {ph} " in f" {t} " for ph in phrases)
+                                                       or any(t.startswith(p) for p in prefixes))]
+
+
 def teks_di_luar_ucapan(folder: str, mask: np.ndarray, phrases: set, prefixes: set) -> dict:
     """Hitung kata final yang muncul di bagian yang pada rekaman Discord ASLI tidak ada orang bicara.
     Kata seperti ini pasti bukan ucapan peserta rapat: isinya bisa halusinasi Whisper atau ucapan
@@ -406,16 +422,12 @@ def teks_di_luar_ucapan(folder: str, mask: np.ndarray, phrases: set, prefixes: s
     words = read_csv(RESULTS / folder / "kata.csv")
     luar = [w for w in words
             if not wide[int(float(w["mulai_s"]) * SR): max(int(float(w["akhir_s"]) * SR), int(float(w["mulai_s"]) * SR) + 1)].any()]
-    utts = read_csv(RESULTS / folder / "transkrip.csv")
-    halu = [u["teks"] for u in utts
-            # dicocokkan per kata utuh (spasi di kedua sisi), supaya "you" tidak cocok dengan "young"
-            if (t := normalize_phrase(u["teks"])) and (any(f" {ph} " in f" {t} " for ph in phrases)
-                                                       or any(t.startswith(p) for p in prefixes))]
+    halu = ucapan_frasa_halusinasi(folder, phrases, prefixes)
     dur_min = len(mask) / SR / 60
     return {"kata_final": len(words), "kata_di_luar_ucapan": len(luar),
             "kata_di_luar_per_menit": round(len(luar) / dur_min, 2),
-            "contoh_di_luar": " | ".join(w["kata"].strip() for w in luar[:25]),
-            "ucapan_frasa_halusinasi": len(halu), "contoh_frasa_halusinasi": " | ".join(halu[:6])}
+            "contoh_di_luar": " / ".join(w["kata"].strip() for w in luar[:25]),
+            "ucapan_frasa_halusinasi": len(halu), "contoh_frasa_halusinasi": " / ".join(halu[:6])}
 
 
 # --- utama ----------------------------------------------------------------------------------
@@ -697,6 +709,28 @@ def main():
     md += md_table(["Run", "Contoh (maks. 25 kata pertama)", "Contoh frasa halusinasi"],
                    [[lab, luar[f]["contoh_di_luar"] or "-", luar[f]["contoh_frasa_halusinasi"] or "-"]
                     for f, lab in ABLATION])
+
+    # Ablation pada audio bersih: baseline dengan lapis anti-halusinasi mati vs aktif
+    if all((RESULTS / f / "ringkasan.json").is_file() for f, _ in ABLATION_BASELINE):
+        md += ["", "Ablation pada audio bersih: baseline (6 file giliran) dijalankan dengan keempat lapis "
+               "anti-halusinasi dimatikan dan dinyalakan. Frasa halusinasi = ucapan final yang memuat frasa "
+               "di `halusinasi.txt`.", ""]
+        rows = []
+        for f, lab in ABLATION_BASELINE:
+            s_ = json.loads((RESULTS / f / "ringkasan.json").read_text(encoding="utf-8"))
+            d = s_.get("dibuang_anti_halusinasi", {})
+            sp = {p["pembicara"]: p for p in per_pembicara(per_giliran(RESULTS / f))}
+            halu = ucapan_frasa_halusinasi(f, phrases, prefixes)
+            rows.append([lab, pct(s_["wer_korpus"]), s_["S"], s_["D"], s_["I"],
+                         pct(sp["Warren"]["wer"]) if "Warren" in sp else "-", len(halu),
+                         " / ".join(halu[:6]) or "-", d.get("ucapan_terlalu_pendek", 0),
+                         d.get("segmen_tanpa_ucapan", 0), d.get("segmen_frasa_halusinasi", 0),
+                         koma(s_["realtime"]["latency_final"]["median"])])
+        md += md_table(["Run", "WER", "S", "D", "I", "WER Warren", "Ucapan berisi frasa halusinasi", "Contoh",
+                        "Dibuang: ucapan < 0,3 s", "Dibuang: no_speech", "Dibuang: frasa",
+                        "Latency final median (s)"], rows)
+    else:
+        md += ["", "Ablation pada audio bersih (baseline tanpa anti-halusinasi): BELUM DIJALANKAN."]
 
     (OUT / "analisis_hasil.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"Selesai -> {OUT}")

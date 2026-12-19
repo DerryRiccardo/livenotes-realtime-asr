@@ -1,7 +1,7 @@
 ﻿kondisi,folder,kata_final,kata_di_luar_ucapan,kata_di_luar_per_menit,contoh_di_luar,ucapan_frasa_halusinasi,contoh_frasa_halusinasi
 E1 Discord,e1_discord,482,0,0.0,,0,
-E2 (campuran 10 dB),e2_campuran_snr10,474,2,0.44,Terima | kasih.,0,
-SNR 20 dB,e2_campuran_snr20,477,2,0.44,Terima | kasih.,0,
-SNR 5 dB,e2_campuran_snr5,464,4,0.87,Terima | kasih. | terima | kasih,0,
+E2 (campuran 10 dB),e2_campuran_snr10,474,2,0.44,Terima / kasih.,0,
+SNR 20 dB,e2_campuran_snr20,477,2,0.44,Terima / kasih.,0,
+SNR 5 dB,e2_campuran_snr5,464,4,0.87,Terima / kasih. / terima / kasih,0,
 Ketikan saja 10 dB,e2_discord_snr10,477,0,0.0,,0,
-Anti-halusinasi MATI,e2_campuran_snr10_tanpa_antihalusinasi,479,4,0.87,Terima | kasih. | terima | kasih,0,
+Anti-halusinasi MATI,e2_campuran_snr10_tanpa_antihalusinasi,479,4,0.87,Terima / kasih. / terima / kasih,0,
